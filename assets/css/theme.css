@@ -152,11 +152,12 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .quote figcaption { margin-top: 8px; font-size: var(--text-s); opacity: .8; }
 
 
-/* ---------- Domain colors ----------
-   Boxes (background + border) are reserved for highlights: the two worlds on Home
-   and the bottom call-to-action section. Everything else uses a thin domain line.
-   Blue (default, or .sea) = at sea: skippering, voyages, workshops on the water.
-   Pink (.coaching or .shore) = on shore: coaching, workshops and training on land. */
+/* ---------- Colours of cards, lines and labels ----------
+   Boxes (background + border) are reserved for highlights: the three cards on Home
+   and the bottom call-to-action section. Everything else uses thin lines.
+   Pink / blue / ink-blue per world is used only on the Home cards (.experience).
+   Everywhere else one system: uppercase labels coral, lines blue on white,
+   lines light (powder pink) on the dark bands. */
 .experience,
 .detail-card,
 .qual-grid li,
@@ -167,8 +168,8 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
   --wash: color-mix(in srgb, var(--accent) 6%, var(--page));
   --line: color-mix(in srgb, var(--domain) 36%, var(--page));
 }
-:is(.experience, .detail-card, .qual-grid li, .faq).coaching,
-:is(.experience, .detail-card, .qual-grid li, .faq).shore,
+.experience.coaching,
+.experience.shore,
 .domain-legend .shore {
   --domain: var(--soft);
   --marker: var(--action);
@@ -176,10 +177,12 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
   --line: var(--soft);
 }
 /* Leadership at Sea: between the two worlds, marked with the ink blue. */
+/* Outside the Home cards: coral labels, blue lines. */
+.detail-card, .qual-grid li, .faq { --marker: var(--action); }
 .experience.programs { --domain: var(--ink); --marker: var(--ink); --wash: color-mix(in srgb, var(--ink) 7%, var(--page)); --line: color-mix(in srgb, var(--ink) 30%, var(--page)); }
 @supports not (background: color-mix(in srgb, red, blue)) {
   .experience, .detail-card, .qual-grid li, .faq { --wash: #F3F7FA; --line: #B8CEE3; }
-  :is(.experience, .detail-card, .qual-grid li, .faq):is(.coaching, .shore) { --wash: #F7EEEA; --line: #E6C0C6; }
+  .experience:is(.coaching, .shore) { --wash: #F7EEEA; --line: #E6C0C6; }
 }
 .domain-legend {
   display: flex;
@@ -258,6 +261,9 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .band-center { text-align: center; }
 .band-center .lead { max-width: 46rem; margin-inline: auto; }
 .band-habit h2 { font-size: clamp(40px, 5.4vw, 76px); }
+/* Full-width photo between two sections. */
+.photo-band { display: block; width: 100%; height: clamp(240px, 38vw, 560px); margin-top: var(--section-gap); object-fit: cover; object-position: center 45%; }
+
 /* Home habit band: sea at blue hour behind a night-blue overlay (keeps the coral heading readable). */
 .band-habit {
   --overlay: color-mix(in srgb, var(--night) 72%, transparent);
@@ -267,13 +273,13 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
   .band-habit { background: linear-gradient(var(--overlay), var(--overlay)), var(--night) url('/assets/img/band-wake-800.webp') center 60% / cover no-repeat; }
 }
 .habit-arrow { display: inline-block; margin: 0 .25em; font-family: Arial, Helvetica, sans-serif; font-size: .75em; vertical-align: .1em; }
-.band .detail-card { --domain: var(--accent); --marker: var(--card); }
+.band .detail-card, .band .qual-grid li { --domain: var(--soft); --marker: var(--action); }
 .band .detail-card h3 { color: var(--soft); }
 .band-block { margin-top: var(--section-gap); }
 .band-block h2 { margin-bottom: 24px; }
 .band .detail-card p { color: var(--card); }
 /* Step numbers: dark number inside a light circle. */
-.band .detail-card.step h3::before { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-bottom: 12px; border-radius: 50%; background: var(--soft); color: var(--night); font-size: 17px; font-weight: 800; letter-spacing: 0; }
+.band .detail-card.step h3::before { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-bottom: 12px; border-radius: 50%; background: var(--soft); color: var(--night); font-size: 21px; font-weight: 800; line-height: 1; letter-spacing: 0; }
 
 .subpage-section h2 { margin: 0 0 20px; }
 .lead { font-size: var(--text-l); line-height: 1.7; max-width: 46rem; margin: 0 0 14px; }
@@ -323,8 +329,7 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 
 
 .col-label { margin: 0; font: 700 14px/1.3 Arial, Helvetica, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
-.col-label.shore { color: var(--action); }
-.col-label.sea { color: var(--accent); }
+.col-label { color: var(--action); }
 
 /* ---------- FAQ: intro (1/3) + questions (2/3), colored by domain ---------- */
 .faq {
@@ -424,10 +429,6 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 /* ---------- Qualifications ---------- */
 .qualifications .col-label { margin: 0 0 20px; }
 .qualifications .qual-grid + .col-label { margin-top: 40px; }
-.band .col-label.shore { color: var(--soft); }
-.band .col-label.sea { color: var(--card); }
-.band .qual-grid li { --domain: var(--accent); }
-.band .qual-grid li.coaching { --domain: var(--soft); }
 .band .qual-grid h3 { color: var(--card); }
 .band .qual-grid p { color: var(--card); opacity: .85; }
 .qual-grid {

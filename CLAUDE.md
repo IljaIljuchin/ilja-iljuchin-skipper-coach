@@ -19,7 +19,7 @@ Personal website of Ilja Iljuchin ("Skipper & Coach"). What is offered and how i
 - `assets/js/site.js` — Footer copyright year and "Last updated" date in the page's locale.
 - `.githooks/pre-commit` — Stamps `<time class="last-updated">` in every committed HTML page and updates that page's `<lastmod>` in `sitemap.xml`; when `theme.css` or `site.js` changes it bumps `?v=` on their links in all pages (cache busting). Enable per clone with `git config core.hooksPath .githooks`.
 - `404.html` — Not-found page (dark theme).
-- `assets/img/` — Images: `hero-1600.webp`, `hero-800.webp`, `hero-800.jpg` and `sunset.jpg` (hero background; WebP with JPEG fallback, smaller files on phones), `portrait.jpg` (sailing portrait), `headshot.jpg` (business portrait, also in JSON-LD), `sunset.jpg`, `og-image.jpg` (default share image), `og-coach.jpg` (Coach share image), `band-wake-1600.webp` / `-800.webp` (Home habit band background), `contact.svg` (QR code pointing to `https://www.iljuchin.com/contact.vcf`).
+- `assets/img/` — Images: `hero-1600.webp`, `hero-800.webp`, `hero-800.jpg` and `sunset.jpg` (hero background; WebP with JPEG fallback, smaller files on phones), `portrait.jpg` (sailing portrait), `headshot.jpg` (business portrait, also in JSON-LD), `sunset.jpg`, `og-image.jpg` (default share image), `og-coach.jpg` (Coach share image), `band-wake-1600.webp` / `-800.webp` (Home habit band background), `programs-crew-waves-1600.webp` / `-800.webp` (Programmes photo; needs crew consent before production), `contact.svg` (QR code pointing to `https://www.iljuchin.com/contact.vcf`).
 - `assets/docs/` — Downloadable documents: `risk-policy-en.pdf` and `risk-policy-cs.pdf` (final Risk Policy, version 1.0, valid from 1 Jan 2027; sources in `docs/risk-policy/`, re-print with `scripts/risk_policy_pdf.sh`; the old `/assets/docs/risk-policy.pdf` redirects to the EN version) and the privacy PDFs.
 - Root-level files that must stay where they are: `contact.vcf` (its URL is encoded in printed QR codes), `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml`, `vercel.json`.
 - `docs/backlog.md` — Planned work that is not scheduled yet. `docs/`, `scripts/`, `.githooks/` and this file are excluded from deployment by `.vercelignore`.
@@ -42,9 +42,7 @@ Main call to action per page:
 
 Visual restraint: boxes (background + border) are reserved for highlights only — the two worlds on Home (`.experience`) and the bottom call-to-action section (`.page-bridge`). Everything else uses thin domain-colored lines. Do not introduce new card styles.
 
-Domain colors (used on cards, credentials, FAQ, Runs entries):
-- Blue (default or `.sea`): at sea — skippering, voyages, workshops on the water.
-- Pink (`.coaching` or `.shore`): on shore — coaching, workshops and training on land.
+Colours: the pink / blue / ink-blue split by world is used only on the three Home cards. Everywhere else one system: uppercase labels (audience tags, card eyebrows, column labels) are coral (`--action`); lines are blue (`--accent`) on white and powder pink (`--soft`) on the dark bands; step numbers are dark in a pink circle.
 
 FAQ (`coach.html`, `programs.html`, `skipper.html`): `.faq` section with `.faq-intro` (heading only, 1/3) and `.faq-list` (2/3). Each page also carries a `FAQPage` JSON-LD block in `<head>`; whenever a question or answer changes, update both.
 
