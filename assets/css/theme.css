@@ -81,6 +81,10 @@ h2 { font-size: clamp(36px, 3.4vw, 55px); margin: 12px 0 18px; }
 }
 .site-nav a:hover { opacity: 1; border-bottom-color: var(--accent); }
 .site-nav a[aria-current="page"] { opacity: 1; border-bottom-color: var(--action); }
+/* Language switch: round flag of the target language. */
+.site-nav .lang-switch { display: inline-flex; align-items: center; padding: 0; border-bottom: 0; opacity: 1; }
+.site-nav .lang-switch img { display: block; width: 22px; height: 22px; border-radius: 50%; transition: transform .15s ease; }
+.site-nav .lang-switch:hover img { transform: scale(1.12); }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -566,6 +570,7 @@ footer a:hover { color: var(--accent); }
   /* Keep the whole navigation, incl. the language switch, on one line on phones. */
   .site-nav { flex-wrap: nowrap; gap: 0 clamp(8px, 3.2vw, 16px); padding-top: 16px; }
   .site-nav a { font-size: clamp(11.5px, 3.5vw, 14px); white-space: nowrap; }
+  .site-nav .lang-switch img { width: 18px; height: 18px; }
   :root {
     --hero-shade: linear-gradient(100deg, rgba(250,246,240,.98), rgba(250,246,240,.86) 54%, rgba(250,246,240,.24));
   }

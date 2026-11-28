@@ -81,10 +81,15 @@ def add_alternates(s, page):
                      f'<meta property="og:locale" content="{own}">\n<meta property="og:locale:alternate" content="{other}">', 1)
 
 
+FLAG_LABEL = {'cs': 'Česky', 'en': 'English'}
+
+
 def add_switch(s, href, label, lang):
+    # label is kept for the call sites; the switch shows the round flag of the target language
     if 'class="lang-switch"' in s:
         return s
-    link = f'      <a class="lang-switch" href="{href}" lang="{lang}" hreflang="{lang}">{label}</a>\n    </nav>'
+    flag = f'<img src="/assets/img/flags/flag-{lang}.svg" width="22" height="22" alt="">'
+    link = f'      <a class="lang-switch" href="{href}" lang="{lang}" hreflang="{lang}" aria-label="{FLAG_LABEL[lang]}">{flag}</a>\n    </nav>'
     return re.sub(r'\n    </nav>', '\n' + link, s, count=1)
 
 
