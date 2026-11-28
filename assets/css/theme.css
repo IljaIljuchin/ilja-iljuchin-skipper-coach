@@ -83,7 +83,7 @@ h2 { font-size: clamp(36px, 3.4vw, 55px); margin: 12px 0 18px; }
 .site-nav a[aria-current="page"] { opacity: 1; border-bottom-color: var(--action); }
 /* Language switch: round flag of the target language. */
 .site-nav .lang-switch { padding: 4px 0; border-bottom: 0; opacity: 1; }
-.site-nav .lang-switch img { display: inline-block; width: .72em; height: .72em; vertical-align: baseline; border-radius: 50%; transition: transform .15s ease; }
+.site-nav .lang-switch img { display: inline-block; width: .76em; height: .76em; vertical-align: .08em; border-radius: 50%; transition: transform .15s ease; }
 .site-nav .lang-switch:hover img { transform: scale(1.12); }
 
 /* ---------- Hero ---------- */
@@ -273,7 +273,7 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .band-block h2 { margin-bottom: 24px; }
 .band .detail-card p { color: var(--card); }
 /* Step numbers: dark number inside a light circle. */
-.band .detail-card.step h3::before { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-bottom: 12px; border-radius: 50%; background: var(--card); color: var(--night); font-size: 17px; letter-spacing: 0; }
+.band .detail-card.step h3::before { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-bottom: 12px; border-radius: 50%; background: var(--soft); color: var(--night); font-size: 17px; font-weight: 800; letter-spacing: 0; }
 
 .subpage-section h2 { margin: 0 0 20px; }
 .lead { font-size: var(--text-l); line-height: 1.7; max-width: 46rem; margin: 0 0 14px; }
