@@ -45,6 +45,11 @@
       ],
       "destination": "https://www.iljuchin.com/cs/:path*",
       "permanent": true
+    },
+    {
+      "source": "/assets/docs/risk-policy.pdf",
+      "destination": "/assets/docs/risk-policy-en.pdf",
+      "permanent": true
     }
   ],
   "headers": [
@@ -75,15 +80,6 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800"
-        }
-      ]
-    },
-    {
-      "source": "/assets/docs/risk-policy.pdf",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
         }
       ]
     },

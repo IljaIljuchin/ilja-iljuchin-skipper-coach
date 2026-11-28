@@ -20,7 +20,7 @@ Personal website of Ilja Iljuchin ("Skipper & Coach"). What is offered and how i
 - `.githooks/pre-commit` — Stamps `<time class="last-updated">` in every committed HTML page and updates that page's `<lastmod>` in `sitemap.xml`; when `theme.css` or `site.js` changes it bumps `?v=` on their links in all pages (cache busting). Enable per clone with `git config core.hooksPath .githooks`.
 - `404.html` — Not-found page (dark theme).
 - `assets/img/` — Images: `hero-1600.webp`, `hero-800.webp`, `hero-800.jpg` and `sunset.jpg` (hero background; WebP with JPEG fallback, smaller files on phones), `portrait.jpg` (sailing portrait), `headshot.jpg` (business portrait, also in JSON-LD), `sunset.jpg`, `og-image.jpg` (default share image), `og-coach.jpg` (Coach share image), `contact.svg` (QR code pointing to `https://www.iljuchin.com/contact.vcf`).
-- `assets/docs/` — Downloadable documents (`risk-policy.pdf`, currently a draft served with `noindex`).
+- `assets/docs/` — Downloadable documents: `risk-policy-en.pdf` and `risk-policy-cs.pdf` (final Risk Policy, version 1.0, valid from 1 Jan 2027; sources in `docs/risk-policy/`, re-print with `scripts/risk_policy_pdf.sh`; the old `/assets/docs/risk-policy.pdf` redirects to the EN version) and the privacy PDFs.
 - Root-level files that must stay where they are: `contact.vcf` (its URL is encoded in printed QR codes), `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml`, `vercel.json`.
 - `docs/backlog.md` — Planned work that is not scheduled yet. `docs/`, `scripts/`, `.githooks/` and this file are excluded from deployment by `.vercelignore`.
 - `vercel.json` — `cleanUrls` (pages are served as `/coach`, `/skipper`, …; `.html` URLs redirect) and response headers.

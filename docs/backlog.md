@@ -4,8 +4,6 @@ Work that is planned but not scheduled yet. Newest decisions first.
 
 ## Next
 - **References** – collect consented quotes, insert the stripe from docs/references-template.md on Home, Coach, Programs, Skipper (EN + CZ).
-- **Risk Policy** – replace the draft `assets/docs/risk-policy.pdf` with the real document,
-  then remove its `X-Robots-Tag: noindex` header in `vercel.json`.
 
 ## Later
 - **Conversion tracking** – separate cal.com event types for Coaching, Leadership at Sea and Skippering (one question each), then point each page's Book a call to its own type; later a cookieless analytics with events (Plausible or Umami) and CSP update.
