@@ -463,7 +463,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 footer a:hover { color: var(--accent); }
 .privacy p, .privacy li { font-size: var(--text-m); line-height: 1.7; max-width: 46rem; }
 .privacy p { margin: 0; }
-.privacy a { text-decoration: underline; text-underline-offset: 3px; }
+.privacy a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .privacy + .privacy { padding-top: 32px; }
 .privacy:last-of-type { padding-bottom: 32px; }
 .privacy-download { padding: 0 0 var(--section-gap); }
@@ -473,24 +473,31 @@ footer a:hover { color: var(--accent); }
 .privacy .effective { margin-top: 20px; opacity: .8; }
 .retention { width: 100%; max-width: 46rem; margin: 0 0 12px; border-collapse: collapse; font-size: var(--text-m); line-height: 1.5; }
 .retention th, .retention td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--soft); text-align: left; vertical-align: top; }
-.retention th { font-weight: 700; }
+.retention th { font-weight: 700; background: var(--soft); color: var(--ink); }
+.retention th:first-child, .retention td:first-child { padding-left: 12px; }
+.retention tbody tr:nth-child(even) { background: var(--card); }
 .print-only { display: none; }
 
 /* ---------- Print (used to generate the privacy PDFs) ---------- */
-@page { size: A4; margin: 18mm 16mm 20mm; @bottom-right { content: counter(page) " / " counter(pages); font: 9pt Arial, Helvetica, sans-serif; color: #234B78; } }
+@page { size: A4; margin: 18mm 16mm 20mm; @bottom-right { content: counter(page) " / " counter(pages); font: 9pt Arial, Helvetica, sans-serif; color: var(--ink); } }
 @media print {
+  /* Always the light palette on white paper; print background colours exactly. */
+  :root { color-scheme: light; }
+  html, body { background: var(--page); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { font-size: 10.5pt; }
   .hero, .site-nav, .skip-link, footer, .no-print { display: none !important; }
   .print-only { display: block; }
-  .print-header { padding: 0 0 10px; margin-bottom: 6px; border-bottom: 2px solid var(--accent); }
+  .print-header { padding: 14px 16px 12px; margin-bottom: 6px; background: var(--card); border-bottom: 2px solid var(--accent); }
   .print-header p { margin: 0 0 2px; font-size: 9.5pt; }
   .print-header .print-title { margin-bottom: 6px; font: 400 24pt/1.1 Georgia, 'Times New Roman', serif; letter-spacing: -.02em; }
   .wrap { width: 100%; }
-  .privacy { padding-top: 14px !important; break-inside: avoid-page; }
-  .privacy h2 { font-size: 15pt; margin-bottom: 6px; }
+  .privacy { padding-top: 14px !important; }
+  .privacy h2 { font-size: 15pt; margin-bottom: 6px; break-after: avoid; }
+  .privacy p, .privacy li, .retention tr { orphans: 3; widows: 3; break-inside: avoid; }
   .privacy p, .privacy li, .retention { font-size: 10.5pt; max-width: none; }
   .privacy:last-of-type { padding-bottom: 0; }
   a { color: var(--accent); text-decoration: underline; }
+  .retention th, .retention td { border-bottom-color: var(--soft); }
   .visually-hidden { display: none; }
 }
 .thanks { padding-bottom: var(--section-gap); }
