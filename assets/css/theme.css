@@ -264,6 +264,15 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 /* Full-width photo between two sections. */
 .photo-band { display: block; width: 100%; height: clamp(240px, 38vw, 560px); margin-top: var(--section-gap); object-fit: cover; object-position: center 45%; }
 
+/* About credentials band: clouds and a lone boat behind a night-blue overlay. */
+.band.qualifications {
+  --overlay-q: color-mix(in srgb, var(--night) 70%, transparent);
+  background: linear-gradient(var(--overlay-q), var(--overlay-q)), var(--night) url('/assets/img/band-clouds-1600.webp') center 80% / cover no-repeat;
+}
+@media (max-width: 620px) {
+  .band.qualifications { background: linear-gradient(var(--overlay-q), var(--overlay-q)), var(--night) url('/assets/img/band-clouds-800.webp') center 80% / cover no-repeat; }
+}
+
 /* Home habit band: sea at blue hour behind a night-blue overlay (keeps the coral heading readable). */
 .band-habit {
   --overlay: color-mix(in srgb, var(--night) 72%, transparent);
