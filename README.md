@@ -47,6 +47,8 @@ See [`docs/cs-glossary.md`](docs/cs-glossary.md) for consistent Czech terms.
 - **On every push** (`.github/workflows/static-checks.yml`): HTML validation and broken links.
 - **After every Vercel deployment** (`.github/workflows/post-deploy.yml`): Playwright tests on desktop and phone (pages, language switch, booking and form links, PDFs, redirects, 404, layout) and, on production, Lighthouse.
 - **Every day at 06:00 UTC** (`.github/workflows/production-check.yml`): the same Playwright tests against www.iljuchin.com; GitHub sends an e-mail when it fails.
+- **Visual checks** (`tests/e2e/visual.spec.ts`): heroes, photo bands and portraits are compared with approved screenshots in `tests/e2e/__screenshots__/`; a difference over 1 % fails the run. Every Post-deploy run also uploads fresh screenshots (artifact `visual-screenshots`); after an approved visual change, commit those as the new baselines.
+- **Protected `main`**: production gets only commits that passed HTML validation, Broken links and Playwright on their `dev` preview. Deploy: `git push origin dev:main` after the latest `dev` commit is green.
 - Results: GitHub → Actions.
 
 ## Design / Vzhled
