@@ -3,6 +3,7 @@
 Work that is planned but not scheduled yet. Newest decisions first.
 
 ## Next
+- **Voyage tracking** – hidden /tracking page with OSM + OpenSeaMap, planned GPX route and live positions from Traccar Client; proposal in docs/tracking-proposal.md, waiting for the owner's decisions.
 - **Ask the owner about UptimeRobot** – he sets up the 5 keyword monitors himself (runbook 5.1); ask whether they are done and check they are green.
 - **Portrait centring** – wherever a personal photo sits above a quote (About, Coach, Skipper), centre the photo on the width of the quote block; keep the quote left-aligned.
 - **Show more on long card lists** – "Does this sound familiar?" (Coach) and "What you can develop at sea" (Programmes): show two cards, then a Show more button, like the Read more elsewhere (EN + CZ).
