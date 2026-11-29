@@ -272,7 +272,7 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .band-habit    { --band-img: url('/assets/img/band-wake-1600.webp');   --band-img-sm: url('/assets/img/band-wake-800.webp');   --band-pos: center 60%; --overlay: color-mix(in srgb, var(--night) 80%, transparent); }
 .qualifications { --band-img: url('/assets/img/band-clouds-1600.webp'); --band-img-sm: url('/assets/img/band-clouds-800.webp'); --band-pos: center 100%; --overlay: color-mix(in srgb, var(--night) 70%, transparent); }
 .band-bridge   { --band-img: url('/assets/img/band-bridge-1600.webp'); --band-img-sm: url('/assets/img/band-bridge-800.webp'); --band-pos: center 40%; --overlay: color-mix(in srgb, var(--night) 75%, transparent); }
-.band-crew     { --band-img: url('/assets/img/band-crew-waves-1600.webp'); --band-img-sm: url('/assets/img/band-crew-waves-800.webp'); --band-pos: center 35%; --overlay: color-mix(in srgb, var(--night) 80%, transparent); }
+.band-crew     { --band-img: url('/assets/img/band-crew-level-1600.webp'); --band-img-sm: url('/assets/img/band-crew-level-800.webp'); --band-pos: center 35%; --overlay: color-mix(in srgb, var(--night) 80%, transparent); }
 .band-night    { --band-img: url('/assets/img/band-night-1600.webp');  --band-img-sm: url('/assets/img/band-night-800.webp');  --band-pos: center 55%; --overlay: color-mix(in srgb, var(--night) 55%, transparent); }
 /* Photo bands on desktop: Home, Programmes and Skipper share one height, Coach and About a taller one; content stays centred. */
 @media (min-width: 621px) {
@@ -290,9 +290,9 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
   :is(.band-habit, .qualifications, .band-bridge, .band-crew, .band-night) { background-image: linear-gradient(var(--overlay), var(--overlay)), var(--band-img-sm); }
 }
 .habit-arrow { display: inline-block; margin: 0 .25em; font-family: Arial, Helvetica, sans-serif; font-size: .75em; vertical-align: .1em; }
-.band .detail-card, .band .qual-grid li { --domain: var(--soft); --marker: var(--action); }
-.band .detail-card h3 { color: var(--soft); }
-.band-block { margin-top: var(--section-gap); padding-top: var(--section-gap); border-top: 1px solid var(--soft); }
+.band .detail-card, .band .qual-grid li { --domain: var(--action); --marker: var(--action); }
+.band .detail-card h3 { color: var(--action); }
+.band-block { margin-top: var(--section-gap); padding-top: var(--section-gap); border-top: 1px solid var(--action); }
 .band-block h2 { margin-bottom: 24px; }
 .band .detail-card p { color: var(--card); }
 /* Step numbers: dark number inside a light circle. */

@@ -65,8 +65,8 @@ Všechny styly jsou v `assets/css/theme.css`. Každá barva je definovaná jedno
 | `--card` | `#FAF6F0` | Hero, references stripe, bottom call-to-action box, even table rows, print header. Paragraph text on dark bands. | Hero, pruh s referencemi, závěrečný box s výzvou, sudé řádky tabulek, hlavička tisku. Text odstavců v tmavých pásech. |
 | `--ink` | `#234B78` | All text and headings, navigation, focus outline, skip link. Leadership at Sea card on Home. | Veškerý text a nadpisy, navigace, obrys fokusu, skip link. Karta Leadership at Sea na Home. |
 | `--accent` | `#3A78B2` | Thin lines on white (cards, FAQ, qualifications). Skippering card on Home. Hero subtitle, nav hover, quote line, social buttons, link hover. | Tenké linky na bílé (karty, FAQ, kvalifikace). Karta Skipper na Home. Podtitul v hero, navigace při najetí, linka citátu, sociální tlačítka, odkazy při najetí. |
-| `--soft` | `#E6C0C6` | Lines on dark bands, step-number circles. Coaching card on Home. Separators, table header, text selection. | Linky v tmavých pásech, kroužky čísel kroků. Karta Coach na Home. Oddělovače, záhlaví tabulky, výběr textu. |
-| `--action` | `#E26A5C` | The one main button (CTA), current page in nav, active reference dot. Headings and labels on dark bands. | Jediné hlavní tlačítko (CTA), aktuální stránka v navigaci, aktivní tečka referencí. Nadpisy a popisky v tmavých pásech. |
+| `--soft` | `#E6C0C6` | Step-number circles on dark bands. Coaching card on Home. Separators, table header, text selection. | Kroužky čísel kroků v tmavých pásech. Karta Coach na Home. Oddělovače, záhlaví tabulky, výběr textu. |
+| `--action` | `#E26A5C` | The one main button (CTA), current page in nav, active reference dot. Headings, labels, card headings and lines on dark bands. | Jediné hlavní tlačítko (CTA), aktuální stránka v navigaci, aktivní tečka referencí. Nadpisy, popisky, nadpisy karet a linky v tmavých pásech. |
 | `--action-text` | `#B24A3E` | Coral labels on light backgrounds: audience tags, card eyebrows, step numbers, FAQ “+”, situation titles, references label. | Korálové popisky na světlém pozadí: štítky publika, nadtitulky karet, čísla kroků, „+“ ve FAQ, názvy situací, nadpis referencí. |
 | `--night` | `#12263F` | Dark bands (`.band`), also as the overlay over band photos. | Tmavé pásy (`.band`), také jako překryv přes fotky v pásech. |
 
@@ -85,8 +85,8 @@ Všechny styly jsou v `assets/css/theme.css`. Každá barva je definovaná jedno
 
 1. **Hex codes only in `:root` and `.theme-dark`** (plus the `@supports` fallback). Everything else uses `var(--token)`.
    **Hex kódy jen v `:root` a `.theme-dark`** (a ve fallbacku `@supports`). Všude jinde `var(--token)`.
-2. **Pink / blue / ink per world only on the three Home cards.** Everywhere else one system: coral labels, blue lines on white, pink lines on dark bands.
-   **Růžová / modrá / ink podle světa jen na třech kartách na Home.** Jinde jeden systém: korálové popisky, modré linky na bílé, růžové linky v tmavých pásech.
+2. **Pink / blue / ink per world only on the three Home cards.** Everywhere else one system: coral labels, blue lines on white, coral lines on dark bands.
+   **Růžová / modrá / ink podle světa jen na třech kartách na Home.** Jinde jeden systém: korálové popisky, modré linky na bílé, korálové linky v tmavých pásech.
 3. **Coral fill only for the main call to action** (`.cta`: Book a consultation / Domluvit konzultaci). Coral is for action, not decoration.
    **Korálová výplň jen pro hlavní výzvu** (`.cta`: Book a consultation / Domluvit konzultaci). Korálová je pro akci, ne pro dekoraci.
 4. **Boxes (fill + border) only for the Home cards and the bottom call to action.** Everything else uses thin lines. No new card styles.
@@ -98,8 +98,8 @@ Všechny styly jsou v `assets/css/theme.css`. Každá barva je definovaná jedno
 7. **Steel blue `#3A78B2` as small text only on white**, not on sand. On `--night` lines only.
    **Ocelová `#3A78B2` jako malý text jen na bílé**, ne na písková. Na `--night` jen linky.
 8. **Print always uses the light palette.** / **Tisk vždy ve světlé paletě.**
-9. **Photos in dark bands sit under a `--night` overlay** (55–80 %, set per photo in `theme.css`), so coral headings and pink lines stay readable. No other overlay colours.
-   **Fotky v tmavých pásech jsou pod překryvem `--night`** (55–80 %, nastaveno pro každou fotku v `theme.css`), aby korálové nadpisy a růžové linky zůstaly čitelné. Jiné barvy překryvu se nepoužívají.
+9. **Photos in dark bands sit under a `--night` overlay** (55–80 %, set per photo in `theme.css`), so coral headings and lines stay readable. No other overlay colours.
+   **Fotky v tmavých pásech jsou pod překryvem `--night`** (55–80 %, nastaveno pro každou fotku v `theme.css`), aby korálové nadpisy a linky zůstaly čitelné. Jiné barvy překryvu se nepoužívají.
 
 ### Contrast / Kontrast (WCAG 2.1)
 
