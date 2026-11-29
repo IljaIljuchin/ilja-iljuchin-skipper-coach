@@ -65,8 +65,8 @@ Všechny styly jsou v `assets/css/theme.css`. Každá barva je definovaná jedno
 | `--card` | `#FAF6F0` | Hero, references stripe, bottom call-to-action box, even table rows, print header. Paragraph text on dark bands. | Hero, pruh s referencemi, závěrečný box s výzvou, sudé řádky tabulek, hlavička tisku. Text odstavců v tmavých pásech. |
 | `--ink` | `#234B78` | All text and headings, navigation, focus outline, skip link. Leadership at Sea card on Home. | Veškerý text a nadpisy, navigace, obrys fokusu, skip link. Karta Leadership at Sea na Home. |
 | `--accent` | `#3A78B2` | Thin lines on white (cards, FAQ, qualifications). Skippering card on Home. Hero subtitle, nav hover, quote line, social buttons, link hover. | Tenké linky na bílé (karty, FAQ, kvalifikace). Karta Skipper na Home. Podtitul v hero, navigace při najetí, linka citátu, sociální tlačítka, odkazy při najetí. |
-| `--soft` | `#E6C0C6` | Step-number circles on dark bands. Coaching card on Home. Separators, table header, text selection. | Kroužky čísel kroků v tmavých pásech. Karta Coach na Home. Oddělovače, záhlaví tabulky, výběr textu. |
-| `--action` | `#E26A5C` | The one main button (CTA), current page in nav, active reference dot. Headings, labels, card headings and lines on dark bands. | Jediné hlavní tlačítko (CTA), aktuální stránka v navigaci, aktivní tečka referencí. Nadpisy, popisky, nadpisy karet a linky v tmavých pásech. |
+| `--soft` | `#E6C0C6` | Coaching card on Home. Separators, table header, text selection. | Karta Coach na Home. Oddělovače, záhlaví tabulky, výběr textu. |
+| `--action` | `#E26A5C` | The one main button (CTA), current page in nav, active reference dot. Headings, labels, card headings, lines and step-number circles on dark bands. | Jediné hlavní tlačítko (CTA), aktuální stránka v navigaci, aktivní tečka referencí. Nadpisy, popisky, nadpisy karet, linky a kroužky čísel kroků v tmavých pásech. |
 | `--action-text` | `#B24A3E` | Coral labels on light backgrounds: audience tags, card eyebrows, step numbers, FAQ “+”, situation titles, references label. | Korálové popisky na světlém pozadí: štítky publika, nadtitulky karet, čísla kroků, „+“ ve FAQ, názvy situací, nadpis referencí. |
 | `--night` | `#12263F` | Dark bands (`.band`), also as the overlay over band photos. | Tmavé pásy (`.band`), také jako překryv přes fotky v pásech. |
 
@@ -117,7 +117,7 @@ Všechny styly jsou v `assets/css/theme.css`. Každá barva je definovaná jedno
 | `#E6C0C6` | `#12263F` | 9.25 | Any text / Jakýkoli text |
 | `#E26A5C` | `#12263F` | 4.69 | Any text / Jakýkoli text |
 | `#3A78B2` | `#12263F` | 3.28 | Lines only / Jen linky |
-| `#12263F` | `#E6C0C6` | 9.25 | Step numbers / Čísla kroků |
+| `#12263F` | `#E26A5C` | 4.69 | Step numbers / Čísla kroků |
 | `#234B78` | `#E6C0C6` | 5.41 | Table header / Záhlaví tabulky |
 | `#FFFFFF` | `#3A78B2` | 4.66 | Primary social button / Hlavní sociální tlačítko |
 | `#FAF6F0` | `#234B78` | 8.30 | Dark mode surfaces / Plochy v tmavém režimu |
@@ -149,7 +149,7 @@ Odstíny pro karty na Home se míchají v CSS přes `color-mix()`, nikdy se nep�
 | Body / Text | Arial | 16 px (`--text-m`), lead 18 px (`--text-l`) |
 | Small / Malý text | Arial | 14 px (`--text-s`), footer 12 px |
 | Labels / Popisky | Arial bold, uppercase, letter-spacing .08–.1em | 13–14 px |
-| Step numbers / Čísla kroků | Arial 800, `--night` in a `--soft` circle | 21 px, circle 32 px |
+| Step numbers / Čísla kroků | Arial 800, `--night` in an `--action` circle | 21 px, circle 32 px |
 
 ### Layout / Rozvržení
 

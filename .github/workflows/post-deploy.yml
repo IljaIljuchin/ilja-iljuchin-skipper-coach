@@ -36,6 +36,21 @@ jobs:
           name: playwright-report
           path: tests/playwright-report
           retention-days: 14
+      # Fresh screenshots of this deployment, saved outside the baselines. To accept
+      # an approved visual change, copy them into tests/e2e/__screenshots__ and commit.
+      - name: Current screenshots (candidates for new baselines)
+        if: always()
+        continue-on-error: true
+        env:
+          UPDATE_SNAPSHOTS: '1'
+          SNAPSHOT_DIR: ${{ runner.temp }}/visual
+        run: npx playwright test visual --update-snapshots --retries 0 --reporter list
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-screenshots
+          path: ${{ runner.temp }}/visual
+          retention-days: 30
 
   lighthouse:
     name: Lighthouse (production)

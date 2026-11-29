@@ -97,6 +97,20 @@ test('old URLs redirect', async ({ page }) => {
   }
 });
 
+test('production: iljuchin.cz lands on the Czech pages with styles', async ({ page, baseURL }) => {
+  test.skip(baseURL !== 'https://www.iljuchin.com', 'domain redirects exist on production only');
+  const cases: [string, string][] = [
+    ['https://iljuchin.cz/', 'https://www.iljuchin.com/cs'],
+    ['https://www.iljuchin.cz/coach', 'https://www.iljuchin.com/cs/coach'],
+    ['https://www.iljuchin.cz/assets/css/theme.css', 'https://www.iljuchin.com/assets/css/theme.css'],
+  ];
+  for (const [from, to] of cases) {
+    const res = await page.request.get(from);
+    expect(res.status(), from).toBe(200);
+    expect(res.url(), from).toBe(to);
+  }
+});
+
 test('missing pages return the 404 page', async ({ page }) => {
   const res = await page.goto('/this-page-does-not-exist');
   expect(res?.status()).toBe(404);

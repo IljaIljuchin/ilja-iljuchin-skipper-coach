@@ -44,7 +44,7 @@ Main call to action per page:
 
 Visual restraint: boxes (background + border) are reserved for highlights only — the two worlds on Home (`.experience`) and the bottom call-to-action section (`.page-bridge`). Everything else uses thin domain-colored lines. Do not introduce new card styles.
 
-Colours: the pink / blue / ink-blue split by world is used only on the three Home cards. Everywhere else one system: uppercase labels (audience tags, card eyebrows, column labels) are coral: `--action-text` on light backgrounds, `--action` on the dark bands; lines are blue (`--accent`) on white and coral (`--action`) on the dark bands, where card headings are coral too; step numbers are dark in a pink circle.
+Colours: the pink / blue / ink-blue split by world is used only on the three Home cards. Everywhere else one system: uppercase labels (audience tags, card eyebrows, column labels) are coral: `--action-text` on light backgrounds, `--action` on the dark bands; lines are blue (`--accent`) on white and coral (`--action`) on the dark bands, where card headings are coral too; step numbers are dark in a coral (`--action`) circle.
 
 FAQ (`coach.html`, `programs.html`, `skipper.html`): `.faq` section with `.faq-intro` (heading only, 1/3) and `.faq-list` (2/3). Each page also carries a `FAQPage` JSON-LD block in `<head>`; whenever a question or answer changes, update both.
 

@@ -3,6 +3,10 @@
 Work that is planned but not scheduled yet. Newest decisions first.
 
 ## Next
+- **Ask the owner about UptimeRobot** – he sets up the 5 keyword monitors himself (runbook 5.1); ask whether they are done and check they are green.
+- **Portrait centring** – wherever a personal photo sits above a quote (About, Coach, Skipper), centre the photo on the width of the quote block; keep the quote left-aligned.
+- **Show more on long card lists** – "Does this sound familiar?" (Coach) and "What you can develop at sea" (Programmes): show two cards, then a Show more button, like the Read more elsewhere (EN + CZ).
+- **Branch protection and visual checks** – approved 2026-11-29, in progress: PR-only merges into main with required checks, Playwright screenshot comparison of heroes, photo bands and portraits, band height and photo checks.
 - **References** – collect consented quotes, insert the stripe from docs/references-template.md on Home, Coach, Programs, Skipper (EN + CZ).
 
 ## Later

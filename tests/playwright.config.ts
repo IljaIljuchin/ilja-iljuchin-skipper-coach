@@ -5,6 +5,12 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './e2e',
   timeout: 30_000,
+  // Approved screenshots live in e2e/__screenshots__/<project>/; SNAPSHOT_DIR
+  // redirects them, so CI can save fresh screenshots without touching the baselines.
+  snapshotPathTemplate: `${process.env.SNAPSHOT_DIR || '{testDir}/__screenshots__'}/{projectName}/{arg}{ext}`,
+  expect: {
+    toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled', caret: 'hide' },
+  },
   retries: 1,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
