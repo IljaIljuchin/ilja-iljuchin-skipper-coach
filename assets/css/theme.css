@@ -272,8 +272,10 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .band-habit    { --band-img: url('/assets/img/band-wake-1600.webp');   --band-img-sm: url('/assets/img/band-wake-800.webp');   --band-pos: center 60%; --overlay: color-mix(in srgb, var(--night) 80%, transparent); }
 .qualifications { --band-img: url('/assets/img/band-clouds-1600.webp'); --band-img-sm: url('/assets/img/band-clouds-800.webp'); --band-pos: center 80%; --overlay: color-mix(in srgb, var(--night) 70%, transparent); }
 .band-bridge   { --band-img: url('/assets/img/band-bridge-1600.webp'); --band-img-sm: url('/assets/img/band-bridge-800.webp'); --band-pos: center 40%; --overlay: color-mix(in srgb, var(--night) 75%, transparent); }
-.band-crew     { --band-img: url('/assets/img/band-crew-waves-1600.webp'); --band-img-sm: url('/assets/img/band-crew-waves-800.webp'); --band-pos: 20% 25%; --overlay: color-mix(in srgb, var(--night) 80%, transparent); }
+.band-crew     { --band-img: url('/assets/img/band-crew-waves-1600.webp'); --band-img-sm: url('/assets/img/band-crew-waves-800.webp'); --band-pos: 20% 35%; --overlay: color-mix(in srgb, var(--night) 80%, transparent); }
 .band-night    { --band-img: url('/assets/img/band-night-1600.webp');  --band-img-sm: url('/assets/img/band-night-800.webp');  --band-pos: center 55%; --overlay: color-mix(in srgb, var(--night) 55%, transparent); }
+/* Skipper band is taller, so the crew in the photo shows, not just a head. */
+.band-crew > .subpage-section { padding-block: clamp(var(--section-gap), 12vw, 200px); }
 .read-more { display: none; }
 @media (max-width: 620px) {
   /* Long intro texts: first paragraph plus "Read more" (button added by site.js). */
