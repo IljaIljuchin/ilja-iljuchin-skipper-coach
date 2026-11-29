@@ -32,6 +32,8 @@ jobs:
         with:
           args: >-
             --root-dir ${{ github.workspace }}
+            --fallback-extensions html
+            --index-files index.html
             --exclude-path tests --exclude-path docs --exclude-path scripts
             --exclude 'linkedin\.com' --exclude 'facebook\.com'
             --exclude '^https://www\.iljuchin\.com'
