@@ -273,7 +273,7 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .qualifications { --band-img: url('/assets/img/band-clouds-1600.webp'); --band-img-sm: url('/assets/img/band-clouds-800.webp'); --band-pos: center 100%; --overlay: color-mix(in srgb, var(--night) 70%, transparent); }
 .band-bridge   { --band-img: image-set(url('/assets/img/band-bridge-v2-1600.webp') 1x, url('/assets/img/band-bridge-v2-3200.webp') 2x); --band-img-sm: image-set(url('/assets/img/band-bridge-v2-800.webp') 1x, url('/assets/img/band-bridge-v2-1600.webp') 2x); --band-pos: center 40%; --overlay: color-mix(in srgb, var(--night) 75%, transparent); }
 .band-crew     { --band-img: url('/assets/img/band-crew-level-1600.webp'); --band-img-sm: url('/assets/img/band-crew-level-800.webp'); --band-pos: center 35%; --overlay: color-mix(in srgb, var(--night) 80%, transparent); }
-.band-night    { --band-img: url('/assets/img/band-night-1600.webp');  --band-img-sm: url('/assets/img/band-night-800.webp');  --band-pos: center 55%; --overlay: color-mix(in srgb, var(--night) 65%, transparent); }
+.band-night    { --band-img: image-set(url('/assets/img/band-night-v2-1600.webp') 1x, url('/assets/img/band-night-v2-3200.webp') 2x); --band-img-sm: image-set(url('/assets/img/band-night-v2-800.webp') 1x, url('/assets/img/band-night-v2-1600.webp') 2x);  --band-pos: center 55%; --overlay: color-mix(in srgb, var(--night) 65%, transparent); }
 /* Photo bands on desktop: Home and Skipper share one height, Coach, Programmes and About a taller one; content stays centred. */
 @media (min-width: 621px) {
   .band { display: grid; align-content: center; }
