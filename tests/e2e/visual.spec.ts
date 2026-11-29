@@ -13,6 +13,7 @@ const SHOTS: [name: string, path: string, selector: string][] = [
   ['coach-portrait', '/coach', '.portrait'],
   ['coach-band', '/coach', '.band-bridge'],
   ['programs-hero', '/programs', '.hero'],
+  ['programs-portrait', '/programs', '.portrait'],
   ['programs-band', '/programs', '.band-night'],
   ['skipper-hero', '/skipper', '.hero'],
   ['skipper-portrait', '/skipper', '.portrait'],
