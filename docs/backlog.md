@@ -10,7 +10,7 @@ Work that is planned but not scheduled yet. Newest decisions first.
 
 ## Later
 - **Production monitoring** – daily GitHub check, GitHub and Vercel failure e-mails are in place; still to do by the owner: UptimeRobot keyword monitors, Search Console e-mail preferences, Vercel domain setting so iljuchin.cz lands on /cs. Details in the private infrastructure runbook (not in this repo).
-- **Sharper photos** – re-export band and portrait photos from the originals at 2400–3200 px and serve 1x/2x versions (image-set / srcset).
+- **Sharper photos** – done 2026-11-29 for Home band (band-wake-v2), Coach band (band-bridge-v2, 1x/2x via image-set) and the sailing portrait (portrait-960). Still needed from the owner as full-resolution originals (not via WhatsApp, which shrinks to 1600 px): hero (pink sunset, crew at the stern), About band (clouds with red sail), Skipper band (crew in waves), Programmes band (night shore with town lights), Coach headshot. Ask what photo 80 (sunset wake, not on the site) is meant for. Rule: every changed photo gets a new file name (7-day image cache).
 - **Conversion tracking** – separate cal.com event types for Coaching, Leadership at Sea and Skippering (one question each), then point each page's Book a call to its own type; later a cookieless analytics with events (Plausible or Umami) and CSP update.
 - **Google Business Profile** – fix the category (currently "Sailing club"), decide whether to show the street address, add description, hours, photos.
 - **Runs** – planned, underway and past voyages and workshops; `Event` structured data;
