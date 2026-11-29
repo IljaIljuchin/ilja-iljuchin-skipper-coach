@@ -137,6 +137,29 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
   .track-map { height: 60vh; }
 }
 
+/* Voyage admin (/tracking/admin, owner only). Plain form controls, no new card styles. */
+.admin-form label, .admin-label { display: block; margin: 14px 0 6px; font-weight: 700; }
+.admin-form input:not([type="checkbox"]) { width: 100%; max-width: 28rem; padding: 10px 12px; border: 1px solid var(--soft); border-radius: 6px; font: inherit; color: var(--ink); background: var(--page); }
+.admin-form input[type="file"] { padding: 8px 0; border: 0; }
+.admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.admin-devices label { display: inline-flex; gap: 6px; align-items: center; margin: 6px 18px 0 0; font-weight: 400; }
+.admin-head, .admin-actions, .admin-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.admin-head { justify-content: space-between; }
+.admin-head h2 { margin: 0; }
+.admin-actions { margin-top: 20px; }
+.admin-btn { padding: 6px 12px; border: 1px solid var(--accent); border-radius: 6px; background: var(--page); color: var(--ink); font: 700 14px/1.3 Arial, Helvetica, sans-serif; cursor: pointer; }
+.admin-btn:hover { border-color: var(--ink); }
+.admin-msg { min-height: 1.4em; margin: 8px 0; font-size: var(--text-s); }
+.admin-hint { margin: 18px 0 0; font-size: var(--text-s); }
+.admin-table-wrap { overflow-x: auto; }
+.admin-table-wrap .admin-list { width: 100%; max-width: none; margin-top: 12px; }
+.admin-voyage { margin-top: var(--section-gap); padding-top: 8px; border-top: 1px solid var(--accent); }
+.admin-marks { margin: 12px 0 0; padding-left: 20px; }
+.admin-marks li { margin: 6px 0; }
+.admin-help { margin-top: var(--section-gap); }
+.admin-help summary { cursor: pointer; font-weight: 700; }
+@media (max-width: 620px) { .admin-grid { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- Bio + portrait ---------- */
 .content {
   display: grid;

@@ -3,7 +3,7 @@
 Work that is planned but not scheduled yet. Newest decisions first.
 
 ## Next
-- **Voyage tracking** – hidden /tracking page with OSM + OpenSeaMap, planned GPX route and live positions from Traccar Client; proposal in docs/tracking-proposal.md, decisions made 2026-11-29 (phone primary, old Android backup, 60 min delay, free tiers only, one page for every voyage via /tracking/<slug>). Built and tested on dev 2026-11-29; privacy notice (EN + CZ + PDFs) and CLAUDE.md updated the same day. Next: production, then a test drive with Traccar Client.
+- **Voyage tracking** – hidden /tracking page with OSM + OpenSeaMap, planned GPX route and live positions from Traccar Client; proposal in docs/tracking-proposal.md, decisions made 2026-11-29 (phone primary, old Android backup, 60 min delay, free tiers only, one page for every voyage via /tracking/<slug>). Built and tested on dev 2026-11-29; privacy notice (EN + CZ + PDFs) and CLAUDE.md updated the same day. In production since 2026-11-30 with a test drive. Voyage admin /tracking/admin built on dev 2026-11-30, waiting for the owner's review.
 - **Portrait centring** – wherever a personal photo sits above a quote (About, Coach, Skipper), centre the photo on the width of the quote block; keep the quote left-aligned.
 - **Show more on long card lists** – "Does this sound familiar?" (Coach) and "What you can develop at sea" (Programmes): show two cards, then a Show more button, like the Read more elsewhere (EN + CZ).
 - **Coach portrait** – Coach temporarily shows the About business portrait (portrait-about-wide-640, since 2026-11-29). The owner will pick another photo; its circle should show as much as About and Skipper. The old tight headshot-960.webp stays in assets/img until then.

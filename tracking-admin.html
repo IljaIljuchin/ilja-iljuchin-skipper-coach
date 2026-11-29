@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ilja Iljuchin — Správa plaveb</title>
+<meta name="description" content="Správa plaveb pro sledování polohy lodi.">
+<meta name="author" content="Ilja Iljuchin">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://www.iljuchin.com/tracking/admin">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ilja Iljuchin">
+<meta property="og:title" content="Ilja Iljuchin — Správa plaveb">
+<meta property="og:description" content="Správa plaveb pro sledování polohy lodi.">
+<meta property="og:url" content="https://www.iljuchin.com/tracking/admin">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://www.iljuchin.com/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dva členové posádky na palubě plachetnice při západu slunce">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ilja Iljuchin — Správa plaveb">
+<meta name="twitter:description" content="Správa plaveb pro sledování polohy lodi.">
+<meta name="twitter:image" content="https://www.iljuchin.com/assets/img/og-image.jpg">
+<meta name="twitter:image:alt" content="Dva členové posádky na palubě plachetnice při západu slunce">
+
+<link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/assets/css/theme.css?v=20261129235604">
+</head>
+<body>
+<a class="skip-link" href="#main">Přejít na obsah</a>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <nav class="site-nav" aria-label="Hlavní navigace">
+      <a href="/cs">Úvod</a>
+      <a href="/cs/coach">Kouč</a>
+      <a href="/cs/programs">Programy</a>
+      <a href="/cs/skipper">Skipper</a>
+      <a href="/cs/about">O mně</a>
+      <a class="lang-switch" href="/" lang="en" hreflang="en" aria-label="English"><img src="/assets/img/flags/flag-en.svg" width="22" height="22" alt=""></a>
+    </nav>
+    <div class="hero-copy">
+      <h1>Ilja Iljuchin <span class="role">Správa plaveb</span></h1>
+    </div>
+  </div>
+</section>
+
+<section class="wrap subpage-section track-admin" aria-labelledby="admin-title">
+  <div id="admin-login" hidden>
+    <h2 id="admin-title">Přihlášení</h2>
+    <p class="lead">Zadejte správcovský klíč. Prohlížeč si ho zapamatuje, příště už ho zadávat nemusíte.</p>
+    <form id="login-form" class="admin-form">
+      <label for="admin-key">Správcovský klíč</label>
+      <input id="admin-key" type="password" autocomplete="current-password" required>
+      <button class="cta" type="submit">Přihlásit</button>
+      <p id="login-msg" class="admin-msg" role="alert"></p>
+    </form>
+  </div>
+
+  <div id="admin-app" hidden>
+    <div class="admin-head">
+      <h2>Plavby</h2>
+      <button id="new-voyage" class="cta" type="button">Nová plavba</button>
+    </div>
+    <p id="list-msg" class="admin-msg" role="status"></p>
+    <div class="admin-table-wrap">
+      <table class="retention admin-list">
+        <thead><tr><th scope="col">Plavba</th><th scope="col">Termín</th><th scope="col">Stav</th><th scope="col">Odkaz pro sdílení</th><th scope="col">Akce</th></tr></thead>
+        <tbody id="voyage-list"></tbody>
+      </table>
+    </div>
+
+    <form id="voyage-form" class="admin-form admin-voyage" hidden>
+      <h2 id="form-title">Nová plavba</h2>
+      <div class="admin-grid">
+        <div><label for="f-title-cs">Název česky</label><input id="f-title-cs" type="text" required maxlength="120" placeholder="Baltský okruh 2027"></div>
+        <div><label for="f-title">Název anglicky</label><input id="f-title" type="text" required maxlength="120" placeholder="Baltic loop 2027"></div>
+        <div><label for="f-from">Začátek</label><input id="f-from" type="datetime-local" required></div>
+        <div><label for="f-to">Konec</label><input id="f-to" type="datetime-local" required></div>
+        <div><label for="f-delay">Zpoždění zobrazení (minuty)</label><input id="f-delay" type="number" min="0" max="1440" step="5" value="60" required></div>
+        <div><span class="admin-label">Zařízení</span><div id="f-devices" class="admin-devices"></div></div>
+      </div>
+      <label for="f-gpx">Plánovaná trasa (GPX z OpenSeaMap)</label>
+      <input id="f-gpx" type="file" accept=".gpx,application/gpx+xml">
+      <p id="gpx-msg" class="admin-msg"></p>
+      <p class="admin-hint">Body s názvem (start, cíl, přístavy): klikněte do mapy a napište název. Zobrazí se jako červený kroužek.</p>
+      <div id="admin-map" class="track-map"></div>
+      <ul id="f-marks" class="admin-marks"></ul>
+      <div class="admin-actions">
+        <button class="cta" type="submit">Uložit plavbu</button>
+        <button id="cancel-form" class="admin-btn" type="button">Zrušit</button>
+      </div>
+      <p id="form-msg" class="admin-msg" role="status"></p>
+    </form>
+
+    <details class="admin-help">
+      <summary>Jak na novou plavbu</summary>
+      <ol>
+        <li>Na map.openseamap.org zakreslete trasu v plánovači a exportujte ji jako GPX.</li>
+        <li>Tady klikněte na Nová plavba, vyplňte názvy a termín, nahrajte GPX a kliknutím do mapy přidejte přístavy. Uložte.</li>
+        <li>V seznamu zkopírujte odkaz (česky nebo anglicky) a pošlete ho posádce a blízkým.</li>
+        <li>V mobilu v Traccar Clientu před vyplutím zapněte Continuous tracking, po plavbě ho vypněte. Nic jiného se v mobilu nemění.</li>
+      </ol>
+      <p>Poloha se zobrazuje jen v termínu plavby a se zadaným zpožděním. Body polohy se po 12 měsících samy smažou.</p>
+    </details>
+    <p><button id="logout" class="admin-btn" type="button">Odhlásit</button></p>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">
+  <span>&copy; <span data-year>2026</span> Ing. Ilja Iljuchin · Skipper &amp; Coach · IČO 88162541 · <a href="/cs/privacy">Ochrana osobních údajů</a></span>
+  <span>Aktualizováno: <time class="last-updated" datetime="2026-11-29T23:56:04Z">29 November 2026</time></span>
+</footer>
+<script src="/assets/vendor/leaflet/leaflet.js" defer></script>
+<script src="/assets/js/tracking-admin.js" defer></script>
+<script src="/assets/js/site.js?v=20261129235604" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31d93321d2084221b8469917cc4ae066"}'></script>
+</body>
+</html>

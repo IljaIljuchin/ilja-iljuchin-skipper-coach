@@ -4,6 +4,7 @@
 // (never from this public repository).
 //
 //   node scripts/voyage.mjs ids phone android            identifiers for Traccar Client
+//   node scripts/voyage.mjs admin-key                    key for /tracking/admin
 //   node scripts/voyage.mjs put --slug kastela-gibraltar-2026 --title "Kaštela – Gibraltar" \
 //        --title-cs "Kaštela – Gibraltar" --from 2026-12-01T08:00Z --to 2026-12-20T18:00Z \
 //        --devices phone,android [--delay 60] [--gpx route.gpx] [--mark "Malmö:55.62,12.97"] [--base https://www.iljuchin.com]
@@ -26,6 +27,8 @@ function secret() {
   throw new Error('TRACK_SECRET not found');
 }
 const hmac = (label) => createHmac('sha256', secret()).update(label).digest('hex');
+// Same rule as api/_lib.js: TRACK_ADMIN_KEY if set, otherwise derived from TRACK_SECRET.
+const adminKey = () => process.env.TRACK_ADMIN_KEY || hmac('admin');
 
 function args(list) {
   const out = { mark: [] };
@@ -50,7 +53,7 @@ function parseGpx(xml) {
 }
 
 async function call(method, base, path, body) {
-  const headers = { Authorization: `Bearer ${hmac('admin')}`, 'Content-Type': 'application/json' };
+  const headers = { Authorization: `Bearer ${adminKey()}`, 'Content-Type': 'application/json' };
   if (process.env.VERCEL_BYPASS) headers['x-vercel-protection-bypass'] = process.env.VERCEL_BYPASS;
   const res = await fetch(base + path, { method, headers, body: body && JSON.stringify(body) });
   console.log(res.status, await res.text());
@@ -60,7 +63,9 @@ async function call(method, base, path, body) {
 const [cmd, ...rest] = process.argv.slice(2);
 const a = args(rest);
 const base = a.base || 'https://www.iljuchin.com';
-if (cmd === 'ids') {
+if (cmd === 'admin-key') {
+  console.log(adminKey());
+} else if (cmd === 'ids') {
   for (const name of rest) console.log(`${name}: ${name}-${hmac(`device:${name}`).slice(0, 16)}`);
 } else if (cmd === 'put') {
   const gpx = a.gpx ? parseGpx(readFileSync(a.gpx, 'utf8')) : { route: [], marks: [] };

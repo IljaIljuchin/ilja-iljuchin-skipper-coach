@@ -6,6 +6,7 @@ import { createHmac } from 'node:crypto';
 // it writes only to the test device "ci" (keeps 20 points) and the voyage "ci-test".
 const SECRET = process.env.TRACK_SECRET;
 const hmac = (label: string) => createHmac('sha256', SECRET!).update(label).digest('hex');
+const adminKey = () => process.env.TRACK_ADMIN_KEY || hmac('admin');
 
 test.beforeEach(async ({ page, baseURL }) => {
   const secret = process.env.VERCEL_BYPASS;
@@ -39,7 +40,7 @@ test('tracking round trip: Traccar positions appear on the voyage', async ({ pag
   const id = `ci-${hmac('device:ci').slice(0, 16)}`;
   const now = Date.now();
   const put = await page.request.put('/api/voyage', {
-    headers: { Authorization: `Bearer ${hmac('admin')}` },
+    headers: { Authorization: `Bearer ${adminKey()}` },
     data: {
       slug: 'ci-test', title: 'CI test voyage', titleCs: 'Testovací plavba',
       from: new Date(now - 3600e3).toISOString(), to: new Date(now + 3600e3).toISOString(),
@@ -62,4 +63,38 @@ test('tracking round trip: Traccar positions appear on the voyage', async ({ pag
   await page.goto('/tracking/ci-test');
   await expect(page.locator('#stat-cog')).toHaveText('250°');
   await expect(page.locator('.track-label')).toHaveText('Kaštela');
+});
+
+test('voyage admin: hidden page, key required', async ({ page }) => {
+  const res = await page.goto('/tracking/admin');
+  expect(res?.status()).toBe(200);
+  expect(res?.headers()['x-robots-tag']).toContain('noindex');
+  await expect(page.locator('#login-form')).toBeVisible();
+  expect((await page.request.get('/api/voyage')).status()).toBe(401);
+  expect((await page.request.get('/api/voyage', { headers: { Authorization: 'Bearer wrong-key-wrong-key-wrong-key-12345' } })).status()).toBe(401);
+});
+
+test('voyage admin: log in, create, list and delete a voyage', async ({ page }) => {
+  test.skip(!SECRET, 'TRACK_SECRET not set');
+  const auth = { Authorization: `Bearer ${adminKey()}` };
+  const now = Date.now();
+  const put = await page.request.put('/api/voyage', {
+    headers: auth,
+    data: { title: 'CI admin test', titleCs: 'Test správy', from: new Date(now).toISOString(), to: new Date(now + 86400e3).toISOString(),
+      devices: ['ci'], route: [[54.83, 9.89], [55.62, 12.97]], marks: [{ name: 'Malmö', lat: 55.62, lon: 12.97 }] },
+  });
+  expect(put.status()).toBe(200);
+  const { slug } = await put.json();
+  expect(slug).toMatch(/^ci-admin-test-[0-9a-f]{6}$/);
+  const one = await (await page.request.get(`/api/voyage?v=${slug}`, { headers: auth })).json();
+  expect(one.marks[0].name).toBe('Malmö');
+
+  await page.goto('/tracking/admin');
+  await page.fill('#admin-key', adminKey());
+  await page.click('#login-form button');
+  await expect(page.locator('#voyage-list')).toContainText('Test správy');
+
+  expect((await page.request.delete(`/api/voyage?v=${slug}`, { headers: auth })).status()).toBe(200);
+  const list = await (await page.request.get('/api/voyage', { headers: auth })).json();
+  expect(list.voyages.map((v: { slug: string }) => v.slug)).not.toContain(slug);
 });

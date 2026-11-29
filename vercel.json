@@ -162,6 +162,10 @@
   ],
   "rewrites": [
     {
+      "source": "/tracking/admin",
+      "destination": "/tracking-admin"
+    },
+    {
       "source": "/tracking/:voyage",
       "destination": "/tracking"
     },

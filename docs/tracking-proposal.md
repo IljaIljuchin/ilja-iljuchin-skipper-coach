@@ -83,7 +83,9 @@ https://www.iljuchin.com/tracking/baltic-2027-x7k2      ← klientská plavba, o
 4. Vítr: ne, do backlogu.
 5. Ochrana osobních údajů: upravit hned po otestování na dev, před schválením do produkce.
 
-## Návrh: plavby si zakládá majitel sám (2026-11-30)
+## Návrh: plavby si zakládá majitel sám (2026-11-30) – postaveno na dev 2026-11-30
+
+Rozhodnutí: správcovský klíč (možnost výměny přes `TRACK_ADMIN_KEY`), skončené plavby zůstávají jako záznam.
 
 Cíl: novou plavbu založit bez programátora, z počítače i z mobilu, za pár minut.
 

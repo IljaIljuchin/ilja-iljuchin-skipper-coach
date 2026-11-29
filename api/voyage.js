@@ -1,30 +1,85 @@
-// Voyages (admin only, Authorization: Bearer <admin key>).
-//   PUT    /api/voyage   JSON {slug, title, titleCs?, from, to, devices[], delayMin?, route[[lat,lon]], marks[{name,lat,lon}]}
+// Voyages (admin only, header Authorization: Bearer <admin key>). Used by /tracking/admin.
+//   GET    /api/voyage              list: [{slug, title, titleCs, from, to, delayMin, devices}], plus known devices
+//   GET    /api/voyage?v=<slug>     one voyage with route and marks (for editing)
+//   PUT    /api/voyage              create or update. JSON {slug?, title, titleCs?, from, to, devices[], delayMin?,
+//                                   route[[lat,lon]], marks[{name,lat,lon}]}; without slug a new one is generated
 //   DELETE /api/voyage?v=<slug>
-// Use scripts/voyage.mjs rather than calling this by hand.
+const crypto = require('crypto');
 const { redis, isAdmin, SLUG } = require('./_lib');
+
+const RESERVED = new Set(['admin']);
+
+// Readable address from the title plus a random ending, so nobody can guess it.
+function newSlug(title) {
+  const base = String(title).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'voyage';
+  return `${base}-${crypto.randomBytes(3).toString('hex')}`;
+}
+
+async function scan(pattern) {
+  const keys = [];
+  let cursor = '0';
+  do {
+    const [[next, batch]] = await redis([['SCAN', cursor, 'MATCH', pattern, 'COUNT', '500']]);
+    cursor = next;
+    keys.push(...batch);
+  } while (cursor !== '0');
+  return keys;
+}
+
+const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : null);
+
+function clean(v) {
+  const route = (Array.isArray(v.route) ? v.route : []).slice(0, 5000)
+    .map((p) => [num(p[0]), num(p[1])]).filter((p) => p[0] !== null && p[1] !== null);
+  const marks = (Array.isArray(v.marks) ? v.marks : []).slice(0, 100)
+    .map((m) => ({ name: String(m.name || '').slice(0, 60), lat: num(m.lat), lon: num(m.lon) }))
+    .filter((m) => m.name && m.lat !== null && m.lon !== null);
+  return {
+    title: String(v.title).slice(0, 120),
+    titleCs: v.titleCs ? String(v.titleCs).slice(0, 120) : undefined,
+    from: new Date(v.from).toISOString(), to: new Date(v.to).toISOString(),
+    devices: v.devices.map(String).filter((d) => /^[a-z0-9]{1,20}$/.test(d)),
+    delayMin: Number.isFinite(Number(v.delayMin)) ? Math.max(0, Math.min(1440, Number(v.delayMin))) : 60,
+    route, marks,
+  };
+}
 
 module.exports = async (req, res) => {
   res.setHeader('X-Robots-Tag', 'noindex');
+  res.setHeader('Cache-Control', 'no-store');
   if (!isAdmin(req)) return res.status(401).send('unauthorised');
+  const q = req.query || {};
   try {
+    if (req.method === 'GET' && q.v) {
+      const [raw] = await redis([['GET', `voy:${q.v}`]]);
+      if (!raw) return res.status(404).send('not found');
+      return res.status(200).json({ slug: q.v, ...JSON.parse(raw) });
+    }
+    if (req.method === 'GET') {
+      const keys = await scan('voy:*');
+      const raws = keys.length ? (await redis([['MGET', ...keys]]))[0] : [];
+      const voyages = raws.map((raw, i) => {
+        const v = JSON.parse(raw);
+        return { slug: keys[i].slice(4), title: v.title, titleCs: v.titleCs, from: v.from, to: v.to,
+          delayMin: v.delayMin, devices: v.devices };
+      }).sort((a, b) => b.from.localeCompare(a.from));
+      const devices = (await scan('pts:*')).map((k) => k.slice(4)).filter((d) => d !== 'ci');
+      return res.status(200).json({ voyages, devices });
+    }
     if (req.method === 'PUT') {
-      const v = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
-      const okDates = Number.isFinite(Date.parse(v.from)) && Number.isFinite(Date.parse(v.to));
-      if (!SLUG.test(v.slug || '') || !v.title || !okDates || !Array.isArray(v.devices) || !v.devices.length) {
-        return res.status(400).send('slug, title, from, to and devices are required');
+      const v = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
+      const okDates = Number.isFinite(Date.parse(v.from)) && Number.isFinite(Date.parse(v.to)) && Date.parse(v.to) > Date.parse(v.from);
+      if (!v.title || !okDates || !Array.isArray(v.devices) || !v.devices.length) {
+        return res.status(400).send('title, from < to and at least one device are required');
       }
-      const voyage = {
-        title: String(v.title), titleCs: v.titleCs ? String(v.titleCs) : undefined,
-        from: new Date(v.from).toISOString(), to: new Date(v.to).toISOString(),
-        devices: v.devices.map(String), delayMin: Number.isFinite(v.delayMin) ? v.delayMin : 60,
-        route: Array.isArray(v.route) ? v.route : [], marks: Array.isArray(v.marks) ? v.marks : [],
-      };
-      await redis([['SET', `voy:${v.slug}`, JSON.stringify(voyage)]]);
-      return res.status(200).json({ ok: true, slug: v.slug });
+      const slug = v.slug ? String(v.slug) : newSlug(v.title);
+      if (!SLUG.test(slug) || RESERVED.has(slug)) return res.status(400).send('bad slug');
+      await redis([['SET', `voy:${slug}`, JSON.stringify(clean(v))]]);
+      return res.status(200).json({ ok: true, slug });
     }
     if (req.method === 'DELETE') {
-      const slug = String((req.query || {}).v || '');
+      const slug = String(q.v || '');
       if (!SLUG.test(slug)) return res.status(400).send('bad slug');
       await redis([['DEL', `voy:${slug}`]]);
       return res.status(200).json({ ok: true });

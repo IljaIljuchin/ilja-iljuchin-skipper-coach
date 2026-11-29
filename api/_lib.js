@@ -40,9 +40,16 @@ function deviceFromId(id) {
   return same(m[2], hmac(`device:${m[1]}`).slice(0, 16)) ? m[1] : null;
 }
 
+// The admin key is TRACK_ADMIN_KEY when set (rotate it without touching the devices),
+// otherwise derived from TRACK_SECRET.
+function adminKey() {
+  return process.env.TRACK_ADMIN_KEY || (SECRET ? hmac('admin') : '');
+}
+
 function isAdmin(req) {
+  const key = adminKey();
   const auth = String(req.headers.authorization || '');
-  return Boolean(SECRET) && same(auth, `Bearer ${hmac('admin')}`);
+  return key.length >= 32 && same(auth, `Bearer ${key}`);
 }
 
 const SLUG = /^[a-z0-9][a-z0-9-]{1,63}$/;
