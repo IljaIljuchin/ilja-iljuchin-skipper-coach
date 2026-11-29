@@ -92,7 +92,12 @@
     },
     {
       "source": "/assets/docs/risk-policy.pdf",
-      "destination": "/assets/docs/risk-policy-en.pdf",
+      "destination": "/assets/docs/safety-policy-en.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/assets/docs/risk-policy-:lang(en|cs).pdf",
+      "destination": "/assets/docs/safety-policy-:lang.pdf",
       "permanent": true
     }
   ],

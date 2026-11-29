@@ -1,4 +1,4 @@
-/* Risk Policy – print styles, brand tokens from iljuchin.com theme.css */
+/* Safety Policy – print styles, brand tokens from iljuchin.com theme.css */
 :root {
   --ink: #234B78;
   --accent: #3A78B2;
@@ -20,7 +20,7 @@
   size: A4;
   margin: 18mm 17mm 20mm 17mm;
   @bottom-left {
-    content: "Ing. Ilja Iljuchin · Risk Policy";
+    content: "Ing. Ilja Iljuchin · Safety Policy";
     font: 8pt Arial, Helvetica, sans-serif;
     color: #3A78B2;
   }

@@ -21,7 +21,7 @@ cs/                   Czech versions of the pages
 assets/css/theme.css  The only stylesheet (colour tokens in :root)
 assets/js/site.js     Footer dates, reference carousel, "Read more" on phones
 assets/img/           Images (hero, band photos, portraits, share images), flags/
-assets/docs/          Downloadable PDFs (Risk Policy, privacy notice)
+assets/docs/          Downloadable PDFs (Safety Policy, privacy notice)
 contact.vcf           Contact card (its URL is printed in QR codes, keep it at the root)
 robots.txt, sitemap.xml, vercel.json, favicons
 docs/                 Working documents, not deployed (backlog, Czech glossary, templates, PDF sources)
@@ -112,7 +112,7 @@ Všechny styly jsou v `assets/css/theme.css`. Každá barva je definovaná jedno
 | `#3A78B2` | `#FAF6F0` | 4.33 | Large text only / Jen velký text |
 | `#B24A3E` | `#FFFFFF` / `#FAF6F0` | 5.33 / 4.95 | Any text / Jakýkoli text |
 | `#FFFFFF` | `#E26A5C` | 3.26 | Large text only (CTA 20 px bold) / Jen velký text |
-| `#FFFFFF` | `#B24A3E` | 5.33 | Any text, e.g. Risk Policy high-risk labels / Jakýkoli text, např. štítky vysokého rizika v Risk Policy |
+| `#FFFFFF` | `#B24A3E` | 5.33 | Any text, e.g. Safety Policy high-risk labels / Jakýkoli text, např. štítky vysokého rizika v Safety Policy |
 | `#E26A5C` | `#FFFFFF` | 3.26 | Not for text / Ne pro text → `--action-text` |
 | `#E6C0C6` | `#FFFFFF` | 1.65 | Lines only / Jen linky |
 | `#FAF6F0` | `#12263F` | 14.19 | Any text / Jakýkoli text |
@@ -167,7 +167,7 @@ Odstíny pro karty na Home se míchají v CSS přes `color-mix()`, nikdy se nep�
 - [Backlog](docs/backlog.md)
 - [Czech glossary](docs/cs-glossary.md)
 - [Reference stripe template](docs/references-template.md)
-- [Risk Policy sources](docs/risk-policy/)
+- [Safety Policy sources](docs/safety-policy/)
 
 ## Licence
 
