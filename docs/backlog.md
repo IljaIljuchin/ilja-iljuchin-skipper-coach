@@ -7,7 +7,7 @@ Work that is planned but not scheduled yet. Newest decisions first.
 
 ## Later
 - **Branch protection** – merge into `main` only through a pull request whose post-deploy checks on the dev preview have passed (GitHub branch protection rules).
-- **Production monitoring** – daily scheduled check of the live site with an e-mail on failure (scheduled GitHub Actions run, or an external service such as Checkly or UptimeRobot).
+- **Production monitoring** – daily GitHub check is in place; still to set up by the owner: UptimeRobot keyword monitors, Vercel and GitHub failure e-mails, Search Console e-mails, domain auto-renewal (WEDOS).
 - **Sharper photos** – re-export band and portrait photos from the originals at 2400–3200 px and serve 1x/2x versions (image-set / srcset).
 - **Conversion tracking** – separate cal.com event types for Coaching, Leadership at Sea and Skippering (one question each), then point each page's Book a call to its own type; later a cookieless analytics with events (Plausible or Umami) and CSP update.
 - **Google Business Profile** – fix the category (currently "Sailing club"), decide whether to show the street address, add description, hours, photos.

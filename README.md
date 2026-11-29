@@ -46,6 +46,7 @@ See [`docs/cs-glossary.md`](docs/cs-glossary.md) for consistent Czech terms.
 
 - **On every push** (`.github/workflows/static-checks.yml`): HTML validation and broken links.
 - **After every Vercel deployment** (`.github/workflows/post-deploy.yml`): Playwright tests on desktop and phone (pages, language switch, booking and form links, PDFs, redirects, 404, layout) and, on production, Lighthouse.
+- **Every day at 06:00 UTC** (`.github/workflows/production-check.yml`): the same Playwright tests against www.iljuchin.com; GitHub sends an e-mail when it fails.
 - Results: GitHub → Actions.
 
 ## Design / Vzhled

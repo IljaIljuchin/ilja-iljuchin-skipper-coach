@@ -1,0 +1,36 @@
+# Daily check of the live site www.iljuchin.com with the same Playwright tests
+# that run after every deployment. GitHub e-mails the owner when it fails.
+name: Production check
+
+on:
+  schedule:
+    - cron: '0 6 * * *'   # every day at 06:00 UTC (07:00 / 08:00 in Prague)
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    name: Playwright on www.iljuchin.com
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tests
+    env:
+      BASE_URL: https://www.iljuchin.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: tests/playwright-report
+          retention-days: 14
