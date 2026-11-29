@@ -64,6 +64,8 @@ async function write(req, res) {
     cmds.push(['ZADD', `pts:${device}`, String(p.t), [p.t, r(p.lat, 5), r(p.lon, 5), r(p.sog, 1), r(p.cog, 0)].join(',')]);
   }
   if (!cmds.length) return res.status(400).send('no valid position');
+  // Retention (privacy notice): positions go after 12 months; 13 months covers voyages ending later.
+  cmds.push(['ZREMRANGEBYSCORE', `pts:${device}`, '-inf', String(now - 396 * 86400e3)]);
   if (device === 'ci') cmds.push(['ZREMRANGEBYRANK', 'pts:ci', '0', '-21']); // test device keeps 20 points
   await redis(cmds);
   return res.status(200).send('ok');

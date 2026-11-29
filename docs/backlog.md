@@ -3,7 +3,7 @@
 Work that is planned but not scheduled yet. Newest decisions first.
 
 ## Next
-- **Voyage tracking** – hidden /tracking page with OSM + OpenSeaMap, planned GPX route and live positions from Traccar Client; proposal in docs/tracking-proposal.md, decisions made 2026-11-29 (phone primary, old Android backup, 60 min delay, free tiers only, one page for every voyage via /tracking/<slug>). Right after it is built and tested on dev, before production: update the privacy notice (EN + CZ + PDFs) for OSM/OpenSeaMap tiles and Upstash, and the CLAUDE.md rule that the site stores nothing.
+- **Voyage tracking** – hidden /tracking page with OSM + OpenSeaMap, planned GPX route and live positions from Traccar Client; proposal in docs/tracking-proposal.md, decisions made 2026-11-29 (phone primary, old Android backup, 60 min delay, free tiers only, one page for every voyage via /tracking/<slug>). Built and tested on dev 2026-11-29; privacy notice (EN + CZ + PDFs) and CLAUDE.md updated the same day. Next: production, then a test drive with Traccar Client.
 - **Ask the owner about UptimeRobot** – he sets up the 5 keyword monitors himself (runbook 5.1); ask whether they are done and check they are green.
 - **Portrait centring** – wherever a personal photo sits above a quote (About, Coach, Skipper), centre the photo on the width of the quote block; keep the quote left-aligned.
 - **Show more on long card lists** – "Does this sound familiar?" (Coach) and "What you can develop at sea" (Programmes): show two cards, then a Show more button, like the Read more elsewhere (EN + CZ).
