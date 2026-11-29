@@ -16,6 +16,7 @@ jobs:
         working-directory: tests
     env:
       BASE_URL: https://www.iljuchin.com
+      TRACK_SECRET: ${{ secrets.TRACK_SECRET }}
     steps:
       - uses: actions/checkout@v4
         with:

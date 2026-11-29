@@ -1,0 +1,108 @@
+// Voyage tracking.
+//   Write (Traccar Client, GPSLogger, OsmAnd protocol or Traccar JSON):
+//     GET/POST /api/track?id=<device id>&lat=..&lon=..&timestamp=..&speed=<knots>&bearing=..
+//     POST /api/track  {"device_id": "...", "location": {"timestamp": "...", "coords": {...}}}
+//   Read (the tracking page):
+//     GET /api/track?v=<voyage slug>
+// Points are kept per device in a sorted set; a voyage picks the points of its devices
+// inside its time window, shown with a delay (default 60 minutes).
+const { redis, deviceFromId, SLUG } = require('./_lib');
+
+const KNOTS_PER_MS = 1.943844;
+const MAX_POINTS = 4000;
+
+function num(v) {
+  const n = typeof v === 'number' ? v : parseFloat(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+function toMillis(v) {
+  if (v === undefined || v === null || v === '') return Date.now();
+  if (/^\d+(\.\d+)?$/.test(String(v))) {
+    const n = Number(v);
+    return n < 1e12 ? n * 1000 : n; // seconds or milliseconds
+  }
+  const t = Date.parse(v);
+  return Number.isFinite(t) ? t : null;
+}
+
+// Normalise every supported input format to [{id, t, lat, lon, sog, cog}].
+function readPoints(req) {
+  const q = { ...(req.query || {}) };
+  let body = req.body;
+  if (typeof body === 'string') {
+    try { body = JSON.parse(body); } catch { body = Object.fromEntries(new URLSearchParams(body)); }
+  }
+  const out = [];
+  if (body && typeof body === 'object' && body.location) {
+    const id = body.device_id || body.deviceId || q.id;
+    for (const loc of [].concat(body.location)) {
+      const c = loc.coords || {};
+      const speed = num(c.speed);
+      out.push({ id, t: toMillis(loc.timestamp), lat: num(c.latitude), lon: num(c.longitude),
+        sog: speed !== null && speed >= 0 ? speed * KNOTS_PER_MS : null, cog: num(c.heading) });
+    }
+    return out;
+  }
+  const p = { ...q, ...(body && typeof body === 'object' ? body : {}) };
+  out.push({ id: p.id || p.deviceid, t: toMillis(p.timestamp || p.time), lat: num(p.lat), lon: num(p.lon),
+    sog: num(p.speed), cog: num(p.bearing ?? p.heading ?? p.course) });
+  return out;
+}
+
+async function write(req, res) {
+  const points = readPoints(req);
+  const device = deviceFromId(points[0] && points[0].id);
+  if (!device) return res.status(401).send('unknown device');
+  const now = Date.now();
+  const cmds = [];
+  for (const p of points) {
+    const ok = p.lat !== null && p.lon !== null && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180
+      && p.t !== null && p.t < now + 10 * 60e3 && p.t > now - 400 * 86400e3;
+    if (!ok) continue;
+    const r = (n, d) => (n === null ? '' : Number(n.toFixed(d)));
+    cmds.push(['ZADD', `pts:${device}`, String(p.t), [p.t, r(p.lat, 5), r(p.lon, 5), r(p.sog, 1), r(p.cog, 0)].join(',')]);
+  }
+  if (!cmds.length) return res.status(400).send('no valid position');
+  if (device === 'ci') cmds.push(['ZREMRANGEBYRANK', 'pts:ci', '0', '-21']); // test device keeps 20 points
+  await redis(cmds);
+  return res.status(200).send('ok');
+}
+
+async function read(req, res) {
+  const slug = String(req.query.v || '');
+  if (!SLUG.test(slug)) return res.status(404).json({ error: 'not found' });
+  const [raw] = await redis([['GET', `voy:${slug}`]]);
+  if (!raw) return res.status(404).json({ error: 'not found' });
+  const v = JSON.parse(raw);
+  const delay = (v.delayMin ?? 60) * 60e3;
+  const from = Date.parse(v.from);
+  const until = Math.min(Date.parse(v.to), Date.now() - delay);
+  let track = [];
+  if (until > from) {
+    const results = await redis(v.devices.map((d) => ['ZRANGEBYSCORE', `pts:${d}`, String(from), String(until)]));
+    track = results.flat().map((m) => m.split(',').map((x) => (x === '' ? null : Number(x))));
+    track.sort((a, b) => a[0] - b[0]);
+    if (track.length > MAX_POINTS) {
+      const step = track.length / MAX_POINTS;
+      track = Array.from({ length: MAX_POINTS - 1 }, (_, i) => track[Math.floor(i * step)]).concat([track[track.length - 1]]);
+    }
+  }
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=60');
+  return res.status(200).json({
+    slug, title: v.title, titleCs: v.titleCs || v.title, from: v.from, to: v.to,
+    delayMin: v.delayMin ?? 60, route: v.route || [], marks: v.marks || [], track,
+  });
+}
+
+module.exports = async (req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex');
+  try {
+    if (req.method === 'GET' && req.query && req.query.v !== undefined) return await read(req, res);
+    if (req.method === 'GET' || req.method === 'POST') return await write(req, res);
+    return res.status(405).send('method not allowed');
+  } catch (err) {
+    console.error(err);
+    return res.status(500).send('error');
+  }
+};

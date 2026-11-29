@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ilja Iljuchin — Voyage tracking</title>
+<meta name="description" content="Where the boat is: planned route and position, shown with a delay.">
+<meta name="author" content="Ilja Iljuchin">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://www.iljuchin.com/tracking">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ilja Iljuchin">
+<meta property="og:title" content="Ilja Iljuchin — Voyage tracking">
+<meta property="og:description" content="Where the boat is: planned route and position, shown with a delay.">
+<meta property="og:url" content="https://www.iljuchin.com/tracking">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:image" content="https://www.iljuchin.com/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two crew members on the deck of a sailing yacht at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ilja Iljuchin — Voyage tracking">
+<meta name="twitter:description" content="Where the boat is: planned route and position, shown with a delay.">
+<meta name="twitter:image" content="https://www.iljuchin.com/assets/img/og-image.jpg">
+<meta name="twitter:image:alt" content="Two crew members on the deck of a sailing yacht at sunset">
+
+<link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/assets/css/theme.css?v=20261129210916">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/coach">Coach</a>
+      <a href="/programs">Programmes</a>
+      <a href="/skipper">Skipper</a>
+      <a href="/about">About</a>
+      <a class="lang-switch" href="/cs/tracking" lang="cs" hreflang="cs" aria-label="Česky"><img src="/assets/img/flags/flag-cs.svg" width="22" height="22" alt=""></a>
+    </nav>
+    <div class="hero-copy">
+      <h1>Ilja Iljuchin <span class="role">Voyage tracking</span></h1>
+    </div>
+  </div>
+</section>
+
+<section class="wrap subpage-section track" aria-labelledby="track-title">
+  <h2 id="track-title">Voyage tracking</h2>
+  <div class="detail-grid track-stats">
+    <article class="detail-card"><h3>Last position</h3><p id="stat-time">–</p><p id="stat-pos" class="track-sub"></p></article>
+    <article class="detail-card"><h3>Speed</h3><p id="stat-sog">–</p></article>
+    <article class="detail-card"><h3>Course</h3><p id="stat-cog">–</p></article>
+  </div>
+  <div id="track-map" class="track-map" role="region" aria-label="Map of the voyage"></div>
+  <p id="track-note" class="track-note" aria-live="polite"></p>
+</section>
+
+</main>
+<footer class="wrap">
+  <span>&copy; <span data-year>2026</span> Ing. Ilja Iljuchin · Skipper &amp; Coach · IČO 88162541 · <a href="/privacy">Privacy</a></span>
+  <span>Last updated: <time class="last-updated" datetime="2026-11-29T21:09:16Z">29 November 2026</time></span>
+</footer>
+<script src="/assets/vendor/leaflet/leaflet.js" defer></script>
+<script src="/assets/js/tracking.js" defer></script>
+<script src="/assets/js/site.js?v=20261129210916" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31d93321d2084221b8469917cc4ae066"}'></script>
+</body>
+</html>

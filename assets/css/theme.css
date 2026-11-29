@@ -124,6 +124,18 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 }
 .cta:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+/* ---------- Voyage tracking (hidden page /tracking/<voyage>) ---------- */
+.detail-grid.track-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.track-stats .detail-card p { margin: 0; font-size: 26px; font-weight: 700; }
+.track-stats .detail-card .track-sub { margin-top: 4px; font-size: var(--text-s); font-weight: 400; }
+.track-map { height: min(70vh, 640px); margin-top: 32px; border: 1px solid var(--soft); }
+.track-note { margin: 12px 0 0; font-size: var(--text-s); }
+.track-label { font-weight: 700; color: var(--ink); }
+@media (max-width: 620px) {
+  .detail-grid.track-stats { grid-template-columns: minmax(0, 1fr); }
+  .track-map { height: 60vh; }
+}
+
 /* ---------- Bio + portrait ---------- */
 .content {
   display: grid;

@@ -1,0 +1,86 @@
+// Voyage tracking page: /tracking/<voyage> (EN) and /cs/tracking/<voyage> (CZ).
+// Map: OpenStreetMap + OpenSeaMap seamarks (Leaflet, served from /assets/vendor).
+// Data: /api/track?v=<voyage> - planned route, marks and the delayed track.
+(function () {
+  'use strict';
+  var cs = document.documentElement.lang === 'cs';
+  var T = cs
+    ? { none: 'Plavba nenalezena. Zkontrolujte odkaz.', wait: 'Zatím žádná poloha. Zobrazuje se se zpožděním {d} min.',
+        delay: 'Poloha se zobrazuje se zpožděním {d} min.', kn: 'uzlu', route: 'Plánovaná trasa', track: 'Skutečná trasa' }
+    : { none: 'Voyage not found. Please check the link.', wait: 'No position yet. Positions are shown with a {d}-minute delay.',
+        delay: 'Positions are shown with a {d}-minute delay.', kn: 'kn', route: 'Planned route', track: 'Track sailed' };
+  var locale = cs ? 'cs-CZ' : 'en-GB';
+  var slug = location.pathname.replace(/\/+$/, '').split('/').pop();
+  var $ = function (id) { return document.getElementById(id); };
+  var css = getComputedStyle(document.documentElement);
+  var ink = css.getPropertyValue('--ink').trim() || '#234B78';
+  var coral = css.getPropertyValue('--action').trim() || '#E26A5C';
+
+  function dm(value, pos, neg) {
+    var a = Math.abs(value), d = Math.floor(a), m = (a - d) * 60;
+    return d + '° ' + m.toFixed(1).replace('.', cs ? ',' : '.') + '′ ' + (value >= 0 ? pos : neg);
+  }
+  function fmtTime(t) {
+    return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(t));
+  }
+  function fmtNum(n, digits) {
+    return new Intl.NumberFormat(locale, { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(n);
+  }
+
+  var sw = document.querySelector('.lang-switch');
+  if (sw && slug && slug !== 'tracking') sw.href = sw.getAttribute('href') + '/' + slug;
+
+  if (!slug || slug === 'tracking') { $('track-note').textContent = T.none; return; }
+
+  var map = L.map('track-map', { scrollWheelZoom: false, worldCopyJump: true });
+  map.attributionControl.setPrefix(false);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(map);
+  L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', {
+    maxZoom: 18, attribution: '© <a href="https://www.openseamap.org">OpenSeaMap</a>',
+  }).addTo(map);
+  map.setView([45, 10], 4);
+
+  var layers = L.layerGroup().addTo(map);
+  var fitted = false;
+
+  function render(v) {
+    $('track-title').textContent = cs ? v.titleCs : v.title;
+    layers.clearLayers();
+    var bounds = [];
+    if (v.route.length) {
+      L.polyline(v.route, { color: ink, weight: 2, dashArray: '6 6', opacity: 0.8 }).bindTooltip(T.route).addTo(layers);
+      bounds = bounds.concat(v.route);
+    }
+    v.marks.forEach(function (m) {
+      L.circleMarker([m.lat, m.lon], { radius: 5, color: ink, weight: 2, fillColor: '#fff', fillOpacity: 1 })
+        .bindTooltip(m.name, { permanent: true, direction: 'top', className: 'track-label' }).addTo(layers);
+      bounds.push([m.lat, m.lon]);
+    });
+    var pts = v.track.map(function (p) { return [p[1], p[2]]; });
+    if (pts.length) {
+      L.polyline(pts, { color: coral, weight: 3 }).bindTooltip(T.track).addTo(layers);
+      var last = v.track[v.track.length - 1];
+      L.circleMarker([last[1], last[2]], { radius: 8, color: '#fff', weight: 3, fillColor: coral, fillOpacity: 1 }).addTo(layers);
+      bounds = bounds.concat(pts);
+      $('stat-time').textContent = fmtTime(last[0]);
+      $('stat-pos').textContent = dm(last[1], cs ? 'S' : 'N', cs ? 'J' : 'S') + ', ' + dm(last[2], cs ? 'V' : 'E', cs ? 'Z' : 'W');
+      $('stat-sog').textContent = last[3] === null ? '–' : fmtNum(last[3], 1) + ' ' + T.kn;
+      $('stat-cog').textContent = last[4] === null ? '–' : Math.round(last[4]) + '°';
+      $('track-note').textContent = T.delay.replace('{d}', v.delayMin);
+    } else {
+      $('track-note').textContent = T.wait.replace('{d}', v.delayMin);
+    }
+    if (!fitted && bounds.length) { map.fitBounds(bounds, { padding: [30, 30], maxZoom: 12 }); fitted = true; }
+  }
+
+  function load() {
+    fetch('/api/track?v=' + encodeURIComponent(slug), { headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(render)
+      .catch(function () { if (!fitted) $('track-note').textContent = T.none; });
+  }
+  load();
+  setInterval(load, 120000);
+})();
