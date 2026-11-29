@@ -18,7 +18,7 @@
   --text-m: 16px;
   --text-l: 18px;
 
-  --hero-shade: linear-gradient(90deg, rgba(250,246,240,.98), rgba(250,246,240,.89) 29%, rgba(250,246,240,.54) 44%, transparent 68%);
+  --hero-shade: linear-gradient(90deg, rgba(250,246,240,.70), rgba(250,246,240,.48) 29%, rgba(250,246,240,.18) 44%, transparent 56%);
 }
 
 /* ---------- Base ---------- */
