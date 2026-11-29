@@ -4,13 +4,13 @@ Work that is planned but not scheduled yet. Newest decisions first.
 
 ## Next
 - **Voyage tracking** – hidden /tracking page with OSM + OpenSeaMap, planned GPX route and live positions from Traccar Client; proposal in docs/tracking-proposal.md, decisions made 2026-11-29 (phone primary, old Android backup, 60 min delay, free tiers only, one page for every voyage via /tracking/<slug>). Built and tested on dev 2026-11-29; privacy notice (EN + CZ + PDFs) and CLAUDE.md updated the same day. Next: production, then a test drive with Traccar Client.
-- **Ask the owner about UptimeRobot** – he sets up the 5 keyword monitors himself (runbook 5.1); ask whether they are done and check they are green.
 - **Portrait centring** – wherever a personal photo sits above a quote (About, Coach, Skipper), centre the photo on the width of the quote block; keep the quote left-aligned.
 - **Show more on long card lists** – "Does this sound familiar?" (Coach) and "What you can develop at sea" (Programmes): show two cards, then a Show more button, like the Read more elsewhere (EN + CZ).
 - **Coach portrait** – Coach temporarily shows the About business portrait (portrait-about-wide-640, since 2026-11-29). The owner will pick another photo; its circle should show as much as About and Skipper. The old tight headshot-960.webp stays in assets/img until then.
 - **References** – collect consented quotes, insert the stripe from docs/references-template.md on Home, Coach, Programs, Skipper (EN + CZ).
 
 ## Later
+- **Production monitoring – UptimeRobot (parked, working)** – 8 monitors up since 2026-11-29: homepage (HTTP), keyword checks on /about, /coach, /privacy, /programs, /skipper, and the privacy and Safety Policy PDFs. Public status page: https://stats.uptimerobot.com/i2hXVjb1mp. Later: decide whether to link the status page anywhere, add /cs pages and the tracking API, set alert contacts.
 - **Tracking: wind** – forecast wind at the boat's position on the tracking page, like the NYS tracker (idea, not needed now).
 - **Photo captions (parked)** – place and date captions were tried on 2026-11-29 and removed on the owner's request; code in commit d8a98a0 if wanted again. Data: hero Baltic Sea 23 Sep 2021; Home band Flensburg Fjord 18 Sep 2020; Coach band Fehmarnsund Bridge 18 Sep 2020; Programmes band Adriatic Sea off Split 18 Nov 2026; Skipper band Baltic Sea, wind force 5, 23 Sep 2021; About band Baltic Sea 23 Sep 2021; sailing portrait Baltic Sea 18 Sep 2020.
 - **Production monitoring** – daily GitHub check, GitHub and Vercel failure e-mails are in place; still to do by the owner: UptimeRobot keyword monitors, Search Console e-mail preferences, Vercel domain setting so iljuchin.cz lands on /cs. Details in the private infrastructure runbook (not in this repo).
