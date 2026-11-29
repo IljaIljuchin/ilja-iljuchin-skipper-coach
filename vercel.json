@@ -25,6 +25,28 @@
       "permanent": false
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "iljuchin.cz"
+        }
+      ],
+      "destination": "https://www.iljuchin.com/cs",
+      "permanent": true
+    },
+    {
+      "source": "/assets/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "iljuchin.cz"
+        }
+      ],
+      "destination": "https://www.iljuchin.com/assets/:path*",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -33,6 +55,28 @@
         }
       ],
       "destination": "https://www.iljuchin.com/cs/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.iljuchin.cz"
+        }
+      ],
+      "destination": "https://www.iljuchin.com/cs",
+      "permanent": true
+    },
+    {
+      "source": "/assets/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.iljuchin.cz"
+        }
+      ],
+      "destination": "https://www.iljuchin.com/assets/:path*",
       "permanent": true
     },
     {
