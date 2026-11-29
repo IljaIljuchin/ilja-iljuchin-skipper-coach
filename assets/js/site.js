@@ -50,4 +50,25 @@
     box.addEventListener('focusout', start);
     start();
   });
+  // Phones: long intro texts show the first paragraph and a "Read more" button.
+  // Desktop always shows the full text; without JavaScript everything stays visible.
+  var phone = window.matchMedia ? window.matchMedia('(max-width: 620px)') : null;
+  document.querySelectorAll('.content .bio').forEach(function (bio) {
+    var paras = bio.querySelectorAll(':scope > p');
+    if (paras.length < 2) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'read-more';
+    var more = locale === 'cs-CZ' ? 'Číst dál' : 'Read more';
+    var less = locale === 'cs-CZ' ? 'Zobrazit méně' : 'Show less';
+    btn.textContent = more;
+    btn.setAttribute('aria-expanded', 'false');
+    paras[paras.length - 1].after(btn);
+    bio.classList.add('is-collapsible', 'is-collapsed');
+    btn.addEventListener('click', function () {
+      var open = bio.classList.toggle('is-collapsed') === false;
+      btn.textContent = open ? less : more;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
 })();
