@@ -277,7 +277,7 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 /* Photo bands on desktop: Home and Skipper share one height, Coach, Programmes and About a taller one; content stays centred. */
 @media (min-width: 621px) {
   .band { display: grid; align-content: center; }
-  :is(.band-habit, .band-crew) { min-height: 560px; }
+  :is(.band-habit, .band-crew) { min-height: 728px; }
   :is(.band-bridge, .band-night, .qualifications) { min-height: 940px; }
 }
 .read-more { display: none; }

@@ -5,8 +5,8 @@ import { test, expect } from '@playwright/test';
 const ACTION = 'rgb(226, 106, 92)'; // --action #E26A5C
 
 const BANDS = [
-  { path: '/', sel: '.band-habit', photo: 'band-wake', height: 560 },
-  { path: '/skipper', sel: '.band-crew', photo: 'band-crew-level', height: 560 },
+  { path: '/', sel: '.band-habit', photo: 'band-wake', height: 728 },
+  { path: '/skipper', sel: '.band-crew', photo: 'band-crew-level', height: 728 },
   { path: '/coach', sel: '.band-bridge', photo: 'band-bridge', height: 940 },
   { path: '/programs', sel: '.band-night', photo: 'band-night', height: 940 },
   { path: '/about', sel: '.qualifications', photo: 'band-clouds', height: 940 },
