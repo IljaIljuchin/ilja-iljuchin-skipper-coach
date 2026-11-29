@@ -3,7 +3,7 @@
 Work that is planned but not scheduled yet. Newest decisions first.
 
 ## Next
-- **Voyage tracking** – hidden /tracking page with OSM + OpenSeaMap, planned GPX route and live positions from Traccar Client; proposal in docs/tracking-proposal.md, waiting for the owner's decisions.
+- **Voyage tracking** – hidden /tracking page with OSM + OpenSeaMap, planned GPX route and live positions from Traccar Client; proposal in docs/tracking-proposal.md, decisions made 2026-11-29 (phone primary, old Android backup, 60 min delay, free tiers only, one page for every voyage via /tracking/<slug>). Right after it is built and tested on dev, before production: update the privacy notice (EN + CZ + PDFs) for OSM/OpenSeaMap tiles and Upstash, and the CLAUDE.md rule that the site stores nothing.
 - **Ask the owner about UptimeRobot** – he sets up the 5 keyword monitors himself (runbook 5.1); ask whether they are done and check they are green.
 - **Portrait centring** – wherever a personal photo sits above a quote (About, Coach, Skipper), centre the photo on the width of the quote block; keep the quote left-aligned.
 - **Show more on long card lists** – "Does this sound familiar?" (Coach) and "What you can develop at sea" (Programmes): show two cards, then a Show more button, like the Read more elsewhere (EN + CZ).
@@ -11,6 +11,7 @@ Work that is planned but not scheduled yet. Newest decisions first.
 - **References** – collect consented quotes, insert the stripe from docs/references-template.md on Home, Coach, Programs, Skipper (EN + CZ).
 
 ## Later
+- **Tracking: wind** – forecast wind at the boat's position on the tracking page, like the NYS tracker (idea, not needed now).
 - **Photo captions (parked)** – place and date captions were tried on 2026-11-29 and removed on the owner's request; code in commit d8a98a0 if wanted again. Data: hero Baltic Sea 23 Sep 2021; Home band Flensburg Fjord 18 Sep 2020; Coach band Fehmarnsund Bridge 18 Sep 2020; Programmes band Adriatic Sea off Split 18 Nov 2026; Skipper band Baltic Sea, wind force 5, 23 Sep 2021; About band Baltic Sea 23 Sep 2021; sailing portrait Baltic Sea 18 Sep 2020.
 - **Production monitoring** – daily GitHub check, GitHub and Vercel failure e-mails are in place; still to do by the owner: UptimeRobot keyword monitors, Search Console e-mail preferences, Vercel domain setting so iljuchin.cz lands on /cs. Details in the private infrastructure runbook (not in this repo).
 - **Sharper photos** – done 2026-11-29 for the Home, Coach and Programmes bands (band-wake-v2, band-bridge-v2, band-night-v2; 1x/2x via image-set), the Skipper sailing portrait (portrait-sea-wide-960) and the About business portrait (portrait-about-wide-640). Still needed from the owner as full-resolution originals (not via WhatsApp, which shrinks to 1600 px): hero (pink sunset, crew at the stern), About band (clouds with red sail), Skipper band (crew in waves). Ask what photo 80 (sunset wake, not on the site) is meant for. Rule: every changed photo gets a new file name (7-day image cache).

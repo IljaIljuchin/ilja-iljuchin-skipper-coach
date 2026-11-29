@@ -56,9 +56,29 @@ OpenSeaMap (map.openseamap.org) → Trip planner → zakreslit trasu → export 
 - Volitelně **zpoždění** zobrazení (např. o 1–2 hodiny) a skrytí přesné polohy v přístavu.
 - Po skončení plavby lze trasu nechat jako záznam do logbooku (navazuje na stránku Runs).
 
-## Rozhodnutí pro majitele
+## Opakované použití pro každou plavbu (bez programování)
 
-1. Hlavní zařízení: starý Android na lodi (doporučeno), nebo váš mobil?
-2. Zobrazovat polohu hned, nebo se zpožděním?
-3. Souhlas s Upstash Redis (bezplatný tarif, data v EU – region Frankfurt).
-4. Kromě polohy i vítr z předpovědi jako NYS? (Doporučuji až v další fázi.)
+Stránka i nástroje zůstávají stejné, mění se jen data. Plavbu určuje odkaz:
+
+```
+https://www.iljuchin.com/tracking/kastela-gibraltar-2026
+https://www.iljuchin.com/tracking/baltic-2027-x7k2      ← klientská plavba, odkaz zná jen klient
+```
+
+- **Zařízení posílají body pořád stejně** (mobil, záložní Android). Neví nic o plavbách.
+- **Plavba = krátký záznam** v `assets/tracking/voyages.json`: adresa (slug), název, od–do (datum a čas),
+  která zařízení, plánovaná trasa (GPX), zpoždění zobrazení. Stránka podle adresy vezme jen body
+  daných zařízení v daném časovém okně. Co je mimo okno nějaké plavby, se nikdy nezobrazí.
+- **Nová plavba** = přidat záznam a GPX (5 minut, udělám já, nebo později jednoduchý formulář jen pro vás).
+- Klientské plavby mají v adrese náhodný kus, aby je nikdo neuhodl; po skončení zůstanou jako záznam,
+  nebo se smažou (rozhodneme v detailech).
+
+## Rozhodnutí majitele (2026-11-29)
+
+1. Hlavní zařízení: **váš mobil** (Traccar Client); **starý Android záloha**. Hodinky zaznamenávají vlastní stopu
+   v úsporném režimu, na web je neposíláme.
+2. **Zpoždění 60 minut** (detaily doladíme).
+3. Upstash a Vercel **jen pokud zdarma**: Upstash free tarif má pevné limity (při překročení odmítá, neúčtuje),
+   Vercel funkce v rámci stávajícího tarifu. Nic placeného se nezapíná.
+4. Vítr: ne, do backlogu.
+5. Ochrana osobních údajů: upravit hned po otestování na dev, před schválením do produkce.
