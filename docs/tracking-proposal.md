@@ -82,3 +82,52 @@ https://www.iljuchin.com/tracking/baltic-2027-x7k2      ← klientská plavba, o
    Vercel funkce v rámci stávajícího tarifu. Nic placeného se nezapíná.
 4. Vítr: ne, do backlogu.
 5. Ochrana osobních údajů: upravit hned po otestování na dev, před schválením do produkce.
+
+## Návrh: plavby si zakládá majitel sám (2026-11-30)
+
+Cíl: novou plavbu založit bez programátora, z počítače i z mobilu, za pár minut.
+
+### Doporučení: skrytá správa plaveb na webu (`/tracking/admin`)
+
+Jednoduchá stránka jen pro majitele. Při prvním otevření se zadá **správcovský klíč** (jednou, prohlížeč si ho pamatuje;
+uložit i do správce hesel). Bez klíče stránka nic neukáže ani neuloží.
+
+Na stránce:
+1. **Seznam plaveb**: název, termín, stav (připravená / probíhá / skončená), tlačítka *Kopírovat odkaz*, *Upravit*, *Smazat*.
+2. **Nová plavba** (formulář):
+   - název EN a CZ (např. „Baltic loop 2027“ / „Baltský okruh 2027“),
+   - od – do (datum a čas),
+   - zpoždění (výchozí 60 min),
+   - zařízení (zaškrtnout: mobil, záložní Android),
+   - **trasa: nahrát GPX** z OpenSeaMap (tlačítko „Vybrat soubor“),
+   - **body s názvem** (start, cíl, přístavy): kliknutím do mapy + napsat název; červený kroužek s bílým středem.
+   - Uložit → web vytvoří adresu sám, např. `/tracking/baltic-loop-2027-k7f3` (náhodná koncovka, aby ji nikdo neuhodl).
+3. Náhled mapy hned ve formuláři (trasa a body), jak bude vypadat veřejná stránka.
+
+Technicky: stávající API (`/api/voyage`) + jedna nová stránka a skript; žádná další služba, nic placeného.
+
+### Co se dělá v mobilu
+
+Nic nového. Traccar Client je nastavený jednou provždy (adresa serveru a identifikátor zařízení).
+- Před vyplutím: zapnout **Continuous tracking**.
+- Po plavbě: vypnout.
+Které body patří ke které plavbě, určuje termín plavby na webu. Co je mimo termín, se nikde nezobrazí.
+
+### Postup jedné plavby
+
+1. OpenSeaMap → plánovač → zakreslit trasu → export **GPX**.
+2. `/tracking/admin` → *Nová plavba* → vyplnit, nahrát GPX, kliknout přístavy → *Uložit*.
+3. *Kopírovat odkaz* → poslat posádce, rodinám, klientovi.
+4. V mobilu zapnout sledování. Po plavbě vypnout.
+
+### Zvážené alternativy
+
+| Varianta | Proč ne jako hlavní |
+|---|---|
+| Konfigurační soubor v repozitáři (`voyages.json` + GPX) | Repozitář je veřejný: termíny a odkazy klientských plaveb by byly vidět; každá změna = commit. |
+| Tabulka (Google Sheets, Notion) jako konfigurace | Další služba, napojení a oprávnění; GPX se do tabulky špatně vkládá. |
+| Založení plavby z mobilu přes Traccar (start/stop) | Traccar neposílá název ani trasu; plavba by neměla plán ani popisky. |
+
+### Otázky
+1. Stačí správcovský klíč, nebo chcete přihlášení jinak (např. e-mailový odkaz)? Klíč je jednodušší a zdarma.
+2. Mají skončené plavby zůstat jako záznam (logbook, později stránka Runs), nebo se po čase smazat?
