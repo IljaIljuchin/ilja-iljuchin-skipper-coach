@@ -257,7 +257,7 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 
 /* Inverted band that breaks up a long page (e.g. "What we do" on Coach).
    Heading coral, step titles pink, step numbers lightest. */
-.band { position: relative; margin-top: var(--section-gap); background: var(--night); color: var(--card); }
+.band { margin-top: var(--section-gap); background: var(--night); color: var(--card); }
 .band > .subpage-section { padding: var(--section-gap) 0; }
 .band h2 { color: var(--action); }
 .band .lead { max-width: none; }
@@ -290,20 +290,6 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
   :is(.band-habit, .qualifications, .band-bridge, .band-crew, .band-night) { background-image: linear-gradient(var(--overlay), var(--overlay)), var(--band-img-sm); }
 }
 .habit-arrow { display: inline-block; margin: 0 .25em; font-family: Arial, Helvetica, sans-serif; font-size: .75em; vertical-align: .1em; }
-/* Where and when a photo was taken: quiet caption in the bottom-right corner of the
-   hero and the photo bands, a plain line under the sailing portrait. */
-.photo-place {
-  position: absolute;
-  right: max(6vw, calc((100% - 1280px) / 2));
-  bottom: 12px;
-  margin: 0;
-  color: #fff;
-  font-size: 12px;
-  letter-spacing: .03em;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, .75);
-}
-.portrait-col .photo-place { position: static; margin-top: -14px; color: var(--ink); font-size: 13px; text-shadow: none; }
-
 .band .detail-card, .band .qual-grid li { --domain: var(--action); --marker: var(--action); }
 .band .detail-card h3 { color: var(--action); }
 .band-block { margin-top: var(--section-gap); padding-top: var(--section-gap); border-top: 1px solid var(--action); }
@@ -620,7 +606,6 @@ footer a:hover { color: var(--accent); }
     background-image: var(--hero-shade), image-set(url('/assets/img/hero-800.webp') type('image/webp'), url('/assets/img/hero-800.jpg') type('image/jpeg'));
   }
   .hero-copy { padding: 54px 0 42px; }
-  .hero .photo-place { color: var(--ink); text-shadow: none; }
   h1 { font-size: clamp(52px, 12vw, 74px); }
   .content { padding: 36px 0; }
   .qual-grid { grid-template-columns: 1fr; gap: 16px; }
