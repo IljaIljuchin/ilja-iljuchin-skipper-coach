@@ -6,9 +6,9 @@
   var cs = document.documentElement.lang === 'cs';
   var T = cs
     ? { none: 'Plavba nenalezena. Zkontrolujte odkaz.', wait: 'Zatím žádná poloha. Zobrazuje se se zpožděním {d} min.',
-        delay: 'Poloha se zobrazuje se zpožděním {d} min.', kn: 'uzlu', route: 'Plánovaná trasa', track: 'Skutečná trasa' }
+        delay: 'Poloha se zobrazuje se zpožděním {d} min.', live: 'Poloha se zobrazuje bez zpoždění.', kn: 'uzlu', route: 'Plánovaná trasa', track: 'Skutečná trasa' }
     : { none: 'Voyage not found. Please check the link.', wait: 'No position yet. Positions are shown with a {d}-minute delay.',
-        delay: 'Positions are shown with a {d}-minute delay.', kn: 'kn', route: 'Planned route', track: 'Track sailed' };
+        delay: 'Positions are shown with a {d}-minute delay.', live: 'Positions are shown live.', kn: 'kn', route: 'Planned route', track: 'Track sailed' };
   var locale = cs ? 'cs-CZ' : 'en-GB';
   var slug = location.pathname.replace(/\/+$/, '').split('/').pop();
   var $ = function (id) { return document.getElementById(id); };
@@ -68,7 +68,7 @@
       $('stat-pos').textContent = dm(last[1], cs ? 'S' : 'N', cs ? 'J' : 'S') + ', ' + dm(last[2], cs ? 'V' : 'E', cs ? 'Z' : 'W');
       $('stat-sog').textContent = last[3] === null ? '–' : fmtNum(last[3], 1) + ' ' + T.kn;
       $('stat-cog').textContent = last[4] === null ? '–' : Math.round(last[4]) + '°';
-      $('track-note').textContent = T.delay.replace('{d}', v.delayMin);
+      $('track-note').textContent = v.delayMin ? T.delay.replace('{d}', v.delayMin) : T.live;
     } else {
       $('track-note').textContent = T.wait.replace('{d}', v.delayMin);
     }
