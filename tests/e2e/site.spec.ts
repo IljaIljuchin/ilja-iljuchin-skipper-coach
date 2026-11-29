@@ -76,21 +76,22 @@ test('booking and form links point to cal.com and Tally', async ({ page }) => {
   await expect(page.locator('a[href*="tally.so/r/"]')).toHaveCount(1);
 });
 
-test('PDF documents are served', async ({ request }) => {
+// page.request shares the browser context, so the Vercel bypass cookie is sent too.
+test('PDF documents are served', async ({ page }) => {
   for (const pdf of PDFS) {
-    const res = await request.get(pdf);
+    const res = await page.request.get(pdf);
     expect(res.status(), pdf).toBe(200);
     expect(res.headers()['content-type'], pdf).toContain('application/pdf');
   }
 });
 
-test('old URLs redirect', async ({ request }) => {
+test('old URLs redirect', async ({ page }) => {
   const cases: [string, string][] = [
     ['/coach.html', '/coach'],
     ['/assets/docs/risk-policy.pdf', '/assets/docs/risk-policy-en.pdf'],
   ];
   for (const [from, to] of cases) {
-    const res = await request.get(from, { maxRedirects: 0 });
+    const res = await page.request.get(from, { maxRedirects: 0 });
     expect([301, 302, 307, 308], from).toContain(res.status());
     expect(res.headers()['location'], from).toContain(to);
   }
