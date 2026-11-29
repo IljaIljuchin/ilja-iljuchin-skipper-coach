@@ -1,6 +1,6 @@
 # Ilja Iljuchin — Skipper & Coach
 
-> **Draft.** Colour palette and style notes will be added in the *Design* section.
+> **Draft.**
 
 Source of [www.iljuchin.com](https://www.iljuchin.com): the personal website of Ing. Ilja Iljuchin,
 leadership coach and offshore skipper based in Prague. The site presents three offers —
@@ -48,11 +48,116 @@ See [`docs/cs-glossary.md`](docs/cs-glossary.md) for consistent Czech terms.
 - **After every Vercel deployment** (`.github/workflows/post-deploy.yml`): Playwright tests on desktop and phone (pages, language switch, booking and form links, PDFs, redirects, 404, layout) and, on production, Lighthouse.
 - Results: GitHub → Actions.
 
-## Design
+## Design / Vzhled
 
-*To be added: colour palette (light and dark variant), typography and style notes.*
+![Colour palette / Barevná paleta](docs/palette.jpg)
 
-Current colour tokens are defined in `assets/css/theme.css` (`:root`).
+All styles live in `assets/css/theme.css`. Every colour is defined once as a CSS variable in `:root` (light) and `.theme-dark` (dark). **These rules are mandatory. No other colours are used.**
+
+Všechny styly jsou v `assets/css/theme.css`. Každá barva je definovaná jednou jako CSS proměnná v `:root` (světlý režim) a `.theme-dark` (tmavý režim). **Pravidla jsou závazná. Jiné barvy se nepoužívají.**
+
+### A · Light mode (default) / Světlý režim (výchozí)
+
+| Token | Hex | Where it is used | Kde se používá |
+|---|---|---|---|
+| `--page` | `#FFFFFF` | Page background. Text on filled buttons. Background of secondary buttons. | Pozadí stránky. Text na plných tlačítkách. Pozadí vedlejších tlačítek. |
+| `--card` | `#FAF6F0` | Hero, references stripe, bottom call-to-action box, even table rows, print header. Paragraph text on dark bands. | Hero, pruh s referencemi, závěrečný box s výzvou, sudé řádky tabulek, hlavička tisku. Text odstavců v tmavých pásech. |
+| `--ink` | `#234B78` | All text and headings, navigation, focus outline, skip link. Leadership at Sea card on Home. | Veškerý text a nadpisy, navigace, obrys fokusu, skip link. Karta Leadership at Sea na Home. |
+| `--accent` | `#3A78B2` | Thin lines on white (cards, FAQ, qualifications). Skippering card on Home. Hero subtitle, nav hover, quote line, social buttons, link hover. | Tenké linky na bílé (karty, FAQ, kvalifikace). Karta Skipper na Home. Podtitul v hero, navigace při najetí, linka citátu, sociální tlačítka, odkazy při najetí. |
+| `--soft` | `#E6C0C6` | Lines on dark bands, step-number circles. Coaching card on Home. Separators, table header, text selection. | Linky v tmavých pásech, kroužky čísel kroků. Karta Coach na Home. Oddělovače, záhlaví tabulky, výběr textu. |
+| `--action` | `#E26A5C` | The one main button (CTA), current page in nav, active reference dot. Headings and labels on dark bands. | Jediné hlavní tlačítko (CTA), aktuální stránka v navigaci, aktivní tečka referencí. Nadpisy a popisky v tmavých pásech. |
+| `--action-text` | `#B24A3E` | Coral labels on light backgrounds: audience tags, card eyebrows, step numbers, FAQ “+”, situation titles, references label. | Korálové popisky na světlém pozadí: štítky publika, nadtitulky karet, čísla kroků, „+“ ve FAQ, názvy situací, nadpis referencí. |
+| `--night` | `#12263F` | Dark bands (`.band`), also as the overlay over band photos. | Tmavé pásy (`.band`), také jako překryv přes fotky v pásech. |
+
+### B · Dark mode / Tmavý režim (`.theme-dark`, 404 page)
+
+| Token | Hex | Where it is used | Kde se používá |
+|---|---|---|---|
+| `--page` | `#12263F` | Page background | Pozadí stránky |
+| `--card` | `#234B78` | Surfaces, secondary buttons | Plochy, vedlejší tlačítka |
+| `--ink` | `#FAF6F0` | Text, navigation | Text, navigace |
+| `--heading` | `#E6C0C6` | H1, H2 | H1, H2 |
+| `--soft` | `#3A78B2` | Lines, compass | Linky, kompas |
+| `--action` | `#E26A5C` | Main button (white text), subtitle, compass needle | Hlavní tlačítko (bílý text), podtitul, střelka kompasu |
+
+### Mandatory rules / Závazná pravidla
+
+1. **Hex codes only in `:root` and `.theme-dark`** (plus the `@supports` fallback). Everything else uses `var(--token)`.
+   **Hex kódy jen v `:root` a `.theme-dark`** (a ve fallbacku `@supports`). Všude jinde `var(--token)`.
+2. **Pink / blue / ink per world only on the three Home cards.** Everywhere else one system: coral labels, blue lines on white, pink lines on dark bands.
+   **Růžová / modrá / ink podle světa jen na třech kartách na Home.** Jinde jeden systém: korálové popisky, modré linky na bílé, růžové linky v tmavých pásech.
+3. **Coral fill only for the main call to action** (`.cta`: Book a consultation / Domluvit konzultaci). Coral is for action, not decoration.
+   **Korálová výplň jen pro hlavní výzvu** (`.cta`: Book a consultation / Domluvit konzultaci). Korálová je pro akci, ne pro dekoraci.
+4. **Boxes (fill + border) only for the Home cards and the bottom call to action.** Everything else uses thin lines. No new card styles.
+   **Boxy (výplň + rámeček) jen pro karty na Home a závěrečnou výzvu.** Jinde tenké linky. Žádné nové styly karet.
+5. **Pink `#E6C0C6` is never text on a light background** (1.65 : 1). Lines only.
+   **Růžová `#E6C0C6` nikdy jako text na světlém pozadí** (1,65 : 1). Jen linky.
+6. **Coral text on light backgrounds is always `--action-text`.** `--action` as text only on dark bands.
+   **Korálový text na světlém pozadí je vždy `--action-text`.** `--action` jako text jen v tmavých pásech.
+7. **Steel blue `#3A78B2` as small text only on white**, not on sand. On `--night` lines only.
+   **Ocelová `#3A78B2` jako malý text jen na bílé**, ne na písková. Na `--night` jen linky.
+8. **Print always uses the light palette.** / **Tisk vždy ve světlé paletě.**
+9. **Photos in dark bands sit under a `--night` overlay** (55–80 %, set per photo in `theme.css`), so coral headings and pink lines stay readable. No other overlay colours.
+   **Fotky v tmavých pásech jsou pod překryvem `--night`** (55–80 %, nastaveno pro každou fotku v `theme.css`), aby korálové nadpisy a růžové linky zůstaly čitelné. Jiné barvy překryvu se nepoužívají.
+
+### Contrast / Kontrast (WCAG 2.1)
+
+| Text | Background / Pozadí | Ratio | Use / Použití |
+|---|---|---|---|
+| `#234B78` | `#FFFFFF` / `#FAF6F0` | 8.94 / 8.30 | Any text / Jakýkoli text |
+| `#3A78B2` | `#FFFFFF` | 4.66 | Any text / Jakýkoli text |
+| `#3A78B2` | `#FAF6F0` | 4.33 | Large text only / Jen velký text |
+| `#B24A3E` | `#FFFFFF` / `#FAF6F0` | 5.33 / 4.95 | Any text / Jakýkoli text |
+| `#FFFFFF` | `#E26A5C` | 3.26 | Large text only (CTA 20 px bold) / Jen velký text |
+| `#FFFFFF` | `#B24A3E` | 5.33 | Any text, e.g. Risk Policy high-risk labels / Jakýkoli text, např. štítky vysokého rizika v Risk Policy |
+| `#E26A5C` | `#FFFFFF` | 3.26 | Not for text / Ne pro text → `--action-text` |
+| `#E6C0C6` | `#FFFFFF` | 1.65 | Lines only / Jen linky |
+| `#FAF6F0` | `#12263F` | 14.19 | Any text / Jakýkoli text |
+| `#E6C0C6` | `#12263F` | 9.25 | Any text / Jakýkoli text |
+| `#E26A5C` | `#12263F` | 4.69 | Any text / Jakýkoli text |
+| `#3A78B2` | `#12263F` | 3.28 | Lines only / Jen linky |
+| `#12263F` | `#E6C0C6` | 9.25 | Step numbers / Čísla kroků |
+| `#234B78` | `#E6C0C6` | 5.41 | Table header / Záhlaví tabulky |
+| `#FFFFFF` | `#3A78B2` | 4.66 | Primary social button / Hlavní sociální tlačítko |
+| `#FAF6F0` | `#234B78` | 8.30 | Dark mode surfaces / Plochy v tmavém režimu |
+| `#E26A5C` | `#234B78` | 2.75 | Not for text / Ne pro text |
+
+Large text = at least 24 px, or 19 px bold. Small text needs 4.5 : 1, large text and lines 3 : 1.
+Velký text = aspoň 24 px, nebo 19 px tučně. Malý text potřebuje 4,5 : 1, velký text a linky 3 : 1.
+
+### Derived tints / Odvozené odstíny
+
+Tints for the Home cards are mixed in CSS with `color-mix()`, never typed by hand. The hex values are the fallback for older browsers.
+Odstíny pro karty na Home se míchají v CSS přes `color-mix()`, nikdy se nepíšou ručně. Hex hodnoty jsou záloha pro starší prohlížeče.
+
+| Card / Karta | Fill / Výplň | Line / Linka |
+|---|---|---|
+| Skipper (sea / moře) | `--accent` 6 % → `#F3F7FA` | `--accent` 36 % → `#B8CEE3` |
+| Coach (shore / pevnina) | `--soft` 15 % on `--card` → `#F7EEEA` | `--soft` → `#E6C0C6` |
+| Leadership at Sea | `--ink` 7 % → `#F0F2F6` | `--ink` 30 % → `#BDC9D6` |
+
+### Typography / Typografie
+
+| Role | Font | Size / Velikost |
+|---|---|---|
+| H1 | Georgia, regular, letter-spacing −0.055em | 66–120 px (`clamp`) |
+| H2 | Georgia, regular | 36–55 px (`clamp`) |
+| Subtitle / Podtitul (`.role`) | Georgia italic, `--accent` | 36–67 px |
+| Quote / Citát | Georgia italic | 22 px (references 22–30 px) |
+| H3, card titles / nadpisy karet | Arial bold | 18–19 px |
+| Body / Text | Arial | 16 px (`--text-m`), lead 18 px (`--text-l`) |
+| Small / Malý text | Arial | 14 px (`--text-s`), footer 12 px |
+| Labels / Popisky | Arial bold, uppercase, letter-spacing .08–.1em | 13–14 px |
+| Step numbers / Čísla kroků | Arial 800, `--night` in a `--soft` circle | 21 px, circle 32 px |
+
+### Layout / Rozvržení
+
+- Content width / Šířka obsahu: `min(88%, 1280px)`, 90 % below 760 px.
+- Section gap / Mezera mezi sekcemi: `--section-gap: 56px`.
+- Radius / Zaoblení: 5 px main button, 6 px buttons, 9 px boxes, 999 px pills.
+- Lines / Linky: 1 px separators, 3 px card line, 4 px top edge of Home cards.
+- Focus / Fokus: `outline: 3px solid var(--ink)`, offset 4 px.
+- Breakpoints / Zlomy: 1100 · 900 · 800 · 760 · 620 · 420 px.
 
 ## Documents
 

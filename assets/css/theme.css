@@ -11,6 +11,7 @@
   --accent: #3A78B2;
   --soft: #E6C0C6;
   --action: #E26A5C;
+  --action-text: #B24A3E; /* coral for small text on light backgrounds (5.3:1 on white) */
   --night: #12263F;
   --section-gap: 56px;
   --text-s: 14px;
@@ -174,13 +175,13 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .experience.shore,
 .domain-legend .shore {
   --domain: var(--soft);
-  --marker: var(--action);
+  --marker: var(--action-text);
   --wash: color-mix(in srgb, var(--soft) 15%, var(--card));
   --line: var(--soft);
 }
 /* Leadership at Sea: between the two worlds, marked with the ink blue. */
 /* Outside the Home cards: coral labels, blue lines. */
-.detail-card, .qual-grid li, .faq { --marker: var(--action); }
+.detail-card, .qual-grid li, .faq { --marker: var(--action-text); }
 .experience.programs { --domain: var(--ink); --marker: var(--ink); --wash: color-mix(in srgb, var(--ink) 7%, var(--page)); --line: color-mix(in srgb, var(--ink) 30%, var(--page)); }
 @supports not (background: color-mix(in srgb, red, blue)) {
   .experience, .detail-card, .qual-grid li, .faq { --wash: #F3F7FA; --line: #B8CEE3; }
@@ -268,7 +269,7 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 :is(.band-habit, .qualifications, .band-bridge, .band-night) {
   background: linear-gradient(var(--overlay), var(--overlay)), var(--night) var(--band-img) var(--band-pos, center) / cover no-repeat;
 }
-.band-habit    { --band-img: url('/assets/img/band-wake-1600.webp');   --band-img-sm: url('/assets/img/band-wake-800.webp');   --band-pos: center 60%; --overlay: color-mix(in srgb, var(--night) 72%, transparent); }
+.band-habit    { --band-img: url('/assets/img/band-wake-1600.webp');   --band-img-sm: url('/assets/img/band-wake-800.webp');   --band-pos: center 60%; --overlay: color-mix(in srgb, var(--night) 80%, transparent); }
 .qualifications { --band-img: url('/assets/img/band-clouds-1600.webp'); --band-img-sm: url('/assets/img/band-clouds-800.webp'); --band-pos: center 80%; --overlay: color-mix(in srgb, var(--night) 70%, transparent); }
 .band-bridge   { --band-img: url('/assets/img/band-bridge-1600.webp'); --band-img-sm: url('/assets/img/band-bridge-800.webp'); --band-pos: center 40%; --overlay: color-mix(in srgb, var(--night) 75%, transparent); }
 /* .band-crew is switched off until the crew has given consent: add it back to the two :is() lists above. */
@@ -305,7 +306,7 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .detail-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .detail-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 24px; }
 .situations .detail-card .card-eyebrow { margin-bottom: 10px; color: var(--ink); font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -.01em; text-transform: none; overflow-wrap: break-word; }
-.situations .detail-card h3 { font: italic 400 20px/1.4 Georgia, 'Times New Roman', serif; letter-spacing: -.01em; color: var(--action); }
+.situations .detail-card h3 { font: italic 400 20px/1.4 Georgia, 'Times New Roman', serif; letter-spacing: -.01em; color: var(--action-text); }
 .detail-card { padding: 2px 0 2px 20px; border-left: 3px solid var(--domain); }
 .detail-card h3 {
   font: 700 19px/1.35 Arial, Helvetica, sans-serif;
@@ -322,7 +323,7 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 }
 .detail-card .card-eyebrow { margin: 0 0 6px; text-transform: uppercase; }
 /* Audience tags right under "Who this is for", same type as card eyebrows. */
-.audience { display: flex; flex-wrap: wrap; gap: 6px 0; margin: -6px 0 20px; padding: 0; list-style: none; color: var(--action); font: 700 13px/1.4 Arial, Helvetica, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.audience { display: flex; flex-wrap: wrap; gap: 6px 0; margin: -6px 0 20px; padding: 0; list-style: none; color: var(--action-text); font: 700 13px/1.4 Arial, Helvetica, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
 .audience li { white-space: nowrap; }
 .audience li:not(:last-child)::after { content: '·'; margin: 0 10px; opacity: .6; }
 .detail-card .example { margin-top: 10px; font-size: var(--text-s); opacity: .85; }
@@ -469,7 +470,7 @@ footer {
 
 /* ---------- References: one quote at a time on a full-width stripe ---------- */
 .references { margin-top: var(--section-gap); padding: 48px 0 40px; background: var(--card); text-align: center; }
-.references-label { margin: 0 0 20px; color: var(--action); font: 700 14px/1.3 Arial, Helvetica, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.references-label { margin: 0 0 20px; color: var(--action-text); font: 700 14px/1.3 Arial, Helvetica, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 .reference { display: none; margin: 0; }
 .reference.is-active { display: block; }
 .reference blockquote { max-width: 46rem; margin: 0 auto; font: italic clamp(22px, 2.4vw, 30px)/1.45 Georgia, 'Times New Roman', serif; letter-spacing: -.01em; }
@@ -534,6 +535,7 @@ footer a:hover { color: var(--accent); }
   --ink: #FAF6F0;
   --soft: #3A78B2;
   --heading: #E6C0C6;
+  --action-text: var(--action);
 }
 .theme-dark h1, .theme-dark h2 { color: var(--heading); }
 .theme-dark .site-nav a { color: var(--ink); }

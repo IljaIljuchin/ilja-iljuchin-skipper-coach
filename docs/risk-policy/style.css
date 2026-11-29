@@ -3,6 +3,7 @@
   --ink: #234B78;
   --accent: #3A78B2;
   --action: #E26A5C;
+  --action-text: #B24A3E; /* darker coral: white small text on it reaches 5.3:1 */
   --night: #12263F;
   --cream: #FAF6F0;
   --pink: #E6C0C6;
@@ -12,7 +13,7 @@
   --muted: #3A78B2;
   --green: #3A78B2;
   --amber: #E6C0C6;
-  --red: #E26A5C;
+  --red: var(--action-text);
 }
 
 @page {
@@ -72,7 +73,7 @@ a { color: var(--accent); text-decoration: none; }
 .meta { display: grid; grid-template-columns: repeat(4, auto); gap: 2mm 8mm; font-size: 8.5pt; color: var(--muted); }
 .meta b { display: block; color: var(--ink); font-weight: bold; }
 .draft-flag {
-  display: inline-block; background: var(--action); color: #fff;
+  display: inline-block; background: var(--action-text); color: #fff;
   font-size: 8pt; font-weight: bold; letter-spacing: .08em; text-transform: uppercase;
   padding: 1mm 2.5mm; border-radius: 2px; margin-bottom: 4mm;
 }
@@ -89,7 +90,7 @@ a { color: var(--accent); text-decoration: none; }
   padding: 2.5mm 4mm; margin: 3mm 0; font-size: 9pt; break-inside: avoid;
 }
 .todo {
-  background: #E26A5C; color: #FFFFFF; border-radius: 2px;
+  background: var(--action-text); color: #FFFFFF; border-radius: 2px;
   padding: 0 1mm; font-size: .92em;
 }
 
@@ -117,7 +118,7 @@ td li { margin-bottom: .6mm; }
 .matrix .lab { color: var(--muted); display: flex; align-items: center; justify-content: center; }
 .matrix .G { background: #3A78B2; color: #FFFFFF; }
 .matrix .A { background: #E6C0C6; color: #12263F; }
-.matrix .R { background: #E26A5C; color: #FFFFFF; }
+.matrix .R { background: var(--action-text); color: #FFFFFF; }
 .matrix .axis { grid-column: 2 / span 3; color: var(--muted); }
 .legend p { font-size: 9pt; margin-bottom: 1.5mm; }
 .dot { display: inline-block; width: 3mm; height: 3mm; border-radius: 50%; margin-right: 1.5mm; vertical-align: -0.3mm; }
