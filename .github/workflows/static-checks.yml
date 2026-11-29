@@ -1,0 +1,41 @@
+# Checks the source files on every push and pull request: HTML validity and broken links.
+name: Static checks
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+
+jobs:
+  html:
+    name: HTML validation
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - run: npm ci
+      - run: npm run validate
+
+  links:
+    name: Broken links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --root-dir ${{ github.workspace }}
+            --exclude-path tests --exclude-path docs --exclude-path scripts
+            --exclude 'linkedin\.com' --exclude 'facebook\.com'
+            --exclude '^https://www\.iljuchin\.com'
+            --accept 200,206,429
+            --max-retries 2
+            './*.html' './cs/*.html'
+          fail: true

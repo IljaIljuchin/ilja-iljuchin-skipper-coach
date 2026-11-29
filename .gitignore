@@ -2,3 +2,7 @@
 .DS_Store
 # Local working folder for photo and document exports (not part of the site)
 /web-exports/
+# Test tooling
+/tests/node_modules/
+/tests/test-results/
+/tests/playwright-report/

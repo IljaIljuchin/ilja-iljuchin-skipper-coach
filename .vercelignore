@@ -6,3 +6,6 @@
 /.github
 /docs
 /scripts
+
+# Test tooling (not deployed)
+/tests

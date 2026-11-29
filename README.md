@@ -42,6 +42,12 @@ CLAUDE.md             Rules for AI-assisted editing
 Every text change is made in both languages (English at the root, Czech under `/cs/`).
 See [`docs/cs-glossary.md`](docs/cs-glossary.md) for consistent Czech terms.
 
+## Automated checks
+
+- **On every push** (`.github/workflows/static-checks.yml`): HTML validation and broken links.
+- **After every Vercel deployment** (`.github/workflows/post-deploy.yml`): Playwright tests on desktop and phone (pages, language switch, booking and form links, PDFs, redirects, 404, layout) and, on production, Lighthouse.
+- Results: GitHub → Actions.
+
 ## Design
 
 *To be added: colour palette (light and dark variant), typography and style notes.*

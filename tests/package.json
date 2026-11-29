@@ -1,0 +1,13 @@
+{
+  "name": "iljuchin-site-tests",
+  "private": true,
+  "description": "Automated checks for www.iljuchin.com, run by GitHub Actions.",
+  "scripts": {
+    "validate": "html-validate --config .htmlvalidate.json \"../*.html\" \"../cs/*.html\"",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "html-validate": "8.29.0"
+  }
+}

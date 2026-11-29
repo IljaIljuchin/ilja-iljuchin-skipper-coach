@@ -24,6 +24,7 @@ Personal website of Ilja Iljuchin ("Skipper & Coach"). What is offered and how i
 - Root-level files that must stay where they are: `contact.vcf` (its URL is encoded in printed QR codes), `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml`, `vercel.json`.
 - `docs/backlog.md` — Planned work that is not scheduled yet. `docs/`, `scripts/`, `.githooks/` and this file are excluded from deployment by `.vercelignore`.
 - `README.md` — Repository overview for GitHub (draft; palette and style notes to be added). `.gitignore` ignores `.DS_Store` and the local `web-exports/` folder.
+- `tests/` and `.github/workflows/` — Automated checks (not deployed): `static-checks.yml` validates HTML (html-validate) and links (lychee) on every push; `post-deploy.yml` runs Playwright (`tests/e2e/`) after every Vercel deployment and Lighthouse on production. When pages, navigation or PDFs change, update `tests/e2e/site.spec.ts`.
 - `vercel.json` — `cleanUrls` (pages are served as `/coach`, `/skipper`, …; `.html` URLs redirect) and response headers.
 - `sitemap.xml` & `robots.txt` — Search indexing metadata. `runs.html` is `noindex` and left out of the sitemap until it has real content.
 
