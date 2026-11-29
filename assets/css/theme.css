@@ -73,8 +73,9 @@ h2 { font-size: clamp(36px, 3.4vw, 55px); margin: 12px 0 18px; }
 }
 .site-nav a {
   padding: 4px 0;
-  font-size: 14px;
-  font-weight: 700;
+  font: 700 13px/1.4 Arial, Helvetica, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
   color: var(--ink);
   opacity: .88;
   border-bottom: 2px solid transparent;
@@ -110,7 +111,7 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
   font: italic clamp(36px, 4.2vw, 67px)/1.18 Georgia, serif;
   letter-spacing: -.045em;
 }
-.tagline { font-size: var(--text-m); line-height: 1.65; margin: 19px 0 24px; }
+.tagline { font-size: var(--text-m); font-weight: 700; line-height: 1.65; margin: 19px 0 24px; color: var(--action-text); }
 .cta {
   display: flex;
   align-items: center;
@@ -608,7 +609,8 @@ footer a:hover { color: var(--accent); }
 @media (max-width: 620px) {
   /* Keep the whole navigation, incl. the language switch, on one line on phones. */
   .site-nav { flex-wrap: nowrap; gap: 0 clamp(8px, 3.2vw, 16px); padding-top: 16px; }
-  .site-nav a { font-size: clamp(11.5px, 3.5vw, 14px); white-space: nowrap; }
+  .site-nav a { font-size: clamp(10px, 3vw, 12px); letter-spacing: .05em; white-space: nowrap; }
+  .tagline br { display: none; } /* let the bold tagline flow on narrow screens */
   :root {
     --hero-shade: linear-gradient(100deg, rgba(250,246,240,.98), rgba(250,246,240,.86) 54%, rgba(250,246,240,.24));
   }

@@ -15,6 +15,7 @@
   var css = getComputedStyle(document.documentElement);
   var ink = css.getPropertyValue('--ink').trim() || '#234B78';
   var coral = css.getPropertyValue('--action').trim() || '#E26A5C';
+  var red = css.getPropertyValue('--action-text').trim() || '#B24A3E';
 
   function dm(value, pos, neg) {
     var a = Math.abs(value), d = Math.floor(a), m = (a - d) * 60;
@@ -54,7 +55,7 @@
       bounds = bounds.concat(v.route);
     }
     v.marks.forEach(function (m) {
-      L.circleMarker([m.lat, m.lon], { radius: 5, color: ink, weight: 2, fillColor: '#fff', fillOpacity: 1 })
+      L.circleMarker([m.lat, m.lon], { radius: 7, color: red, weight: 4, fillColor: '#fff', fillOpacity: 1 })
         .bindTooltip(m.name, { permanent: true, direction: 'top', className: 'track-label' }).addTo(layers);
       bounds.push([m.lat, m.lon]);
     });

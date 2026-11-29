@@ -6,7 +6,7 @@
 //   node scripts/voyage.mjs ids phone android            identifiers for Traccar Client
 //   node scripts/voyage.mjs put --slug kastela-gibraltar-2026 --title "Kaštela – Gibraltar" \
 //        --title-cs "Kaštela – Gibraltar" --from 2026-12-01T08:00Z --to 2026-12-20T18:00Z \
-//        --devices phone,android [--delay 60] [--gpx route.gpx] [--base https://www.iljuchin.com]
+//        --devices phone,android [--delay 60] [--gpx route.gpx] [--mark "Malmö:55.62,12.97"] [--base https://www.iljuchin.com]
 //   node scripts/voyage.mjs delete --slug kastela-gibraltar-2026
 //
 // GPX: route points (rtept) or track points (trkpt) become the planned route; named route
@@ -28,8 +28,11 @@ function secret() {
 const hmac = (label) => createHmac('sha256', secret()).update(label).digest('hex');
 
 function args(list) {
-  const out = {};
-  for (let i = 0; i < list.length; i++) if (list[i].startsWith('--')) out[list[i].slice(2)] = list[++i];
+  const out = { mark: [] };
+  for (let i = 0; i < list.length; i++) {
+    if (list[i] === '--mark') out.mark.push(list[++i]);
+    else if (list[i].startsWith('--')) out[list[i].slice(2)] = list[++i];
+  }
   return out;
 }
 
@@ -61,6 +64,12 @@ if (cmd === 'ids') {
   for (const name of rest) console.log(`${name}: ${name}-${hmac(`device:${name}`).slice(0, 16)}`);
 } else if (cmd === 'put') {
   const gpx = a.gpx ? parseGpx(readFileSync(a.gpx, 'utf8')) : { route: [], marks: [] };
+  // Extra labelled marks: --mark "Malmö:55.62,12.97" (repeatable), e.g. for GPX files without names.
+  for (const m of a.mark) {
+    const [name, pos] = m.split(':');
+    const [lat, lon] = pos.split(',').map(Number);
+    gpx.marks.push({ name, lat, lon });
+  }
   await call('PUT', base, '/api/voyage', {
     slug: a.slug, title: a.title, titleCs: a['title-cs'], from: a.from, to: a.to,
     devices: (a.devices || 'phone,android').split(','), delayMin: a.delay ? Number(a.delay) : 60, ...gpx,
