@@ -1,0 +1,4 @@
+# macOS
+.DS_Store
+# Local working folder for photo and document exports (not part of the site)
+/web-exports/
