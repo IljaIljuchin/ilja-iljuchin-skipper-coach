@@ -266,13 +266,12 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .band-habit h2 { font-size: clamp(40px, 5.4vw, 76px); }
 /* Dark bands with a photo behind a night-blue overlay. Each photo class sets the
    image (desktop + phone), its focus point and how strong the overlay is. */
-:is(.band-habit, .qualifications, .band-bridge, .band-night) {
+:is(.band-habit, .qualifications, .band-bridge, .band-crew, .band-night) {
   background: linear-gradient(var(--overlay), var(--overlay)), var(--night) var(--band-img) var(--band-pos, center) / cover no-repeat;
 }
 .band-habit    { --band-img: url('/assets/img/band-wake-1600.webp');   --band-img-sm: url('/assets/img/band-wake-800.webp');   --band-pos: center 60%; --overlay: color-mix(in srgb, var(--night) 80%, transparent); }
 .qualifications { --band-img: url('/assets/img/band-clouds-1600.webp'); --band-img-sm: url('/assets/img/band-clouds-800.webp'); --band-pos: center 80%; --overlay: color-mix(in srgb, var(--night) 70%, transparent); }
 .band-bridge   { --band-img: url('/assets/img/band-bridge-1600.webp'); --band-img-sm: url('/assets/img/band-bridge-800.webp'); --band-pos: center 40%; --overlay: color-mix(in srgb, var(--night) 75%, transparent); }
-/* .band-crew is switched off until the crew has given consent: add it back to the two :is() lists above. */
 .band-crew     { --band-img: url('/assets/img/band-crew-waves-1600.webp'); --band-img-sm: url('/assets/img/band-crew-waves-800.webp'); --band-pos: center 45%; --overlay: color-mix(in srgb, var(--night) 80%, transparent); }
 .band-night    { --band-img: url('/assets/img/band-night-1600.webp');  --band-img-sm: url('/assets/img/band-night-800.webp');  --band-pos: center 55%; --overlay: color-mix(in srgb, var(--night) 55%, transparent); }
 .read-more { display: none; }
@@ -282,7 +281,7 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
   .bio.is-collapsible .read-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 6px 14px; border: 1px solid var(--soft); border-radius: 999px; background: transparent; color: var(--ink); font: 700 var(--text-s)/1.4 Arial, Helvetica, sans-serif; cursor: pointer; }
   .bio.is-collapsible .read-more::after { content: '↓'; }
   .bio.is-collapsible:not(.is-collapsed) .read-more::after { content: '↑'; }
-  :is(.band-habit, .qualifications, .band-bridge, .band-night) { background-image: linear-gradient(var(--overlay), var(--overlay)), var(--band-img-sm); }
+  :is(.band-habit, .qualifications, .band-bridge, .band-crew, .band-night) { background-image: linear-gradient(var(--overlay), var(--overlay)), var(--band-img-sm); }
 }
 .habit-arrow { display: inline-block; margin: 0 .25em; font-family: Arial, Helvetica, sans-serif; font-size: .75em; vertical-align: .1em; }
 .band .detail-card, .band .qual-grid li { --domain: var(--soft); --marker: var(--action); }
