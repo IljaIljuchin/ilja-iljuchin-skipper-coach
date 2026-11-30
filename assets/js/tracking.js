@@ -42,7 +42,7 @@
 
   if (!slug || slug === 'tracking') { $('track-note').textContent = T.none; return; }
 
-  var map = L.map('track-map', { scrollWheelZoom: false, worldCopyJump: true, zoomControl: false });
+  var map = L.map('track-map', { scrollWheelZoom: false, worldCopyJump: true, zoomControl: false, zoomSnap: 0.25 });
   L.control.zoom({ position: 'topright', zoomInTitle: cs ? 'Přiblížit' : 'Zoom in', zoomOutTitle: cs ? 'Oddálit' : 'Zoom out' }).addTo(map);
   map.attributionControl.setPrefix(false);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -81,7 +81,7 @@
     onAdd: function () {
       var box = L.DomUtil.create('div', 'leaflet-bar track-buttons');
       [['boat', T.toBoat, function () { if (state.boat) map.setView(state.boat, Math.max(map.getZoom(), 10)); }],
-       ['route', T.toRoute, function () { if (state.bounds.length) map.fitBounds(state.bounds, { padding: [30, 30], maxZoom: 12 }); }],
+       ['route', T.toRoute, function () { if (state.bounds.length) map.fitBounds(state.bounds, { padding: [12, 12], maxZoom: 12 }); }],
        ['full', T.full, function () {
          var el = document.getElementById('track-map');
          if (document.fullscreenElement) document.exitFullscreen();
@@ -128,10 +128,12 @@
     }
     var ref = v.wind ? v.wind[0].header.refTime : null;
     if (ref !== drawWind.ref) { drawWind.ref = ref; drawWind(v.wind); }
-    state.bounds = bounds;
+    // Frame the planned route and its stops; the track only when there is no route.
+    var routeBounds = v.route.concat(v.marks.map(function (m) { return [m.lat, m.lon]; }));
+    state.bounds = routeBounds.length ? routeBounds : bounds;
     state.boat = v.track.length ? [v.track[v.track.length - 1][1], v.track[v.track.length - 1][2]] : null;
     document.querySelector('.track-btn-boat').classList.toggle('is-off', !state.boat);
-    if (!fitted && bounds.length) { map.fitBounds(bounds, { padding: [30, 30], maxZoom: 12 }); fitted = true; }
+    if (!fitted && state.bounds.length) { map.fitBounds(state.bounds, { padding: [12, 12], maxZoom: 12 }); fitted = true; }
   }
 
   function load() {
