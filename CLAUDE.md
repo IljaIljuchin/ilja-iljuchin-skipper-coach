@@ -36,7 +36,7 @@ Every page follows the same skeleton; keep it identical across pages.
 1. `<head>`: a search-friendly title that names the service and keeps the name, e.g. `Leadership Coaching in Prague | Ilja Iljuchin` (same text in `og:title` and `twitter:title`; utility pages keep `Ilja Iljuchin — <Page>`), description, canonical, Open Graph/Twitter tags, favicons, `theme.css`.
 2. Hero (`.hero`): primary navigation (`.site-nav`, same links on every page, `aria-current` on the active one), `h1` with `.role`, `.tagline`, and exactly one `.cta`.
 3. Content sections (`.subpage-section`). Items in `.detail-grid` are flat `.detail-card`s with a thin domain line; How sections use numbered `.steps`.
-4. Bottom section (`.page-bridge` > `.bridge-cols`): main call to action on the left (2/3), the shared "Prefer to reach me directly?" QR card (`.bridge-side`) on the right (1/3). Home has no bottom section; it ends with the "Brief → Act → Debrief → Repeat" band.
+4. Bottom section (`.page-bridge` > `.bridge-cols`): main call to action on the left (2/3), the shared contact card (`.bridge-side`: QR code and vCard button, no heading) on the right (1/3). Home has no bottom section; it ends with the "Brief → Act → Debrief → Repeat" band.
 5. Footer: copyright with business name and IČO (`Ing. Ilja Iljuchin · Skipper & Coach · IČO 88162541`) on the left, "Last updated" date on the right; then `site.js` and the Cloudflare analytics script.
 
 Main call to action per page:
