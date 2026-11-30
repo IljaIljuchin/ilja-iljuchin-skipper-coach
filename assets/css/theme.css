@@ -133,6 +133,7 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .track-map { height: min(70vh, 640px); margin-top: 32px; border: 1px solid var(--soft); }
 .track-note { margin: 12px 0 0; font-size: var(--text-s); }
 .track-label { font-weight: 700; color: var(--ink); }
+.wind-arrow { background: none; border: 0; opacity: .85; }
 @media (max-width: 620px) {
   .detail-grid.track-stats, .detail-grid.track-stats.has-wx { grid-template-columns: minmax(0, 1fr); }
   .track-map { height: 60vh; }

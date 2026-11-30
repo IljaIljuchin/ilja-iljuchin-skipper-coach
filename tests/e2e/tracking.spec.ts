@@ -65,6 +65,7 @@ test('tracking round trip: Traccar positions appear on the voyage', async ({ pag
   expect('weather' in data).toBe(false);
   const withWx = await (await page.request.get(`/api/track?v=ci-test&w=abcdefabcdef&nocache=${now}`)).json();
   expect('weather' in withWx).toBe(true);
+  expect('windGrid' in withWx).toBe(true);
   await page.goto('/tracking/ci-test');
   await expect(page.locator('#stat-cog')).toHaveText('250°');
   await expect(page.locator('.track-label')).toHaveText('Kaštela');

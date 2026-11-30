@@ -53,6 +53,23 @@
   map.setView([45, 10], 4);
 
   var layers = L.layerGroup().addTo(map);
+  var windLayer = L.layerGroup().addTo(map);
+
+  // Wind arrows (direction the wind blows to), coloured by strength. SVG attributes only (strict CSP).
+  function windColour(kn) { return kn < 10 ? '#8FB8DE' : kn < 20 ? '#3A78B2' : kn < 30 ? '#E59A3A' : '#C0392B'; }
+  function drawWind(grid) {
+    windLayer.clearLayers();
+    if (!grid) return;
+    grid.points.forEach(function (p) {
+      var to = (p[3] + 180) % 360;
+      var html = '<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><g transform="rotate(' + to + ' 17 17)">' +
+        '<path d="M17 30 L17 8" stroke="' + windColour(p[2]) + '" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<path d="M11 13 L17 5 L23 13 Z" fill="' + windColour(p[2]) + '"/></g></svg>';
+      L.marker([p[0], p[1]], { icon: L.divIcon({ html: html, className: 'wind-arrow', iconSize: [34, 34], iconAnchor: [17, 17] }), interactive: true, keyboard: false })
+        .bindTooltip(p[2] + ' ' + T.kn + ' ' + T.from + ' ' + Math.round(p[3]) + '°', { direction: 'top' })
+        .addTo(windLayer);
+    });
+  }
   var fitted = false;
 
   function render(v) {
@@ -82,6 +99,7 @@
     } else {
       $('track-note').textContent = T.wait.replace('{d}', v.delayMin);
     }
+    drawWind(v.windGrid);
     if (v.weather) {
       var w = v.weather;
       var dirs = cs ? ['S', 'SV', 'V', 'JV', 'J', 'JZ', 'Z', 'SZ'] : ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];

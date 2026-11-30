@@ -99,6 +99,51 @@ async function weatherAt(slug, lat, lon) {
   }
 }
 
+// Wind over the whole voyage area for the map: up to 8 x 8 points from MET Norway,
+// fetched a few at a time and cached for an hour per voyage.
+async function windGrid(slug, pts) {
+  const hour = new Date().toISOString().slice(0, 13);
+  const cacheKey = `wg:${slug}:${hour}`;
+  const [cached] = await redis([['GET', cacheKey]]);
+  if (cached) return JSON.parse(cached);
+  const lats = pts.map((p) => p[0]);
+  const lons = pts.map((p) => p[1]);
+  const pad = 0.5;
+  const s = Math.min(...lats) - pad, n = Math.max(...lats) + pad;
+  const w = Math.min(...lons) - pad, e = Math.max(...lons) + pad;
+  const N = 8;
+  const cells = [];
+  for (let i = 0; i < N; i++) {
+    for (let j = 0; j < N; j++) {
+      cells.push([+(s + ((n - s) * (i + 0.5)) / N).toFixed(2), +(w + ((e - w) * (j + 0.5)) / N).toFixed(2)]);
+    }
+  }
+  const now = Date.now();
+  const out = [];
+  let time = null;
+  for (let k = 0; k < cells.length; k += 8) {
+    const batch = await Promise.all(cells.slice(k, k + 8).map(async ([la, lo]) => {
+      try {
+        const res = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${la}&lon=${lo}`, {
+          headers: { 'User-Agent': 'iljuchin.com voyage tracking https://www.iljuchin.com' },
+        });
+        if (!res.ok) return null;
+        const series = (await res.json()).properties.timeseries;
+        const pick = series.reduce((b, x) => (Math.abs(Date.parse(x.time) - now) < Math.abs(Date.parse(b.time) - now) ? x : b), series[0]);
+        const d = pick.data.instant.details;
+        time = pick.time;
+        return [la, lo, Math.round(d.wind_speed * KNOTS_PER_MS), Math.round(d.wind_from_direction)];
+      } catch (err) {
+        return null;
+      }
+    }));
+    out.push(...batch.filter(Boolean));
+  }
+  const grid = out.length ? { time, points: out, source: 'MET Norway' } : null;
+  if (grid) await redis([['SET', cacheKey, JSON.stringify(grid), 'EX', '3600']]);
+  return grid;
+}
+
 async function read(req, res) {
   const slug = String(req.query.v || '');
   if (!SLUG.test(slug)) return res.status(404).json({ error: 'not found' });
@@ -130,6 +175,8 @@ async function read(req, res) {
     const at = last ? [last[1], last[2]] : start;
     body.weather = at ? await weatherAt(slug, at[0], at[1]) : null;
     if (body.weather) body.weather = { ...body.weather, at: last ? 'boat' : 'start' };
+    const pts = (v.route || []).concat(track.map((p) => [p[1], p[2]]), (v.marks || []).map((m) => [m.lat, m.lon]));
+    body.windGrid = pts.length ? await windGrid(slug, pts) : null;
   }
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=60');
   return res.status(200).json(body);
