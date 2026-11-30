@@ -675,8 +675,8 @@ footer a:hover { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
-/* Voyage admin hero: ship's instruments instead of the sunset (after the phone hero rules on purpose). */
-.hero-admin::before { background-image: var(--hero-shade), url('/assets/img/hero-admin-1600.webp'); background-position: center 45%; }
+/* Voyage admin hero: marina at sunset instead of the sea sunset (after the phone hero rules on purpose). */
+.hero-admin::before { background-image: var(--hero-shade), image-set(url('/assets/img/hero-marina-1600.webp') 1x, url('/assets/img/hero-marina-3200.webp') 2x); background-position: center 55%; }
 @media (max-width: 620px) {
-  .hero-admin::before { background-image: var(--hero-shade), url('/assets/img/hero-admin-800.webp'); background-position: center; }
+  .hero-admin::before { background-image: var(--hero-shade), url('/assets/img/hero-marina-800.webp'); background-position: center; }
 }
