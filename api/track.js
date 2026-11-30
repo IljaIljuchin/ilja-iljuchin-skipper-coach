@@ -124,8 +124,12 @@ async function read(req, res) {
   };
   // Weather only with the voyage's secret key (?w=...); the plain link never gets it.
   if (v.weather && v.weatherKey && req.query.w === v.weatherKey) {
+    // At the boat; before the first position, at the start of the planned route.
     const last = track[track.length - 1];
-    body.weather = last ? await weatherAt(slug, last[1], last[2]) : null;
+    const start = (v.route && v.route[0]) || (v.marks && v.marks[0] && [v.marks[0].lat, v.marks[0].lon]);
+    const at = last ? [last[1], last[2]] : start;
+    body.weather = at ? await weatherAt(slug, at[0], at[1]) : null;
+    if (body.weather) body.weather = { ...body.weather, at: last ? 'boat' : 'start' };
   }
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=60');
   return res.status(200).json(body);

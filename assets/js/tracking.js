@@ -6,9 +6,9 @@
   var cs = document.documentElement.lang === 'cs';
   var T = cs
     ? { none: 'Plavba nenalezena. Zkontrolujte odkaz.', wait: 'Zatím žádná poloha. Zobrazuje se se zpožděním {d} min.',
-        delay: 'Poloha se zobrazuje se zpožděním {d} min.', live: 'Poloha se zobrazuje bez zpoždění.', from: 'z', gust: 'nárazy', wx: 'předpověď MET Norway na', kn: 'uzlu', route: 'Plánovaná trasa', track: 'Skutečná trasa' }
+        delay: 'Poloha se zobrazuje se zpožděním {d} min.', live: 'Poloha se zobrazuje bez zpoždění.', from: 'z', gust: 'nárazy', wx: 'předpověď MET Norway na', wxStart: 'Vítr na startu', kn: 'uzlu', route: 'Plánovaná trasa', track: 'Skutečná trasa' }
     : { none: 'Voyage not found. Please check the link.', wait: 'No position yet. Positions are shown with a {d}-minute delay.',
-        delay: 'Positions are shown with a {d}-minute delay.', live: 'Positions are shown live.', from: 'from', gust: 'gusts', wx: 'MET Norway forecast for', kn: 'kn', route: 'Planned route', track: 'Track sailed' };
+        delay: 'Positions are shown with a {d}-minute delay.', live: 'Positions are shown live.', from: 'from', gust: 'gusts', wx: 'MET Norway forecast for', wxStart: 'Wind at the start', kn: 'kn', route: 'Planned route', track: 'Track sailed' };
   var locale = cs ? 'cs-CZ' : 'en-GB';
   var slug = location.pathname.replace(/\/+$/, '').split('/').pop();
   var $ = function (id) { return document.getElementById(id); };
@@ -88,6 +88,7 @@
       var dir = w.fromDeg === null ? '' : ' ' + T.from + ' ' + dirs[Math.round(w.fromDeg / 45) % 8] + ' (' + Math.round(w.fromDeg) + '°)';
       $('stat-wind').textContent = w.windKn === null ? '–' : w.windKn + ' ' + T.kn + dir;
       $('stat-wx').textContent = [w.gustKn !== null ? T.gust + ' ' + w.gustKn + ' ' + T.kn : '', w.tempC !== null ? fmtNum(w.tempC, 0) + ' °C' : '', T.wx + ' ' + fmtTime(w.time)].filter(Boolean).join(' · ');
+      if (w.at === 'start') $('stat-wx-title').textContent = T.wxStart;
       $('stat-wx-card').hidden = false;
       document.querySelector('.track-stats').classList.add('has-wx');
     }
