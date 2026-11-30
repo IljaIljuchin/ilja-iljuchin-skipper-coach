@@ -31,7 +31,7 @@
 <meta name="twitter:image" content="https://www.iljuchin.com/assets/img/og-image.jpg">
 <meta name="twitter:image:alt" content="Dva členové posádky na palubě plachetnice při západu slunce">
 
-<link rel="stylesheet" href="/assets/css/theme.css?v=20261130170615">
+<link rel="stylesheet" href="/assets/css/theme.css?v=20261130182716">
 </head>
 <body>
 <a class="skip-link" href="#main">Přejít na obsah</a>
@@ -57,16 +57,22 @@
 <section class="wrap subpage-section" aria-labelledby="planned-title">
   <h2 id="planned-title">Plánované plavby</h2>
   <p class="lead">Offshore plavby, které plánuji. Každá má vlastní stránku s trasou, etapami a tím, jak se přidat.</p>
-  <!-- One card per voyage: copy a card, change the texts, the link and data-track
-       (the voyage's tracking address from /tracking/admin). -->
-  <div class="detail-grid detail-grid-2 voyage-cards">
-    <article class="detail-card voyage-card" data-track="baltic-seal-voyage-dehler-38-sq-2a13ee">
-      <h3><a href="/cs/voyages/baltic-seal-2027">Baltská tulení plavba 2027</a></h3>
-      <p class="voyage-leg-meta">duben 2027 · Dehler 38 SQ · posádka kompletní</p>
-      <p>Flensburg → Malmö → Flensburg, zhruba 620 NM na otevřeném moři ve dvou etapách, ve dne i v noci.</p>
+  <!-- One card per voyage (copy a card). Name, month and boat come from the voyage admin through
+       data-track; finished voyages move to Past voyages by themselves. -->
+  <div class="voyage-cards" id="planned-list">
+    <article class="voyage-card" data-track="baltic-seal-voyage-dehler-38-sq-2a13ee">
+      <h3><a href="/cs/voyages/baltic-seal-2027" data-field="title">Baltic Seal Voyage 2027</a></h3>
+      <p class="voyage-leg-meta"><span data-field="month"></span> · <span data-field="boat"></span> · posádka kompletní</p>
+      <p>Z Flensburgu do Malmö a zpět, zhruba 620 NM na otevřeném moři ve dvou etapách, ve dne i v noci.</p>
       <p class="voyage-card-links"><a href="/cs/voyages/baltic-seal-2027">Detail plavby <span aria-hidden="true">&rarr;</span></a> <a class="voyage-live" href="#" hidden>Právě na moři · sledovat živě</a></p>
     </article>
   </div>
+  <p class="lead" id="planned-empty" hidden>Teď žádnou plavbu neplánuji. Sledujte mě a o další se dozvíte.</p>
+</section>
+
+<section class="wrap subpage-section" id="past" aria-labelledby="past-title" hidden>
+  <h2 id="past-title">Proběhlé plavby</h2>
+  <div class="voyage-cards" id="past-list"></div>
 </section>
 
 <section class="wrap page-bridge" id="follow" aria-labelledby="bridge-title">
@@ -93,10 +99,10 @@
 </main>
 <footer class="wrap">
   <span>&copy; <span data-year>2026</span> Ing. Ilja Iljuchin · Skipper &amp; Coach · IČO 88162541 · <a href="/cs/privacy">Ochrana osobních údajů</a></span>
-  <span>Aktualizováno: <time class="last-updated" datetime="2026-11-30T17:06:14Z">30 November 2026</time></span>
+  <span>Aktualizováno: <time class="last-updated" datetime="2026-11-30T18:27:16Z">30 November 2026</time></span>
 </footer>
 <script src="/assets/js/voyage.js" defer></script>
-<script src="/assets/js/site.js?v=20261130170615" defer></script>
+<script src="/assets/js/site.js?v=20261130182716" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31d93321d2084221b8469917cc4ae066"}'></script>
 </body>
 </html>

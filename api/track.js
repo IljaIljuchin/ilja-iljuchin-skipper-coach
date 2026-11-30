@@ -140,7 +140,7 @@ async function read(req, res) {
   }
   const body = {
     slug, title: v.title, titleCs: v.titleCs || v.title, from: v.from, to: v.to,
-    delayMin: v.delayMin ?? 60, route: v.route || [], marks: v.marks || [], track, page: v.page || null,
+    delayMin: v.delayMin ?? 60, route: v.route || [], marks: v.marks || [], track, page: v.page || null, boat: v.boat || null,
   };
   // Wind on the map only with the voyage's secret key (?w=...); the plain link never gets it.
   if (v.weather && v.weatherKey && req.query.w === v.weatherKey) {

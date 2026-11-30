@@ -47,6 +47,7 @@ function clean(v) {
     devices: v.devices.map(String).filter((d) => DEVICE.test(d)),
     delayMin: Number.isFinite(Number(v.delayMin)) ? Math.max(0, Math.min(1440, Number(v.delayMin))) : 60,
     route, marks,
+    boat: v.boat ? String(v.boat).slice(0, 60) : undefined,
     // Public voyage page (/voyages/<page>), linked from the tracking page.
     page: /^\/voyages\/[a-z0-9-]{1,80}$/.test(v.page || '') ? v.page : undefined,
     // Weather only for those with the secret link (/tracking/<voyage>?w=<weatherKey>).
@@ -72,7 +73,7 @@ module.exports = async (req, res) => {
       const voyages = raws.map((raw, i) => {
         const v = JSON.parse(raw);
         return { slug: keys[i].slice(4), title: v.title, titleCs: v.titleCs, from: v.from, to: v.to,
-          delayMin: v.delayMin, devices: v.devices, weather: v.weather, weatherKey: v.weatherKey, page: v.page };
+          delayMin: v.delayMin, devices: v.devices, weather: v.weather, weatherKey: v.weatherKey, page: v.page, boat: v.boat };
       }).sort((a, b) => b.from.localeCompare(a.from));
       const [names, labelList, removed] = await redis([['SMEMBERS', 'devnames'], ['HGETALL', 'devlabels'], ['SMEMBERS', 'devremoved']]);
       const labels = {};

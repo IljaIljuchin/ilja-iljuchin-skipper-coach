@@ -32,7 +32,7 @@
 <meta name="twitter:image:alt" content="Dva členové posádky na palubě plachetnice při západu slunce">
 
 <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="/assets/css/theme.css?v=20261130170615">
+<link rel="stylesheet" href="/assets/css/theme.css?v=20261130182716">
 </head>
 <body>
 <a class="skip-link" href="#main">Přejít na obsah</a>
@@ -84,7 +84,8 @@
     <form id="voyage-form" class="admin-form admin-voyage" hidden>
       <h2 id="form-title">Nová plavba</h2>
       <div class="admin-grid">
-        <div class="admin-wide"><label for="f-title">Název</label><input id="f-title" type="text" required maxlength="120" placeholder="Baltský okruh 2027"></div>
+        <div><label for="f-title">Název</label><input id="f-title" type="text" required maxlength="120" placeholder="Baltic Seal Voyage 2027"></div>
+        <div><label for="f-boat">Loď</label><input id="f-boat" type="text" maxlength="60" placeholder="Dehler 38 SQ"></div>
         <div><label for="f-from">Začátek</label><input id="f-from" type="datetime-local" required></div>
         <div><label for="f-to">Konec</label><input id="f-to" type="datetime-local" required></div>
         <div><label for="f-device">Zařízení</label><select id="f-device" required></select></div>
@@ -118,7 +119,7 @@
       <p id="device-msg" class="admin-msg" role="status"></p>
     </form>
 
-    <details class="admin-help" open>
+    <details class="admin-help">
       <summary>Jak na novou plavbu</summary>
       <ol>
         <li>Na map.openseamap.org zakreslete trasu a exportujte ji jako GPX.</li>
@@ -128,6 +129,18 @@
       </ol>
       <p>Poloha se zobrazuje jen v termínu plavby a se zadaným zpožděním. Body polohy se po 12 měsících samy smažou.</p>
     </details>
+    <details class="admin-help admin-help-wide">
+      <summary>Jak na stránku plavby na webu</summary>
+      <p>Fakta jsou jen tady ve správě (název, termín, loď, trasa, zastávky). Texty jsou v HTML stránce plavby. Stránka si fakta načte sama.</p>
+      <ol>
+        <li><strong>Tady:</strong> Nová plavba. Vyplňte název (ten se ukáže na webu i ve sledování), termín, loď, zařízení, nahrajte GPX a klikněte zastávky v pořadí plavby (start, mezicíle, cíl). Uložte a v seznamu si zkopírujte odkaz: adresa plavby je část za <code>/tracking/</code>.</li>
+        <li><strong>Stránka plavby:</strong> zkopírujte <code>docs/voyage-template.html</code> do <code>voyages/&lt;krátká-adresa&gt;.html</code> a <code>cs/voyages/&lt;krátká-adresa&gt;.html</code>. V obou nastavte <code>data-track</code> na adresu plavby z bodu 1 a přepište texty: cíle, co vás čeká, etapy, očekávané podmínky, posádka, vzdálenost, stav (kompletní posádka / hledám posádku).</li>
+        <li><strong>Přehled plaveb:</strong> v <code>voyages.html</code> a <code>cs/voyages.html</code> zkopírujte kartu, změňte <code>data-track</code>, odkaz a jednu větu popisu. Po skončení plavby se karta sama přesune do „Proběhlé plavby“.</li>
+        <li><strong>Tady:</strong> u plavby vyplňte <em>Stránka plavby</em> <code>/voyages/&lt;krátká-adresa&gt;</code>. Sledování pak ukáže odkaz „O plavbě“.</li>
+        <li>Commit na <code>dev</code>, kontrola na náhledu, pak nasazení do produkce.</li>
+      </ol>
+      <p>Podrobně: <a href="https://github.com/IljaIljuchin/ilja-iljuchin-skipper-coach/blob/dev/docs/voyages-howto.md" target="_blank" rel="noopener noreferrer">docs/voyages-howto.md<span class="visually-hidden"> (otevře se v novém okně)</span></a></p>
+    </details>
     <p><button id="logout" class="admin-link" type="button">Odhlásit</button></p>
   </div>
 </section>
@@ -135,11 +148,11 @@
 </main>
 <footer class="wrap">
   <span>&copy; <span data-year>2026</span> Ing. Ilja Iljuchin · Skipper &amp; Coach · IČO 88162541 · <a href="/cs/privacy">Ochrana osobních údajů</a></span>
-  <span>Aktualizováno: <time class="last-updated" datetime="2026-11-30T17:06:14Z">30 November 2026</time></span>
+  <span>Aktualizováno: <time class="last-updated" datetime="2026-11-30T18:27:16Z">30 November 2026</time></span>
 </footer>
 <script src="/assets/vendor/leaflet/leaflet.js" defer></script>
 <script src="/assets/js/tracking-admin.js" defer></script>
-<script src="/assets/js/site.js?v=20261130170615" defer></script>
+<script src="/assets/js/site.js?v=20261130182716" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31d93321d2084221b8469917cc4ae066"}'></script>
 </body>
 </html>

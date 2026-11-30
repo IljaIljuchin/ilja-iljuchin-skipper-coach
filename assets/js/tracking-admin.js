@@ -210,6 +210,7 @@
     $('f-from').value = v ? localInput(v.from) : '';
     $('f-to').value = v ? localInput(v.to) : '';
     $('f-delay').value = v ? v.delayMin : 60;
+    $('f-boat').value = v && v.boat ? v.boat : '';
     $('f-page').value = v && v.page ? v.page : '';
     $('f-weather').checked = Boolean(v && v.weather);
     state.weatherKey = v ? v.weatherKey : null;
@@ -261,6 +262,7 @@
       from: from.toISOString(), to: to.toISOString(), delayMin: Number($('f-delay').value),
       devices: [$('f-device').value], route: state.route, marks: state.marks,
       page: $('f-page').value.trim() || undefined,
+      boat: $('f-boat').value.trim() || undefined,
       weather: $('f-weather').checked, weatherKey: state.weatherKey || undefined,
     }).then(function (r) {
       $('voyage-form').hidden = true;
