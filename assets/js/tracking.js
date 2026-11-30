@@ -6,9 +6,9 @@
   var cs = document.documentElement.lang === 'cs';
   var T = cs
     ? { none: 'Plavba nenalezena. Zkontrolujte odkaz.', wait: 'Zatím žádná poloha. Zobrazuje se se zpožděním {d} min.',
-        delay: 'Poloha se zobrazuje se zpožděním {d} min.', live: 'Poloha se zobrazuje bez zpoždění.', from: 'z', gust: 'nárazy', wx: 'předpověď MET Norway na', wxStart: 'Vítr na startu', kn: 'uzlu', route: 'Plánovaná trasa', track: 'Skutečná trasa' }
+        delay: 'Poloha se zobrazuje se zpožděním {d} min.', live: 'Poloha se zobrazuje bez zpoždění.', toBoat: 'Ukázat loď', toRoute: 'Ukázat celou trasu', full: 'Celá obrazovka', from: 'z', gust: 'nárazy', wx: 'předpověď MET Norway na', wxStart: 'Vítr na startu', kn: 'uzlu', route: 'Plánovaná trasa', track: 'Skutečná trasa' }
     : { none: 'Voyage not found. Please check the link.', wait: 'No position yet. Positions are shown with a {d}-minute delay.',
-        delay: 'Positions are shown with a {d}-minute delay.', live: 'Positions are shown live.', from: 'from', gust: 'gusts', wx: 'MET Norway forecast for', wxStart: 'Wind at the start', kn: 'kn', route: 'Planned route', track: 'Track sailed' };
+        delay: 'Positions are shown with a {d}-minute delay.', live: 'Positions are shown live.', toBoat: 'Show the boat', toRoute: 'Show the whole route', full: 'Full screen', from: 'from', gust: 'gusts', wx: 'MET Norway forecast for', wxStart: 'Wind at the start', kn: 'kn', route: 'Planned route', track: 'Track sailed' };
   var locale = cs ? 'cs-CZ' : 'en-GB';
   var slug = location.pathname.replace(/\/+$/, '').split('/').pop();
   var $ = function (id) { return document.getElementById(id); };
@@ -42,7 +42,8 @@
 
   if (!slug || slug === 'tracking') { $('track-note').textContent = T.none; return; }
 
-  var map = L.map('track-map', { scrollWheelZoom: false, worldCopyJump: true });
+  var map = L.map('track-map', { scrollWheelZoom: false, worldCopyJump: true, zoomControl: false });
+  L.control.zoom({ position: 'topright', zoomInTitle: cs ? 'Přiblížit' : 'Zoom in', zoomOutTitle: cs ? 'Oddálit' : 'Zoom out' }).addTo(map);
   map.attributionControl.setPrefix(false);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
@@ -67,6 +68,36 @@
     map.attributionControl.addAttribution(cs ? 'vítr: <a href="https://www.met.no">MET Norway</a>' : 'wind: <a href="https://www.met.no">MET Norway</a>');
   }
   var fitted = false;
+  var state = { boat: null, bounds: [] };
+
+  // Map buttons (top right): boat, whole route, full screen. Inline SVG icons, no inline styles.
+  var ICONS = {
+    boat: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    route: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 18c3-1 3-6 7-6s3-5 7-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2.5" stroke-linecap="round"/><circle cx="5" cy="18" r="2.2" fill="currentColor"/><circle cx="19" cy="6" r="2.2" fill="currentColor"/></svg>',
+    full: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  };
+  var Buttons = L.Control.extend({
+    options: { position: 'topright' },
+    onAdd: function () {
+      var box = L.DomUtil.create('div', 'leaflet-bar track-buttons');
+      [['boat', T.toBoat, function () { if (state.boat) map.setView(state.boat, Math.max(map.getZoom(), 10)); }],
+       ['route', T.toRoute, function () { if (state.bounds.length) map.fitBounds(state.bounds, { padding: [30, 30], maxZoom: 12 }); }],
+       ['full', T.full, function () {
+         var el = document.getElementById('track-map');
+         if (document.fullscreenElement) document.exitFullscreen();
+         else if (el.requestFullscreen) el.requestFullscreen();
+         else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+       }]].forEach(function (b) {
+        var a = L.DomUtil.create('a', 'track-btn track-btn-' + b[0], box);
+        a.href = '#'; a.title = b[1]; a.setAttribute('role', 'button'); a.setAttribute('aria-label', b[1]);
+        a.innerHTML = ICONS[b[0]];
+        L.DomEvent.on(a, 'click', function (e) { L.DomEvent.preventDefault(e); L.DomEvent.stopPropagation(e); b[2](); });
+      });
+      return box;
+    },
+  });
+  new Buttons().addTo(map);
+  document.addEventListener('fullscreenchange', function () { setTimeout(function () { map.invalidateSize(); }, 200); });
 
   function render(v) {
     $('track-title').textContent = cs ? v.titleCs : v.title;
@@ -97,6 +128,9 @@
     }
     var ref = v.wind ? v.wind[0].header.refTime : null;
     if (ref !== drawWind.ref) { drawWind.ref = ref; drawWind(v.wind); }
+    state.bounds = bounds;
+    state.boat = v.track.length ? [v.track[v.track.length - 1][1], v.track[v.track.length - 1][2]] : null;
+    document.querySelector('.track-btn-boat').classList.toggle('is-off', !state.boat);
     if (!fitted && bounds.length) { map.fitBounds(bounds, { padding: [30, 30], maxZoom: 12 }); fitted = true; }
   }
 
