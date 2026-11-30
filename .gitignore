@@ -6,3 +6,8 @@
 /tests/node_modules/
 /tests/test-results/
 /tests/playwright-report/
+
+# Private documents and original photos never belong in this public repo
+*.docx
+*.JPG
+*.jpeg
