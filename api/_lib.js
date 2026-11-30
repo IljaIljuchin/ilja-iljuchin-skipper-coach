@@ -34,6 +34,10 @@ function same(a, b) {
 
 // Device identifiers look like "phone-1a2b3c4d5e6f7a8b": a name plus a signature.
 // Any name works, so a new device needs no configuration, only its identifier.
+function deviceId(name) {
+  return `${name}-${hmac(`device:${name}`).slice(0, 16)}`;
+}
+
 function deviceFromId(id) {
   const m = /^([a-z0-9]{1,20})-([0-9a-f]{16})$/.exec(String(id || '').trim().toLowerCase());
   if (!SECRET || !m) return null;
@@ -54,4 +58,4 @@ function isAdmin(req) {
 
 const SLUG = /^[a-z0-9][a-z0-9-]{1,63}$/;
 
-module.exports = { redis, deviceFromId, isAdmin, SLUG };
+module.exports = { redis, deviceId, deviceFromId, isAdmin, SLUG };

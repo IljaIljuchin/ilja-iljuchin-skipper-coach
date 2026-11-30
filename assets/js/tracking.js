@@ -28,8 +28,13 @@
     return new Intl.NumberFormat(locale, { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(n);
   }
 
+  // One shared link (/tracking/<voyage>) for everybody: Czech browsers get the Czech page.
+  if (!cs && slug && slug !== 'tracking' && /^cs\b/i.test(navigator.language || '') && !/[?&]lang=en/.test(location.search)) {
+    location.replace('/cs/tracking/' + slug + location.search);
+    return;
+  }
   var sw = document.querySelector('.lang-switch');
-  if (sw && slug && slug !== 'tracking') sw.href = sw.getAttribute('href') + '/' + slug;
+  if (sw && slug && slug !== 'tracking') sw.href = sw.getAttribute('href') + '/' + slug + (cs ? '?lang=en' : '');
 
   if (!slug || slug === 'tracking') { $('track-note').textContent = T.none; return; }
 

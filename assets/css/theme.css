@@ -137,26 +137,36 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
   .track-map { height: 60vh; }
 }
 
-/* Voyage admin (/tracking/admin, owner only). Plain form controls, no new card styles. */
-.admin-form label, .admin-label { display: block; margin: 14px 0 6px; font-weight: 700; }
-.admin-form input:not([type="checkbox"]) { width: 100%; max-width: 28rem; padding: 10px 12px; border: 1px solid var(--soft); border-radius: 6px; font: inherit; color: var(--ink); background: var(--page); }
-.admin-form input[type="file"] { padding: 8px 0; border: 0; }
-.admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
-.admin-devices label { display: inline-flex; gap: 6px; align-items: center; margin: 6px 18px 0 0; font-weight: 400; }
-.admin-head, .admin-actions, .admin-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+/* Voyage admin (/tracking/admin, owner only): quiet, functional, ink only. */
+.track-admin h2 { font-size: clamp(28px, 2.6vw, 38px); }
+.admin-form label { display: block; margin: 16px 0 6px; font: 700 12px/1.4 Arial, Helvetica, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.admin-form input:not([type="file"]), .admin-form select { width: 100%; max-width: 30rem; padding: 9px 10px; border: 1px solid #C9D3DF; border-radius: 4px; font: inherit; color: var(--ink); background: var(--page); }
+.admin-form input:focus, .admin-form select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.admin-form input[type="file"] { padding: 6px 0; font: inherit; }
+.admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; max-width: 62rem; }
+.admin-wide { grid-column: 1 / -1; }
+.admin-head, .admin-actions, .admin-row { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
 .admin-head { justify-content: space-between; }
 .admin-head h2 { margin: 0; }
 .admin-actions { margin-top: 20px; }
-.admin-btn { padding: 6px 12px; border: 1px solid var(--accent); border-radius: 6px; background: var(--page); color: var(--ink); font: 700 14px/1.3 Arial, Helvetica, sans-serif; cursor: pointer; }
-.admin-btn:hover { border-color: var(--ink); }
+.admin-primary { padding: 9px 18px; border: 0; border-radius: 4px; background: var(--ink); color: var(--page); font: 700 14px/1.3 Arial, Helvetica, sans-serif; cursor: pointer; }
+.admin-primary:hover { background: var(--accent); }
+.admin-link { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--text-s); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #C9D3DF; cursor: pointer; }
+.admin-link:hover { text-decoration-color: var(--ink); }
 .admin-msg { min-height: 1.4em; margin: 8px 0; font-size: var(--text-s); }
-.admin-hint { margin: 18px 0 0; font-size: var(--text-s); }
+.admin-hint { margin: 8px 0 0; font-size: var(--text-s); opacity: .8; }
 .admin-table-wrap { overflow-x: auto; }
-.admin-table-wrap .admin-list { width: 100%; max-width: none; margin-top: 12px; }
-.admin-voyage { margin-top: var(--section-gap); padding-top: 8px; border-top: 1px solid var(--accent); }
-.admin-marks { margin: 12px 0 0; padding-left: 20px; }
-.admin-marks li { margin: 6px 0; }
-.admin-help { margin-top: var(--section-gap); }
+.admin-list { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: var(--text-s); }
+.admin-list th { padding: 8px 12px 8px 0; text-align: left; font: 700 11px/1.4 Arial, Helvetica, sans-serif; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid var(--ink); }
+.admin-list td { padding: 10px 12px 10px 0; vertical-align: top; border-bottom: 1px solid #E3E8EE; }
+.admin-list code { font-size: 13px; }
+.admin-voyage, .admin-section { margin-top: var(--section-gap); }
+.admin-voyage { padding-top: 8px; border-top: 1px solid #E3E8EE; }
+.admin-inline { margin-top: 8px; }
+.admin-inline input { max-width: 16rem; margin-right: 8px; }
+.admin-marks { margin: 12px 0 0; padding-left: 20px; font-size: var(--text-s); }
+.admin-marks li { margin: 4px 0; }
+.admin-help { margin-top: var(--section-gap); font-size: var(--text-s); }
 .admin-help summary { cursor: pointer; font-weight: 700; }
 @media (max-width: 620px) { .admin-grid { grid-template-columns: minmax(0, 1fr); } }
 

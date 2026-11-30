@@ -1,6 +1,6 @@
 // Voyage admin (/tracking/admin, Czech only, for the owner). Talks to /api/voyage with the
-// admin key kept in this browser (localStorage). Creates, edits and deletes voyages:
-// titles, time window, delay, devices, planned route from a GPX file and named marks.
+// admin key kept in this browser (localStorage). Voyages: name, time window, delay, one device,
+// planned route from a GPX file and named marks. Devices: list with Traccar identifiers, add, remove.
 (function () {
   'use strict';
   var KEY = 'iljuchinTrackAdminKey';
@@ -8,7 +8,9 @@
   var css = getComputedStyle(document.documentElement);
   var ink = css.getPropertyValue('--ink').trim() || '#234B78';
   var red = css.getPropertyValue('--action-text').trim() || '#B24A3E';
-  var state = { slug: null, route: [], marks: [], map: null, layers: null };
+  var state = { slug: null, route: [], marks: [], map: null, layers: null, devices: [] };
+  var LABELS = { phone: 'Mobil', android: 'Záložní Android' };
+  var label = function (name) { return LABELS[name] || name; };
 
   function key() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
   function setKey(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) { /* private mode */ } }
@@ -25,6 +27,24 @@
     });
   }
 
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function linkButton(text, onClick) {
+    var b = el('button', 'admin-link', text);
+    b.type = 'button';
+    b.addEventListener('click', onClick);
+    return b;
+  }
+  function copy(text, btn) {
+    var done = function () { var t = btn.textContent; btn.textContent = 'Zkopírováno'; setTimeout(function () { btn.textContent = t; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { window.prompt('Zkopírujte:', text); });
+    else window.prompt('Zkopírujte:', text);
+  }
+
   // ---------- Login ----------
   function showLogin(msg) {
     $('admin-app').hidden = true;
@@ -39,86 +59,103 @@
   });
   $('logout').addEventListener('click', function () { setKey(''); showLogin('Odhlášeno.'); });
 
-  // ---------- List ----------
+  // ---------- Lists ----------
   function fmt(iso) {
     return new Intl.DateTimeFormat('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
   }
   function status(v) {
     var now = Date.now();
-    if (now < Date.parse(v.from)) return 'Připravená';
-    if (now <= Date.parse(v.to)) return 'Probíhá';
-    return 'Skončená';
+    if (now < Date.parse(v.from)) return 'připravená';
+    if (now <= Date.parse(v.to)) return 'probíhá';
+    return 'skončená';
   }
-  function button(text, onClick) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'admin-btn'; b.textContent = text;
-    b.addEventListener('click', onClick);
-    return b;
+  function row(cells) {
+    var tr = el('tr');
+    cells.forEach(function (c) {
+      var td = el('td');
+      if (typeof c === 'string') td.textContent = c; else td.appendChild(c);
+      tr.appendChild(td);
+    });
+    return tr;
   }
-  function copyLink(path, btn) {
-    var url = location.origin + path;
-    var done = function () { var t = btn.textContent; btn.textContent = 'Zkopírováno'; setTimeout(function () { btn.textContent = t; }, 1500); };
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { window.prompt('Odkaz:', url); });
-    else window.prompt('Odkaz:', url);
+  function actions(items) {
+    var box = el('div', 'admin-row');
+    items.forEach(function (i) { box.appendChild(i); });
+    return box;
   }
 
-  var knownDevices = [];
   function loadList() {
     return api('GET').then(function (data) {
       $('admin-login').hidden = true;
       $('admin-app').hidden = false;
-      knownDevices = data.devices;
+      state.devices = data.devices;
+      var voyages = data.voyages.filter(function (v) { return v.slug !== 'ci-test'; });
       var tbody = $('voyage-list');
       tbody.textContent = '';
-      var voyages = data.voyages.filter(function (v) { return v.slug !== 'ci-test'; });
       if (!voyages.length) $('list-msg').textContent = 'Zatím žádná plavba.';
       document.querySelector('.admin-table-wrap').hidden = !voyages.length;
       voyages.forEach(function (v) {
-        var tr = document.createElement('tr');
-        var td = function (content) { var c = document.createElement('td'); if (typeof content === 'string') c.textContent = content; else c.appendChild(content); tr.appendChild(c); return c; };
-        td((v.titleCs || v.title) + (v.titleCs && v.titleCs !== v.title ? ' / ' + v.title : ''));
-        td(fmt(v.from) + ' – ' + fmt(v.to));
-        td(status(v));
-        var links = document.createElement('div');
-        links.className = 'admin-row';
-        var cs = button('Česky', function () { copyLink('/cs/tracking/' + v.slug, cs); });
-        var en = button('Anglicky', function () { copyLink('/tracking/' + v.slug, en); });
-        var open = document.createElement('a');
-        open.href = '/cs/tracking/' + v.slug; open.target = '_blank'; open.rel = 'noopener'; open.textContent = 'Otevřít';
-        links.append(cs, en, open);
-        td(links);
-        var actions = document.createElement('div');
-        actions.className = 'admin-row';
-        actions.append(
-          button('Upravit', function () { edit(v.slug); }),
-          button('Smazat', function () {
-            if (!window.confirm('Smazat plavbu „' + (v.titleCs || v.title) + '“? Odkaz přestane fungovat.')) return;
-            api('DELETE', '?v=' + encodeURIComponent(v.slug)).then(loadList);
-          })
-        );
-        td(actions);
-        tbody.appendChild(tr);
+        var url = location.origin + '/tracking/' + v.slug;
+        var open = el('a', 'admin-link', 'Otevřít');
+        open.href = '/tracking/' + v.slug; open.target = '_blank'; open.rel = 'noopener';
+        var copyBtn = linkButton('Kopírovat odkaz', function () { copy(url, copyBtn); });
+        tbody.appendChild(row([
+          v.titleCs || v.title,
+          fmt(v.from) + ' – ' + fmt(v.to),
+          status(v),
+          v.devices.map(label).join(', '),
+          actions([copyBtn, open,
+            linkButton('Upravit', function () { edit(v.slug); }),
+            linkButton('Smazat', function () {
+              if (!window.confirm('Smazat plavbu „' + (v.titleCs || v.title) + '“? Odkaz přestane fungovat.')) return;
+              api('DELETE', '?v=' + encodeURIComponent(v.slug)).then(loadList);
+            })]),
+        ]));
       });
+      renderDevices();
     }).catch(function (e) { if (e.message !== '401') $('list-msg').textContent = 'Chyba: ' + e.message; });
   }
 
-  // ---------- Form ----------
+  function renderDevices() {
+    var tbody = $('device-list');
+    tbody.textContent = '';
+    state.devices.forEach(function (d) {
+      var code = el('code', null, d.id);
+      var copyBtn = linkButton('Kopírovat', function () { copy(d.id, copyBtn); });
+      var items = [copyBtn];
+      if (d.name !== 'phone') {
+        items.push(linkButton('Odebrat', function () {
+          if (!window.confirm('Odebrat zařízení „' + label(d.name) + '“ ze seznamu? Plavby a uložené polohy zůstanou.')) return;
+          api('DELETE', '?device=' + encodeURIComponent(d.name)).then(loadList);
+        }));
+      }
+      tbody.appendChild(row([label(d.name), code, actions(items)]));
+    });
+  }
+  $('device-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('d-name').value.trim().toLowerCase();
+    api('POST', '?device=' + encodeURIComponent(name)).then(function (d) {
+      $('d-name').value = '';
+      $('device-msg').textContent = 'Přidáno: ' + d.name + ', identifikátor ' + d.id;
+      loadList();
+    }).catch(function (err) { if (err.message !== '401') $('device-msg').textContent = 'Chyba: ' + err.message; });
+  });
+
+  // ---------- Voyage form ----------
   function localInput(iso) {
     var d = new Date(iso);
     var pad = function (n) { return String(n).padStart(2, '0'); };
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
-  function renderDevices(selected) {
-    var box = $('f-devices');
-    box.textContent = '';
-    var names = ['phone', 'android'].concat(knownDevices).filter(function (d, i, a) { return a.indexOf(d) === i; });
-    var labels = { phone: 'Mobil', android: 'Záložní Android' };
-    names.forEach(function (d) {
-      var l = document.createElement('label');
-      var c = document.createElement('input');
-      c.type = 'checkbox'; c.value = d; c.checked = selected.indexOf(d) >= 0;
-      l.append(c, ' ' + (labels[d] || d));
-      box.appendChild(l);
+  function renderDeviceSelect(selected) {
+    var sel = $('f-device');
+    sel.textContent = '';
+    state.devices.forEach(function (d) {
+      var o = el('option', null, label(d.name) + ' (' + d.id + ')');
+      o.value = d.name;
+      o.selected = d.name === selected;
+      sel.appendChild(o);
     });
   }
   function ensureMap() {
@@ -146,8 +183,8 @@
       L.circleMarker([m.lat, m.lon], { radius: 7, color: red, weight: 4, fillColor: '#fff', fillOpacity: 1 })
         .bindTooltip(m.name, { permanent: true, direction: 'top', className: 'track-label' }).addTo(state.layers);
       bounds.push([m.lat, m.lon]);
-      var li = document.createElement('li');
-      li.append(m.name + ' ', button('Odebrat', function () { state.marks.splice(i, 1); draw(false); }));
+      var li = el('li', null, m.name + ' ');
+      li.appendChild(linkButton('Odebrat', function () { state.marks.splice(i, 1); draw(false); }));
       list.appendChild(li);
     });
     if (fit && bounds.length) state.map.fitBounds(bounds, { padding: [30, 30], maxZoom: 11 });
@@ -157,15 +194,14 @@
     state.route = v ? v.route : [];
     state.marks = v ? v.marks.slice() : [];
     $('form-title').textContent = v ? 'Upravit plavbu' : 'Nová plavba';
-    $('f-title-cs').value = v ? (v.titleCs || '') : '';
-    $('f-title').value = v ? v.title : '';
+    $('f-title').value = v ? (v.titleCs || v.title) : '';
     $('f-from').value = v ? localInput(v.from) : '';
     $('f-to').value = v ? localInput(v.to) : '';
     $('f-delay').value = v ? v.delayMin : 60;
     $('f-gpx').value = '';
     $('gpx-msg').textContent = v && v.route.length ? 'Trasa: ' + v.route.length + ' bodů. Nový soubor ji nahradí.' : '';
     $('form-msg').textContent = '';
-    renderDevices(v ? v.devices : ['phone', 'android']);
+    renderDeviceSelect(v ? v.devices[0] : 'phone');
     $('voyage-form').hidden = false;
     ensureMap();
     state.map.invalidateSize();
@@ -183,9 +219,9 @@
     file.text().then(function (text) {
       var doc = new DOMParser().parseFromString(text, 'application/xml');
       var pts = function (tag) {
-        return Array.prototype.map.call(doc.getElementsByTagName(tag), function (el) {
-          var n = el.getElementsByTagName('name')[0];
-          return { lat: +el.getAttribute('lat'), lon: +el.getAttribute('lon'), name: n ? n.textContent.trim() : '' };
+        return Array.prototype.map.call(doc.getElementsByTagName(tag), function (e) {
+          var n = e.getElementsByTagName('name')[0];
+          return { lat: +e.getAttribute('lat'), lon: +e.getAttribute('lon'), name: n ? n.textContent.trim() : '' };
         }).filter(function (p) { return isFinite(p.lat) && isFinite(p.lon); });
       };
       var rte = pts('rtept');
@@ -202,17 +238,16 @@
 
   $('voyage-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var devices = Array.prototype.filter.call($('f-devices').querySelectorAll('input'), function (c) { return c.checked; }).map(function (c) { return c.value; });
     var from = new Date($('f-from').value), to = new Date($('f-to').value);
-    if (!devices.length) { $('form-msg').textContent = 'Vyberte aspoň jedno zařízení.'; return; }
     if (!(to > from)) { $('form-msg').textContent = 'Konec musí být po začátku.'; return; }
+    var title = $('f-title').value.trim();
     api('PUT', '', {
-      slug: state.slug || undefined, title: $('f-title').value.trim(), titleCs: $('f-title-cs').value.trim(),
+      slug: state.slug || undefined, title: title, titleCs: title,
       from: from.toISOString(), to: to.toISOString(), delayMin: Number($('f-delay').value),
-      devices: devices, route: state.route, marks: state.marks,
+      devices: [$('f-device').value], route: state.route, marks: state.marks,
     }).then(function (r) {
       $('voyage-form').hidden = true;
-      $('list-msg').textContent = 'Uloženo. Odkaz: ' + location.origin + '/cs/tracking/' + r.slug;
+      $('list-msg').textContent = 'Uloženo. Odkaz: ' + location.origin + '/tracking/' + r.slug;
       loadList();
     }).catch(function (err) { if (err.message !== '401') $('form-msg').textContent = 'Chyba: ' + err.message; });
   });

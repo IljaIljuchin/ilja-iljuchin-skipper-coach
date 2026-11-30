@@ -4,8 +4,12 @@
 //   PUT    /api/voyage              create or update. JSON {slug?, title, titleCs?, from, to, devices[], delayMin?,
 //                                   route[[lat,lon]], marks[{name,lat,lon}]}; without slug a new one is generated
 //   DELETE /api/voyage?v=<slug>
+//   POST   /api/voyage?device=<name>   add a device; DELETE /api/voyage?device=<name> removes it from the list
+//   The list response also has devices: [{name, id}], id = the identifier to enter in Traccar Client.
 const crypto = require('crypto');
-const { redis, isAdmin, SLUG } = require('./_lib');
+const { redis, deviceId, isAdmin, SLUG } = require('./_lib');
+
+const DEVICE = /^[a-z0-9]{1,20}$/;
 
 const RESERVED = new Set(['admin']);
 
@@ -39,7 +43,7 @@ function clean(v) {
     title: String(v.title).slice(0, 120),
     titleCs: v.titleCs ? String(v.titleCs).slice(0, 120) : undefined,
     from: new Date(v.from).toISOString(), to: new Date(v.to).toISOString(),
-    devices: v.devices.map(String).filter((d) => /^[a-z0-9]{1,20}$/.test(d)),
+    devices: v.devices.map(String).filter((d) => DEVICE.test(d)),
     delayMin: Number.isFinite(Number(v.delayMin)) ? Math.max(0, Math.min(1440, Number(v.delayMin))) : 60,
     route, marks,
   };
@@ -64,7 +68,10 @@ module.exports = async (req, res) => {
         return { slug: keys[i].slice(4), title: v.title, titleCs: v.titleCs, from: v.from, to: v.to,
           delayMin: v.delayMin, devices: v.devices };
       }).sort((a, b) => b.from.localeCompare(a.from));
-      const devices = (await scan('pts:*')).map((k) => k.slice(4)).filter((d) => d !== 'ci');
+      const [names] = await redis([['SMEMBERS', 'devnames']]);
+      const used = (await scan('pts:*')).map((k) => k.slice(4));
+      const devices = ['phone'].concat(names, used).filter((d, i, a) => d !== 'ci' && a.indexOf(d) === i)
+        .map((name) => ({ name, id: deviceId(name) }));
       return res.status(200).json({ voyages, devices });
     }
     if (req.method === 'PUT') {
@@ -77,6 +84,12 @@ module.exports = async (req, res) => {
       if (!SLUG.test(slug) || RESERVED.has(slug)) return res.status(400).send('bad slug');
       await redis([['SET', `voy:${slug}`, JSON.stringify(clean(v))]]);
       return res.status(200).json({ ok: true, slug });
+    }
+    if (q.device !== undefined) {
+      const name = String(q.device).trim().toLowerCase();
+      if (!DEVICE.test(name) || name === 'ci') return res.status(400).send('device name: a-z, 0-9, up to 20 characters');
+      if (req.method === 'POST') { await redis([['SADD', 'devnames', name]]); return res.status(200).json({ name, id: deviceId(name) }); }
+      if (req.method === 'DELETE') { await redis([['SREM', 'devnames', name]]); return res.status(200).json({ ok: true }); }
     }
     if (req.method === 'DELETE') {
       const slug = String(q.v || '');

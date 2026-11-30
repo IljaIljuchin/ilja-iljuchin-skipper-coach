@@ -32,7 +32,7 @@
 <meta name="twitter:image:alt" content="Dva členové posádky na palubě plachetnice při západu slunce">
 
 <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="/assets/css/theme.css?v=20261129235604">
+<link rel="stylesheet" href="/assets/css/theme.css?v=20261130090210">
 </head>
 <body>
 <a class="skip-link" href="#main">Přejít na obsah</a>
@@ -57,11 +57,13 @@
 <section class="wrap subpage-section track-admin" aria-labelledby="admin-title">
   <div id="admin-login" hidden>
     <h2 id="admin-title">Přihlášení</h2>
-    <p class="lead">Zadejte správcovský klíč. Prohlížeč si ho zapamatuje, příště už ho zadávat nemusíte.</p>
-    <form id="login-form" class="admin-form">
+    <form id="login-form" class="admin-form" method="post" action="/tracking/admin">
+      <label for="admin-user">Uživatel</label>
+      <input id="admin-user" name="username" type="text" autocomplete="username" value="admin" readonly>
       <label for="admin-key">Správcovský klíč</label>
-      <input id="admin-key" type="password" autocomplete="current-password" required>
-      <button class="cta" type="submit">Přihlásit</button>
+      <input id="admin-key" name="password" type="password" autocomplete="current-password" required>
+      <p class="admin-hint">Prohlížeč si klíč zapamatuje, příště už ho zadávat nemusíte.</p>
+      <button class="admin-primary" type="submit">Přihlásit</button>
       <p id="login-msg" class="admin-msg" role="alert"></p>
     </form>
   </div>
@@ -69,12 +71,12 @@
   <div id="admin-app" hidden>
     <div class="admin-head">
       <h2>Plavby</h2>
-      <button id="new-voyage" class="cta" type="button">Nová plavba</button>
+      <button id="new-voyage" class="admin-primary" type="button">Nová plavba</button>
     </div>
     <p id="list-msg" class="admin-msg" role="status"></p>
     <div class="admin-table-wrap">
-      <table class="retention admin-list">
-        <thead><tr><th scope="col">Plavba</th><th scope="col">Termín</th><th scope="col">Stav</th><th scope="col">Odkaz pro sdílení</th><th scope="col">Akce</th></tr></thead>
+      <table class="admin-list">
+        <thead><tr><th scope="col">Plavba</th><th scope="col">Termín</th><th scope="col">Stav</th><th scope="col">Zařízení</th><th scope="col"><span class="visually-hidden">Akce</span></th></tr></thead>
         <tbody id="voyage-list"></tbody>
       </table>
     </div>
@@ -82,48 +84,60 @@
     <form id="voyage-form" class="admin-form admin-voyage" hidden>
       <h2 id="form-title">Nová plavba</h2>
       <div class="admin-grid">
-        <div><label for="f-title-cs">Název česky</label><input id="f-title-cs" type="text" required maxlength="120" placeholder="Baltský okruh 2027"></div>
-        <div><label for="f-title">Název anglicky</label><input id="f-title" type="text" required maxlength="120" placeholder="Baltic loop 2027"></div>
+        <div class="admin-wide"><label for="f-title">Název</label><input id="f-title" type="text" required maxlength="120" placeholder="Baltský okruh 2027"></div>
         <div><label for="f-from">Začátek</label><input id="f-from" type="datetime-local" required></div>
         <div><label for="f-to">Konec</label><input id="f-to" type="datetime-local" required></div>
-        <div><label for="f-delay">Zpoždění zobrazení (minuty)</label><input id="f-delay" type="number" min="0" max="1440" step="5" value="60" required></div>
-        <div><span class="admin-label">Zařízení</span><div id="f-devices" class="admin-devices"></div></div>
+        <div><label for="f-device">Zařízení</label><select id="f-device" required></select></div>
+        <div><label for="f-delay">Zpoždění zobrazení (min)</label><input id="f-delay" type="number" min="0" max="1440" step="5" value="60" required></div>
       </div>
       <label for="f-gpx">Plánovaná trasa (GPX z OpenSeaMap)</label>
       <input id="f-gpx" type="file" accept=".gpx,application/gpx+xml">
-      <p id="gpx-msg" class="admin-msg"></p>
-      <p class="admin-hint">Body s názvem (start, cíl, přístavy): klikněte do mapy a napište název. Zobrazí se jako červený kroužek.</p>
+      <p id="gpx-msg" class="admin-hint"></p>
+      <p class="admin-hint">Přístavy a body s názvem: klikněte do mapy a napište název.</p>
       <div id="admin-map" class="track-map"></div>
       <ul id="f-marks" class="admin-marks"></ul>
       <div class="admin-actions">
-        <button class="cta" type="submit">Uložit plavbu</button>
-        <button id="cancel-form" class="admin-btn" type="button">Zrušit</button>
+        <button class="admin-primary" type="submit">Uložit</button>
+        <button id="cancel-form" class="admin-link" type="button">Zrušit</button>
       </div>
       <p id="form-msg" class="admin-msg" role="status"></p>
+    </form>
+
+    <h2 class="admin-section">Zařízení</h2>
+    <p class="admin-hint">Identifikátor zadejte v Traccar Clientu do pole Device identifier. Je pevný, nemění se. Server URL je vždy https://www.iljuchin.com/api/track.</p>
+    <table class="admin-list">
+      <thead><tr><th scope="col">Název</th><th scope="col">Identifikátor pro Traccar</th><th scope="col"><span class="visually-hidden">Akce</span></th></tr></thead>
+      <tbody id="device-list"></tbody>
+    </table>
+    <form id="device-form" class="admin-form admin-inline">
+      <label for="d-name">Přidat zařízení</label>
+      <input id="d-name" type="text" required maxlength="20" pattern="[a-z0-9]{1,20}" placeholder="např. ipad">
+      <button class="admin-primary" type="submit">Přidat</button>
+      <p id="device-msg" class="admin-msg" role="status"></p>
     </form>
 
     <details class="admin-help">
       <summary>Jak na novou plavbu</summary>
       <ol>
-        <li>Na map.openseamap.org zakreslete trasu v plánovači a exportujte ji jako GPX.</li>
-        <li>Tady klikněte na Nová plavba, vyplňte názvy a termín, nahrajte GPX a kliknutím do mapy přidejte přístavy. Uložte.</li>
-        <li>V seznamu zkopírujte odkaz (česky nebo anglicky) a pošlete ho posádce a blízkým.</li>
-        <li>V mobilu v Traccar Clientu před vyplutím zapněte Continuous tracking, po plavbě ho vypněte. Nic jiného se v mobilu nemění.</li>
+        <li>Na map.openseamap.org zakreslete trasu a exportujte ji jako GPX.</li>
+        <li>Nová plavba: vyplňte název a termín, vyberte zařízení, nahrajte GPX a kliknutím do mapy přidejte přístavy. Uložte.</li>
+        <li>V seznamu klikněte na Kopírovat odkaz a pošlete ho posádce a blízkým.</li>
+        <li>V Traccar Clientu před vyplutím zapněte Continuous tracking, po plavbě vypněte.</li>
       </ol>
       <p>Poloha se zobrazuje jen v termínu plavby a se zadaným zpožděním. Body polohy se po 12 měsících samy smažou.</p>
     </details>
-    <p><button id="logout" class="admin-btn" type="button">Odhlásit</button></p>
+    <p><button id="logout" class="admin-link" type="button">Odhlásit</button></p>
   </div>
 </section>
 
 </main>
 <footer class="wrap">
   <span>&copy; <span data-year>2026</span> Ing. Ilja Iljuchin · Skipper &amp; Coach · IČO 88162541 · <a href="/cs/privacy">Ochrana osobních údajů</a></span>
-  <span>Aktualizováno: <time class="last-updated" datetime="2026-11-29T23:56:04Z">29 November 2026</time></span>
+  <span>Aktualizováno: <time class="last-updated" datetime="2026-11-30T09:02:10Z">30 November 2026</time></span>
 </footer>
 <script src="/assets/vendor/leaflet/leaflet.js" defer></script>
 <script src="/assets/js/tracking-admin.js" defer></script>
-<script src="/assets/js/site.js?v=20261129235604" defer></script>
+<script src="/assets/js/site.js?v=20261130090210" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31d93321d2084221b8469917cc4ae066"}'></script>
 </body>
 </html>
