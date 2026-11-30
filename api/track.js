@@ -72,18 +72,20 @@ async function write(req, res) {
 }
 
 // Wind over the whole voyage area for the animated map layer (leaflet-velocity format):
-// a 10 x 10 grid of MET Norway point forecasts, a few requests at a time, cached for an hour.
+// a 12 x 12 grid of MET Norway point forecasts, a few requests at a time, cached for an hour.
 async function windGrid(slug, pts) {
   const hour = new Date().toISOString().slice(0, 13);
-  const cacheKey = `wv:${slug}:${hour}`;
+  const cacheKey = `wv2:${slug}:${hour}`;
   const [cached] = await redis([['GET', cacheKey]]);
   if (cached) return JSON.parse(cached);
   const lats = pts.map((p) => p[0]);
   const lons = pts.map((p) => p[1]);
-  const pad = 2;
-  const s = Math.min(...lats) - pad, n = Math.max(...lats) + pad;
-  const w = Math.min(...lons) - pad, e = Math.max(...lons) + pad;
-  const N = 10;
+  // Generous margin so the wind fills the whole map view around the voyage.
+  const padLat = Math.max(3, 0.5 * (Math.max(...lats) - Math.min(...lats)));
+  const padLon = Math.max(5, 0.5 * (Math.max(...lons) - Math.min(...lons)));
+  const s = Math.max(-80, Math.min(...lats) - padLat), n = Math.min(80, Math.max(...lats) + padLat);
+  const w = Math.min(...lons) - padLon, e = Math.max(...lons) + padLon;
+  const N = 12;
   const dy = (n - s) / (N - 1), dx = (e - w) / (N - 1);
   const cells = [];
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) cells.push([+(n - i * dy).toFixed(2), +(w + j * dx).toFixed(2)]);
@@ -91,8 +93,8 @@ async function windGrid(slug, pts) {
   const u = new Array(cells.length).fill(0);
   const vv = new Array(cells.length).fill(0);
   let time = null, ok = 0;
-  for (let k = 0; k < cells.length; k += 10) {
-    await Promise.all(cells.slice(k, k + 10).map(async ([la, lo], idx) => {
+  for (let k = 0; k < cells.length; k += 12) {
+    await Promise.all(cells.slice(k, k + 12).map(async ([la, lo], idx) => {
       try {
         const res = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${la}&lon=${lo}`, {
           headers: { 'User-Agent': 'iljuchin.com voyage tracking https://www.iljuchin.com' },

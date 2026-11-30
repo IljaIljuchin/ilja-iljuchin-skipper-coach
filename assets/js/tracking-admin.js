@@ -129,8 +129,10 @@
       var copyBtn = linkButton('Kopírovat', function () { copy(d.id, copyBtn); });
       var items = [copyBtn];
       if (d.voyages && d.voyages.length) {
-        var note = el('span', 'admin-hint', 'používá: ' + d.voyages.join(', '));
-        note.title = 'Odebrat jde, až ho žádná plavba nepoužívá.';
+        var note = el('span', 'admin-info', 'ⓘ');
+        note.title = 'Nejde odebrat, používá ho: ' + d.voyages.join(', ');
+        note.setAttribute('aria-label', note.title);
+        note.tabIndex = 0;
         items.push(note);
       } else {
         items.push(linkButton('Odebrat', function () {
