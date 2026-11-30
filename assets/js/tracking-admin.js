@@ -105,7 +105,8 @@
         var wxBtn = v.weather && v.weatherKey ? linkButton('Odkaz s počasím', function () { copy(url + '?w=' + v.weatherKey, wxBtn); }) : null;
         tbody.appendChild(row([
           v.titleCs || v.title,
-          fmt(v.from) + ' – ' + fmt(v.to),
+          fmt(v.from),
+          fmt(v.to),
           status(v),
           v.devices.map(label).join(', '),
           actions([copyBtn].concat(wxBtn ? [wxBtn] : []).concat([open,
@@ -127,10 +128,15 @@
       var code = el('code', null, d.id);
       var copyBtn = linkButton('Kopírovat', function () { copy(d.id, copyBtn); });
       var items = [copyBtn];
-      if (d.name !== 'phone') {
+      if (d.voyages && d.voyages.length) {
+        var note = el('span', 'admin-hint', 'používá: ' + d.voyages.join(', '));
+        note.title = 'Odebrat jde, až ho žádná plavba nepoužívá.';
+        items.push(note);
+      } else {
         items.push(linkButton('Odebrat', function () {
-          if (!window.confirm('Odebrat zařízení „' + label(d.name) + '“ ze seznamu? Plavby a uložené polohy zůstanou.')) return;
-          api('DELETE', '?device=' + encodeURIComponent(d.name)).then(loadList);
+          if (!window.confirm('Odebrat zařízení „' + label(d.name) + '“?')) return;
+          api('DELETE', '?device=' + encodeURIComponent(d.name)).then(loadList)
+            .catch(function (err) { if (err.message !== '401') $('device-msg').textContent = err.message; });
         }));
       }
       tbody.appendChild(row([label(d.name), code, actions(items)]));

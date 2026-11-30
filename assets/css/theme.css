@@ -141,14 +141,15 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 /* Voyage admin (/tracking/admin, owner only): quiet, functional, ink only. */
 .track-admin h2 { font-size: clamp(28px, 2.6vw, 38px); }
 .admin-form label { display: block; margin: 16px 0 6px; font: 700 12px/1.4 Arial, Helvetica, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
-.admin-form input:not([type="file"]), .admin-form select { width: 100%; max-width: 30rem; padding: 9px 10px; border: 1px solid #C9D3DF; border-radius: 4px; font: inherit; color: var(--ink); background: var(--page); }
+.admin-form input:not([type="file"]):not([type="checkbox"]), .admin-form select { width: 100%; max-width: 30rem; padding: 9px 10px; border: 1px solid #C9D3DF; border-radius: 4px; font: inherit; color: var(--ink); background: var(--page); }
 .admin-form input:focus, .admin-form select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .admin-form input[type="file"] { padding: 6px 0; font: inherit; }
 .admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; max-width: 62rem; }
 .admin-wide { grid-column: 1 / -1; }
-.admin-check { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-top: 18px; }
-.admin-check label { display: inline; margin: 0; }
-.admin-check .admin-hint { flex-basis: 100%; margin: 0; }
+.admin-check { margin-top: 20px; }
+.admin-form .admin-check-label { display: inline-flex; gap: 10px; align-items: center; margin: 0; font: inherit; font-size: var(--text-m); letter-spacing: 0; text-transform: none; cursor: pointer; }
+.admin-check-label input { width: 18px; height: 18px; accent-color: var(--ink); }
+.admin-check .admin-hint { margin: 4px 0 0 28px; }
 .admin-head, .admin-actions, .admin-row { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
 .admin-head { justify-content: space-between; }
 .admin-head h2 { margin: 0; }
@@ -170,8 +171,11 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .admin-inline input { max-width: 16rem; margin-right: 8px; }
 .admin-marks { margin: 12px 0 0; padding-left: 20px; font-size: var(--text-s); }
 .admin-marks li { margin: 4px 0; }
-.admin-help { margin-top: var(--section-gap); font-size: var(--text-s); }
-.admin-help summary { cursor: pointer; font-weight: 700; }
+.admin-help { max-width: 46rem; margin-top: var(--section-gap); padding: 20px 26px; border: 1px solid var(--accent); border-radius: 10px; line-height: 1.7; }
+.admin-help summary { cursor: pointer; font: 400 24px/1.3 Georgia, serif; color: var(--ink); }
+.admin-help ol { margin: 14px 0 10px; padding-left: 22px; }
+.admin-help li { margin: 6px 0; }
+.admin-help p { margin: 0; font-size: var(--text-s); }
 @media (max-width: 620px) { .admin-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Bio + portrait ---------- */
@@ -670,4 +674,9 @@ footer a:hover { color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+/* Voyage admin hero: ship's instruments instead of the sunset (after the phone hero rules on purpose). */
+.hero-admin::before { background-image: var(--hero-shade), url('/assets/img/hero-admin-1600.webp'); background-position: center 45%; }
+@media (max-width: 620px) {
+  .hero-admin::before { background-image: var(--hero-shade), url('/assets/img/hero-admin-800.webp'); background-position: center; }
 }
