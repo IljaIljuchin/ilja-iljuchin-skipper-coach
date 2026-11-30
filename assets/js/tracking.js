@@ -6,9 +6,9 @@
   var cs = document.documentElement.lang === 'cs';
   var T = cs
     ? { none: 'Plavba nenalezena. Zkontrolujte odkaz.', wait: 'Zatím žádná poloha. Zobrazuje se se zpožděním {d} min.',
-        delay: 'Poloha se zobrazuje se zpožděním {d} min.', live: 'Poloha se zobrazuje bez zpoždění.', kn: 'uzlu', route: 'Plánovaná trasa', track: 'Skutečná trasa' }
+        delay: 'Poloha se zobrazuje se zpožděním {d} min.', live: 'Poloha se zobrazuje bez zpoždění.', from: 'z', gust: 'nárazy', wx: 'předpověď MET Norway na', kn: 'uzlu', route: 'Plánovaná trasa', track: 'Skutečná trasa' }
     : { none: 'Voyage not found. Please check the link.', wait: 'No position yet. Positions are shown with a {d}-minute delay.',
-        delay: 'Positions are shown with a {d}-minute delay.', live: 'Positions are shown live.', kn: 'kn', route: 'Planned route', track: 'Track sailed' };
+        delay: 'Positions are shown with a {d}-minute delay.', live: 'Positions are shown live.', from: 'from', gust: 'gusts', wx: 'MET Norway forecast for', kn: 'kn', route: 'Planned route', track: 'Track sailed' };
   var locale = cs ? 'cs-CZ' : 'en-GB';
   var slug = location.pathname.replace(/\/+$/, '').split('/').pop();
   var $ = function (id) { return document.getElementById(id); };
@@ -34,7 +34,11 @@
     return;
   }
   var sw = document.querySelector('.lang-switch');
-  if (sw && slug && slug !== 'tracking') sw.href = sw.getAttribute('href') + '/' + slug + (cs ? '?lang=en' : '');
+  var wkey = (location.search.match(/[?&]w=([0-9a-f]{12})/) || [])[1] || '';
+  if (sw && slug && slug !== 'tracking') {
+    var qs = [cs ? 'lang=en' : '', wkey ? 'w=' + wkey : ''].filter(Boolean).join('&');
+    sw.href = sw.getAttribute('href') + '/' + slug + (qs ? '?' + qs : '');
+  }
 
   if (!slug || slug === 'tracking') { $('track-note').textContent = T.none; return; }
 
@@ -78,11 +82,20 @@
     } else {
       $('track-note').textContent = T.wait.replace('{d}', v.delayMin);
     }
+    if (v.weather) {
+      var w = v.weather;
+      var dirs = cs ? ['S', 'SV', 'V', 'JV', 'J', 'JZ', 'Z', 'SZ'] : ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+      var dir = w.fromDeg === null ? '' : ' ' + T.from + ' ' + dirs[Math.round(w.fromDeg / 45) % 8] + ' (' + Math.round(w.fromDeg) + '°)';
+      $('stat-wind').textContent = w.windKn === null ? '–' : w.windKn + ' ' + T.kn + dir;
+      $('stat-wx').textContent = [w.gustKn !== null ? T.gust + ' ' + w.gustKn + ' ' + T.kn : '', w.tempC !== null ? fmtNum(w.tempC, 0) + ' °C' : '', T.wx + ' ' + fmtTime(w.time)].filter(Boolean).join(' · ');
+      $('stat-wx-card').hidden = false;
+      document.querySelector('.track-stats').classList.add('has-wx');
+    }
     if (!fitted && bounds.length) { map.fitBounds(bounds, { padding: [30, 30], maxZoom: 12 }); fitted = true; }
   }
 
   function load() {
-    fetch('/api/track?v=' + encodeURIComponent(slug), { headers: { Accept: 'application/json' } })
+    fetch('/api/track?v=' + encodeURIComponent(slug) + (wkey ? '&w=' + wkey : ''), { headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(render)
       .catch(function () { if (!fitted) $('track-note').textContent = T.none; });

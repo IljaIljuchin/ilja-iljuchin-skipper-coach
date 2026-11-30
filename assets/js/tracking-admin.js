@@ -8,7 +8,7 @@
   var css = getComputedStyle(document.documentElement);
   var ink = css.getPropertyValue('--ink').trim() || '#234B78';
   var red = css.getPropertyValue('--action-text').trim() || '#B24A3E';
-  var state = { slug: null, route: [], marks: [], map: null, layers: null, devices: [] };
+  var state = { slug: null, route: [], marks: [], map: null, layers: null, devices: [], weatherKey: null };
   var LABELS = { phone: 'Mobil', android: 'Záložní Android' };
   var label = function (name) {
     var d = state.devices.filter(function (x) { return x.name === name; })[0];
@@ -102,17 +102,18 @@
         var open = el('a', 'admin-link', 'Otevřít');
         open.href = '/tracking/' + v.slug; open.target = '_blank'; open.rel = 'noopener';
         var copyBtn = linkButton('Kopírovat odkaz', function () { copy(url, copyBtn); });
+        var wxBtn = v.weather && v.weatherKey ? linkButton('Odkaz s počasím', function () { copy(url + '?w=' + v.weatherKey, wxBtn); }) : null;
         tbody.appendChild(row([
           v.titleCs || v.title,
           fmt(v.from) + ' – ' + fmt(v.to),
           status(v),
           v.devices.map(label).join(', '),
-          actions([copyBtn, open,
+          actions([copyBtn].concat(wxBtn ? [wxBtn] : []).concat([open,
             linkButton('Upravit', function () { edit(v.slug); }),
             linkButton('Smazat', function () {
               if (!window.confirm('Smazat plavbu „' + (v.titleCs || v.title) + '“? Odkaz přestane fungovat.')) return;
               api('DELETE', '?v=' + encodeURIComponent(v.slug)).then(loadList);
-            })]),
+            })])),
         ]));
       });
       renderDevices();
@@ -201,6 +202,8 @@
     $('f-from').value = v ? localInput(v.from) : '';
     $('f-to').value = v ? localInput(v.to) : '';
     $('f-delay').value = v ? v.delayMin : 60;
+    $('f-weather').checked = Boolean(v && v.weather);
+    state.weatherKey = v ? v.weatherKey : null;
     $('f-gpx').value = '';
     $('gpx-msg').textContent = v && v.route.length ? 'Trasa: ' + v.route.length + ' bodů. Nový soubor ji nahradí.' : '';
     $('form-msg').textContent = '';
@@ -248,6 +251,7 @@
       slug: state.slug || undefined, title: title, titleCs: title,
       from: from.toISOString(), to: to.toISOString(), delayMin: Number($('f-delay').value),
       devices: [$('f-device').value], route: state.route, marks: state.marks,
+      weather: $('f-weather').checked, weatherKey: state.weatherKey || undefined,
     }).then(function (r) {
       $('voyage-form').hidden = true;
       $('list-msg').textContent = 'Uloženo. Odkaz: ' + location.origin + '/tracking/' + r.slug;

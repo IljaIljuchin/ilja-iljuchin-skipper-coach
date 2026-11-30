@@ -2,7 +2,8 @@
 //   GET    /api/voyage              list: [{slug, title, titleCs, from, to, delayMin, devices}], plus known devices
 //   GET    /api/voyage?v=<slug>     one voyage with route and marks (for editing)
 //   PUT    /api/voyage              create or update. JSON {slug?, title, titleCs?, from, to, devices[], delayMin?,
-//                                   route[[lat,lon]], marks[{name,lat,lon}]}; without slug a new one is generated
+//                                   route[[lat,lon]], marks[{name,lat,lon}], weather?, weatherKey?};
+//                                   without slug a new one is generated
 //   DELETE /api/voyage?v=<slug>
 //   POST   /api/voyage?device=<name>   add a device; DELETE /api/voyage?device=<name> removes it from the list
 //   The list response also has devices: [{name, id}], id = the identifier to enter in Traccar Client.
@@ -46,6 +47,9 @@ function clean(v) {
     devices: v.devices.map(String).filter((d) => DEVICE.test(d)),
     delayMin: Number.isFinite(Number(v.delayMin)) ? Math.max(0, Math.min(1440, Number(v.delayMin))) : 60,
     route, marks,
+    // Weather only for those with the secret link (/tracking/<voyage>?w=<weatherKey>).
+    weather: Boolean(v.weather),
+    weatherKey: v.weather ? (/^[0-9a-f]{12}$/.test(v.weatherKey || '') ? v.weatherKey : crypto.randomBytes(6).toString('hex')) : undefined,
   };
 }
 
@@ -66,7 +70,7 @@ module.exports = async (req, res) => {
       const voyages = raws.map((raw, i) => {
         const v = JSON.parse(raw);
         return { slug: keys[i].slice(4), title: v.title, titleCs: v.titleCs, from: v.from, to: v.to,
-          delayMin: v.delayMin, devices: v.devices };
+          delayMin: v.delayMin, devices: v.devices, weather: v.weather, weatherKey: v.weatherKey };
       }).sort((a, b) => b.from.localeCompare(a.from));
       const [names, labelList] = await redis([['SMEMBERS', 'devnames'], ['HGETALL', 'devlabels']]);
       const labels = {};

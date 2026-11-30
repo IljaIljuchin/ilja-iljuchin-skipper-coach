@@ -127,13 +127,14 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 
 /* ---------- Voyage tracking (hidden page /tracking/<voyage>) ---------- */
 .detail-grid.track-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.detail-grid.track-stats.has-wx { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .track-stats .detail-card p { margin: 0; font-size: 26px; font-weight: 700; }
 .track-stats .detail-card .track-sub { margin-top: 4px; font-size: var(--text-s); font-weight: 400; }
 .track-map { height: min(70vh, 640px); margin-top: 32px; border: 1px solid var(--soft); }
 .track-note { margin: 12px 0 0; font-size: var(--text-s); }
 .track-label { font-weight: 700; color: var(--ink); }
 @media (max-width: 620px) {
-  .detail-grid.track-stats { grid-template-columns: minmax(0, 1fr); }
+  .detail-grid.track-stats, .detail-grid.track-stats.has-wx { grid-template-columns: minmax(0, 1fr); }
   .track-map { height: 60vh; }
 }
 
@@ -145,6 +146,9 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .admin-form input[type="file"] { padding: 6px 0; font: inherit; }
 .admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; max-width: 62rem; }
 .admin-wide { grid-column: 1 / -1; }
+.admin-check { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-top: 18px; }
+.admin-check label { display: inline; margin: 0; }
+.admin-check .admin-hint { flex-basis: 100%; margin: 0; }
 .admin-head, .admin-actions, .admin-row { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
 .admin-head { justify-content: space-between; }
 .admin-head h2 { margin: 0; }

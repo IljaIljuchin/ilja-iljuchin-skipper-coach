@@ -71,6 +71,34 @@ async function write(req, res) {
   return res.status(200).send('ok');
 }
 
+// Forecast at the boat from MET Norway (free, CC BY 4.0). Position rounded to 2 decimals
+// (about 1 km), one request per voyage at most every 30 minutes (cached in Redis).
+async function weatherAt(slug, lat, lon) {
+  const la = lat.toFixed(2);
+  const lo = lon.toFixed(2);
+  const cacheKey = `wx:${slug}:${la},${lo}`;
+  const [cached] = await redis([['GET', cacheKey]]);
+  if (cached) return JSON.parse(cached);
+  try {
+    const res = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=${la}&lon=${lo}`, {
+      headers: { 'User-Agent': 'iljuchin.com voyage tracking https://www.iljuchin.com' },
+    });
+    if (!res.ok) return null;
+    const series = (await res.json()).properties.timeseries;
+    const now = Date.now();
+    const pick = series.reduce((best, s) => (Math.abs(Date.parse(s.time) - now) < Math.abs(Date.parse(best.time) - now) ? s : best), series[0]);
+    const d = pick.data.instant.details;
+    const kn = (ms) => (typeof ms === 'number' ? Math.round(ms * KNOTS_PER_MS) : null);
+    const wx = { time: pick.time, windKn: kn(d.wind_speed), gustKn: kn(d.wind_speed_of_gust),
+      fromDeg: d.wind_from_direction ?? null, tempC: d.air_temperature ?? null, source: 'MET Norway' };
+    await redis([['SET', cacheKey, JSON.stringify(wx), 'EX', '1800']]);
+    return wx;
+  } catch (err) {
+    console.error(err);
+    return null;
+  }
+}
+
 async function read(req, res) {
   const slug = String(req.query.v || '');
   if (!SLUG.test(slug)) return res.status(404).json({ error: 'not found' });
@@ -90,11 +118,17 @@ async function read(req, res) {
       track = Array.from({ length: MAX_POINTS - 1 }, (_, i) => track[Math.floor(i * step)]).concat([track[track.length - 1]]);
     }
   }
-  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=60');
-  return res.status(200).json({
+  const body = {
     slug, title: v.title, titleCs: v.titleCs || v.title, from: v.from, to: v.to,
     delayMin: v.delayMin ?? 60, route: v.route || [], marks: v.marks || [], track,
-  });
+  };
+  // Weather only with the voyage's secret key (?w=...); the plain link never gets it.
+  if (v.weather && v.weatherKey && req.query.w === v.weatherKey) {
+    const last = track[track.length - 1];
+    body.weather = last ? await weatherAt(slug, last[1], last[2]) : null;
+  }
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=60');
+  return res.status(200).json(body);
 }
 
 module.exports = async (req, res) => {

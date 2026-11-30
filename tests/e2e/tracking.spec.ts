@@ -45,6 +45,7 @@ test('tracking round trip: Traccar positions appear on the voyage', async ({ pag
       slug: 'ci-test', title: 'CI test voyage', titleCs: 'Testovací plavba',
       from: new Date(now - 3600e3).toISOString(), to: new Date(now + 3600e3).toISOString(),
       devices: ['ci'], delayMin: 0, route: [[43.52, 16.3], [43.3, 16.0]], marks: [{ name: 'Kaštela', lat: 43.52, lon: 16.3 }],
+      weather: true, weatherKey: 'abcdefabcdef',
     },
   });
   expect(put.status()).toBe(200);
@@ -60,6 +61,10 @@ test('tracking round trip: Traccar positions appear on the voyage', async ({ pag
   const last = data.track[data.track.length - 1];
   expect(last[1]).toBeCloseTo(lat - 0.01, 4);
   expect(last[3]).toBeCloseTo(7.0, 1); // 3.6 m/s in knots
+  // Weather only with the secret key; MET Norway may be down, so the value may be null.
+  expect('weather' in data).toBe(false);
+  const withWx = await (await page.request.get(`/api/track?v=ci-test&w=abcdefabcdef&nocache=${now}`)).json();
+  expect('weather' in withWx).toBe(true);
   await page.goto('/tracking/ci-test');
   await expect(page.locator('#stat-cog')).toHaveText('250°');
   await expect(page.locator('.track-label')).toHaveText('Kaštela');
