@@ -94,6 +94,10 @@ test('voyage admin: log in, create, list and delete a voyage', async ({ page }) 
   await page.click('#login-form button');
   await expect(page.locator('#voyage-list')).toContainText('Test správy');
 
+  const dev = await (await page.request.post('/api/voyage?device=Test-iPhone%20CI', { headers: auth })).json();
+  expect(dev.name).toBe('testiphoneci');
+  expect(dev.id).toMatch(/^testiphoneci-[0-9a-f]{16}$/);
+  expect((await page.request.delete('/api/voyage?device=testiphoneci', { headers: auth })).status()).toBe(200);
   expect((await page.request.delete(`/api/voyage?v=${slug}`, { headers: auth })).status()).toBe(200);
   const list = await (await page.request.get('/api/voyage', { headers: auth })).json();
   expect(list.voyages.map((v: { slug: string }) => v.slug)).not.toContain(slug);

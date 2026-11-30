@@ -68,10 +68,12 @@ module.exports = async (req, res) => {
         return { slug: keys[i].slice(4), title: v.title, titleCs: v.titleCs, from: v.from, to: v.to,
           delayMin: v.delayMin, devices: v.devices };
       }).sort((a, b) => b.from.localeCompare(a.from));
-      const [names] = await redis([['SMEMBERS', 'devnames']]);
+      const [names, labelList] = await redis([['SMEMBERS', 'devnames'], ['HGETALL', 'devlabels']]);
+      const labels = {};
+      for (let i = 0; i < labelList.length; i += 2) labels[labelList[i]] = labelList[i + 1];
       const used = (await scan('pts:*')).map((k) => k.slice(4));
       const devices = ['phone'].concat(names, used).filter((d, i, a) => d !== 'ci' && a.indexOf(d) === i)
-        .map((name) => ({ name, id: deviceId(name) }));
+        .map((name) => ({ name, label: labels[name] || '', id: deviceId(name) }));
       return res.status(200).json({ voyages, devices });
     }
     if (req.method === 'PUT') {
@@ -86,10 +88,15 @@ module.exports = async (req, res) => {
       return res.status(200).json({ ok: true, slug });
     }
     if (q.device !== undefined) {
-      const name = String(q.device).trim().toLowerCase();
-      if (!DEVICE.test(name) || name === 'ci') return res.status(400).send('device name: a-z, 0-9, up to 20 characters');
-      if (req.method === 'POST') { await redis([['SADD', 'devnames', name]]); return res.status(200).json({ name, id: deviceId(name) }); }
-      if (req.method === 'DELETE') { await redis([['SREM', 'devnames', name]]); return res.status(200).json({ ok: true }); }
+      // Any label works ("Ilja-iPhone"); the identifier uses a plain version of it ("iljaiphone").
+      const label = String(q.device).trim().slice(0, 40);
+      const name = label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
+      if (!DEVICE.test(name) || name === 'ci') return res.status(400).send('Název musí obsahovat aspoň jedno písmeno nebo číslici.');
+      if (req.method === 'POST') {
+        await redis([['SADD', 'devnames', name], ['HSET', 'devlabels', name, label]]);
+        return res.status(200).json({ name, label, id: deviceId(name) });
+      }
+      if (req.method === 'DELETE') { await redis([['SREM', 'devnames', name], ['HDEL', 'devlabels', name]]); return res.status(200).json({ ok: true }); }
     }
     if (req.method === 'DELETE') {
       const slug = String(q.v || '');

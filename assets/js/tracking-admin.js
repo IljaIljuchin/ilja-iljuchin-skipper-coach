@@ -10,7 +10,10 @@
   var red = css.getPropertyValue('--action-text').trim() || '#B24A3E';
   var state = { slug: null, route: [], marks: [], map: null, layers: null, devices: [] };
   var LABELS = { phone: 'Mobil', android: 'Záložní Android' };
-  var label = function (name) { return LABELS[name] || name; };
+  var label = function (name) {
+    var d = state.devices.filter(function (x) { return x.name === name; })[0];
+    return (d && d.label) || LABELS[name] || name;
+  };
 
   function key() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
   function setKey(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) { /* private mode */ } }
@@ -134,10 +137,10 @@
   }
   $('device-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var name = $('d-name').value.trim().toLowerCase();
+    var name = $('d-name').value.trim();
     api('POST', '?device=' + encodeURIComponent(name)).then(function (d) {
       $('d-name').value = '';
-      $('device-msg').textContent = 'Přidáno: ' + d.name + ', identifikátor ' + d.id;
+      $('device-msg').textContent = 'Přidáno: ' + d.label + ', identifikátor ' + d.id;
       loadList();
     }).catch(function (err) { if (err.message !== '401') $('device-msg').textContent = 'Chyba: ' + err.message; });
   });

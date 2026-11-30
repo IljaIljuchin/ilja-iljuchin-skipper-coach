@@ -160,7 +160,7 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .admin-list th { padding: 8px 12px 8px 0; text-align: left; font: 700 11px/1.4 Arial, Helvetica, sans-serif; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid var(--ink); }
 .admin-list td { padding: 10px 12px 10px 0; vertical-align: top; border-bottom: 1px solid #E3E8EE; }
 .admin-list code { font-size: 13px; }
-.admin-voyage, .admin-section { margin-top: var(--section-gap); }
+.admin-voyage, .track-admin .admin-section { margin-top: calc(var(--section-gap) * 1.5); }
 .admin-voyage { padding-top: 8px; border-top: 1px solid #E3E8EE; }
 .admin-inline { margin-top: 8px; }
 .admin-inline input { max-width: 16rem; margin-right: 8px; }
