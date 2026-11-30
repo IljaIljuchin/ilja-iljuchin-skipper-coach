@@ -81,7 +81,7 @@
     onAdd: function () {
       var box = L.DomUtil.create('div', 'leaflet-bar track-buttons');
       [['boat', T.toBoat, function () { if (state.boat) map.setView(state.boat, Math.max(map.getZoom(), 10)); }],
-       ['route', T.toRoute, function () { if (state.bounds.length) map.fitBounds(state.bounds, { padding: [12, 12], maxZoom: 12 }); }],
+       ['route', T.toRoute, function () { if (state.bounds.length) map.fitBounds(state.bounds, { paddingTopLeft: [70, 60], paddingBottomRight: [70, 30], maxZoom: 12 }); }],
        ['full', T.full, function () {
          var el = document.getElementById('track-map');
          if (document.fullscreenElement) document.exitFullscreen();
@@ -133,7 +133,7 @@
     state.bounds = routeBounds.length ? routeBounds : bounds;
     state.boat = v.track.length ? [v.track[v.track.length - 1][1], v.track[v.track.length - 1][2]] : null;
     document.querySelector('.track-btn-boat').classList.toggle('is-off', !state.boat);
-    if (!fitted && state.bounds.length) { map.fitBounds(state.bounds, { padding: [12, 12], maxZoom: 12 }); fitted = true; }
+    if (!fitted && state.bounds.length) { map.fitBounds(state.bounds, { paddingTopLeft: [70, 60], paddingBottomRight: [70, 30], maxZoom: 12 }); fitted = true; }
   }
 
   function load() {
