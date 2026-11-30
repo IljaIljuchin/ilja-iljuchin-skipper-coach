@@ -16,7 +16,7 @@ leadership coaching, Leadership at Sea programmes and offshore skippering — in
 ## Repository structure
 
 ```
-/                     Pages (index, coach, programs, skipper, about, privacy, thanks-*, 404, runs*)
+/                     Pages (index, coach, programs, skipper, about, privacy, thanks-*, 404, voyages*, tracking*)
 cs/                   Czech versions of the pages
 assets/css/theme.css  The only stylesheet (colour tokens in :root)
 assets/js/site.js     Footer dates, reference carousel, "Read more" on phones
@@ -30,7 +30,7 @@ scripts/              Helper scripts, not deployed (Czech page scaffold, PDF pri
 CLAUDE.md             Rules for AI-assisted editing
 ```
 
-\* `runs.html` is parked: not linked, `noindex`, redirected on production.
+\* Voyages (`voyages.html`, `voyages/`) and tracking are parked: not linked, `noindex`, voyages redirected on production.
 
 ## Working on the site
 

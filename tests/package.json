@@ -3,7 +3,7 @@
   "private": true,
   "description": "Automated checks for www.iljuchin.com, run by GitHub Actions.",
   "scripts": {
-    "validate": "html-validate --config .htmlvalidate.json \"../*.html\" \"../cs/*.html\"",
+    "validate": "html-validate --config .htmlvalidate.json \"../*.html\" \"../cs/*.html\" \"../voyages/*.html\" \"../cs/voyages/*.html\"",
     "e2e": "playwright test"
   },
   "devDependencies": {

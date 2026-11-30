@@ -32,7 +32,7 @@
 <meta name="twitter:image:alt" content="Dva členové posádky na palubě plachetnice při západu slunce">
 
 <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="/assets/css/theme.css?v=20261130135455">
+<link rel="stylesheet" href="/assets/css/theme.css?v=20261130170615">
 </head>
 <body>
 <a class="skip-link" href="#main">Přejít na obsah</a>
@@ -88,6 +88,7 @@
         <div><label for="f-from">Začátek</label><input id="f-from" type="datetime-local" required></div>
         <div><label for="f-to">Konec</label><input id="f-to" type="datetime-local" required></div>
         <div><label for="f-device">Zařízení</label><select id="f-device" required></select></div>
+        <div><label for="f-page">Stránka plavby (nepovinné)</label><input id="f-page" type="text" maxlength="90" placeholder="/voyages/baltic-seal-2027" pattern="/voyages/[a-z0-9-]+"></div>
         <div><label for="f-delay">Zpoždění zobrazení (min)</label><input id="f-delay" type="number" min="0" max="1440" step="5" value="60" required></div>
         <div class="admin-wide admin-check"><label class="admin-check-label"><input id="f-weather" type="checkbox"> Zobrazit počasí u lodi</label><p class="admin-hint">Vidí ho jen ten, kdo má odkaz s počasím. Běžný odkaz počasí neukáže.</p></div>
       </div>
@@ -134,11 +135,11 @@
 </main>
 <footer class="wrap">
   <span>&copy; <span data-year>2026</span> Ing. Ilja Iljuchin · Skipper &amp; Coach · IČO 88162541 · <a href="/cs/privacy">Ochrana osobních údajů</a></span>
-  <span>Aktualizováno: <time class="last-updated" datetime="2026-11-30T10:34:33Z">30 November 2026</time></span>
+  <span>Aktualizováno: <time class="last-updated" datetime="2026-11-30T17:06:14Z">30 November 2026</time></span>
 </footer>
 <script src="/assets/vendor/leaflet/leaflet.js" defer></script>
 <script src="/assets/js/tracking-admin.js" defer></script>
-<script src="/assets/js/site.js?v=20261130135455" defer></script>
+<script src="/assets/js/site.js?v=20261130170615" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31d93321d2084221b8469917cc4ae066"}'></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/runs",
+      "source": "/voyages",
       "has": [
         {
           "type": "host",
@@ -14,7 +14,7 @@
       "permanent": false
     },
     {
-      "source": "/runs.html",
+      "source": "/voyages/:path*",
       "has": [
         {
           "type": "host",
@@ -23,6 +23,38 @@
       ],
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/cs/voyages",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.iljuchin.com"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/cs/voyages/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.iljuchin.com"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/runs",
+      "destination": "/voyages",
+      "permanent": true
+    },
+    {
+      "source": "/runs.html",
+      "destination": "/voyages",
+      "permanent": true
     },
     {
       "source": "/",
@@ -152,6 +184,15 @@
     },
     {
       "source": "/(cs/)?tracking(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(cs/)?voyages(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

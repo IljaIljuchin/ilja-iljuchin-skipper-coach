@@ -11,7 +11,7 @@ Personal website of Ilja Iljuchin ("Skipper & Coach"). What is offered and how i
 - `coach.html` — Coaching page.
 - `programs.html` — Leadership at Sea: development programmes on board (format, steps, FAQ).
 - `skipper.html` — Typical skippering for owners, crews and charter guests.
-- `runs.html` — Voyages, workshops and expeditions: planned, underway (hidden section until needed), and logbook.
+- `voyages.html` (+ `cs/`) — Voyages overview (one card per voyage); `voyages/<voyage>.html` (+ `cs/voyages/`) — one page per voyage (route map from the voyage admin via `data-track`, aim, what you take home, legs, conditions, info box with status and Tally buttons). Template and how-to: `docs/voyage-template.html`, `docs/voyages-howto.md`; scripts in `assets/js/voyage.js` (Tally form IDs in FORMS). Unlisted Czech crew pages `cs/voyages/<voyage>-posadka-<random>.html` hold only links (Google Drive, Crew List) and a timeline – the repo is public, so no payments, phone numbers or names. Crew documents (.docx) never go into the repo.
 - `about.html` — Background, story, and credentials.
 - `thanks-cv.html`, `thanks-enquiry.html` (+ `cs/`) — Thank-you pages that Tally forms redirect to (noindex, not in sitemap).
 - `privacy.html`, `cs/privacy.html` — Privacy notice (indexed, in the sitemap, linked from every footer). Update it whenever a new external service is added. Its PDFs (`assets/docs/iljuchin-privacy-en.pdf`, `-cs.pdf`) are printed from these pages by `scripts/privacy_pdf.sh` (headless Chrome, print stylesheet); the pre-commit hook regenerates them whenever a privacy page or `theme.css` changes.
@@ -27,7 +27,7 @@ Personal website of Ilja Iljuchin ("Skipper & Coach"). What is offered and how i
 - `README.md` — Repository overview for GitHub (draft), including the colour palette and style rules (*Design* section; image `docs/palette.jpg`). Keep it in sync when colour tokens change. `.gitignore` ignores `.DS_Store` and the local `web-exports/` folder.
 - `tests/` and `.github/workflows/` — Automated checks (not deployed): `static-checks.yml` validates HTML (html-validate) and links (lychee) on every push; `post-deploy.yml` runs Playwright (`tests/e2e/`) after every Vercel deployment and Lighthouse on production. `production-check.yml` runs the same tests against www.iljuchin.com every day at 06:00 UTC (e-mail on failure). When pages, navigation or PDFs change, update `tests/e2e/site.spec.ts`. `tests/e2e/layout.spec.ts` guards the band photos, band heights (728 px Home/Skipper, 940 px Coach/Programmes/About at 1280 px) and dark-band colours; `tests/e2e/visual.spec.ts` compares heroes, photo bands and portraits with the approved screenshots in `tests/e2e/__screenshots__/` (Linux only, 1 % tolerance). After an approved visual change, take the new PNGs from the `visual-screenshots` artifact of the Post-deploy run, review them with the owner and commit them.
 - `vercel.json` — `cleanUrls` (pages are served as `/coach`, `/skipper`, …; `.html` URLs redirect) and response headers.
-- `sitemap.xml` & `robots.txt` — Search indexing metadata. `runs.html` is `noindex` and left out of the sitemap until it has real content.
+- `sitemap.xml` & `robots.txt` — Search indexing metadata. The voyage pages are `noindex` and left out of the sitemap until Voyages is published.
 
 **URLs & links:** internal links, canonical, `og:url`, and sitemap use clean paths without `.html` (`/coach`, `https://www.iljuchin.com/coach`). Because of that, preview locally through a server (e.g. `npx serve .`), not by opening files directly. "Book a call" links go to `https://cal.com/ilja-iljuchin/quick-chat-30-min`.
 
@@ -41,7 +41,7 @@ Every page follows the same skeleton; keep it identical across pages.
 
 Main call to action per page:
 - `index.html`, `coach.html`, `programs.html`, `skipper.html`: "Book a call" / "Domluvit konzultaci" (cal.com). Secondary options (CV request, link to the other service) go in `.bridge-alt` under the button. No social links here.
-- `about.html`, `runs.html`: follow on social media (`.social-btn`; LinkedIn is primary on About, Facebook on Runs). The hero button scrolls to `#follow`.
+- `about.html`, `voyages.html`: follow on social media (`.social-btn`; LinkedIn is primary on About, Facebook on Voyages). The hero button scrolls to `#follow`.
 
 Visual restraint: boxes (background + border) are reserved for highlights only — the two worlds on Home (`.experience`) and the bottom call-to-action section (`.page-bridge`). Everything else uses thin domain-colored lines. Do not introduce new card styles.
 
@@ -53,7 +53,7 @@ Structured data (JSON-LD): `index.html` holds the full `Person` (`@id` `https://
 
 Navigation order on every page: Home · Coach · Programmes · Skipper · About · flag (one line on phones). English copy is British (programme, organisation); the URL stays `/programs`. Home shows three cards (Leadership Coaching · Leadership at Sea · Offshore Skippering); Leadership at Sea uses the ink-blue domain colour (`.programs`).
 
-Runs is parked: `runs.html` exists but is not linked from any page's navigation, has `noindex`, is not in `sitemap.xml`, and `vercel.json` redirects `/runs` to `/` on `www.iljuchin.com`. To publish it, add the nav link back on every page, remove `noindex` and the redirect, and add it to the sitemap.
+Voyages is parked: the voyage pages are not linked from any page's navigation, have `noindex` and an `X-Robots-Tag`, are not in `sitemap.xml`, and `vercel.json` redirects `/voyages` and `/voyages/*` (EN and CZ) to `/` on `www.iljuchin.com`; the old `/runs` redirects to `/voyages`. To publish, add a Voyages nav link on every page (EN + CZ), remove `noindex` and the parking redirects, and add the pages to the sitemap.
 
 Caching: only `/assets/img/` and `/assets/docs/` get a 7-day cache; CSS and JS are revalidated on every load, so style changes show up immediately.
 

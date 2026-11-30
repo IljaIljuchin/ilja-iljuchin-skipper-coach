@@ -37,7 +37,8 @@ jobs:
             --exclude-path tests --exclude-path docs --exclude-path scripts
             --exclude 'linkedin\.com' --exclude 'facebook\.com'
             --exclude '^https://www\.iljuchin\.com'
+            --exclude '/tracking/'
             --accept 200,206,429
             --max-retries 2
-            './*.html' './cs/*.html'
+            './*.html' './cs/*.html' './voyages/*.html' './cs/voyages/*.html'
           fail: true

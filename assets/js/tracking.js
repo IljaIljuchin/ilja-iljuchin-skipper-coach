@@ -6,9 +6,9 @@
   var cs = document.documentElement.lang === 'cs';
   var T = cs
     ? { none: 'Plavba nenalezena. Zkontrolujte odkaz.', wait: 'Zatím žádná poloha. Zobrazuje se se zpožděním {d} min.',
-        delay: 'Poloha se zobrazuje se zpožděním {d} min.', live: 'Poloha se zobrazuje bez zpoždění.', toBoat: 'Ukázat loď', toRoute: 'Ukázat celou trasu', full: 'Celá obrazovka', from: 'z', gust: 'nárazy', wx: 'předpověď MET Norway na', wxStart: 'Vítr na startu', kn: 'uzlu', route: 'Plánovaná trasa', track: 'Skutečná trasa' }
+        delay: 'Poloha se zobrazuje se zpožděním {d} min.', live: 'Poloha se zobrazuje bez zpoždění.', toBoat: 'Ukázat loď', about: 'O plavbě', toRoute: 'Ukázat celou trasu', full: 'Celá obrazovka', from: 'z', gust: 'nárazy', wx: 'předpověď MET Norway na', wxStart: 'Vítr na startu', kn: 'uzlu', route: 'Plánovaná trasa', track: 'Skutečná trasa' }
     : { none: 'Voyage not found. Please check the link.', wait: 'No position yet. Positions are shown with a {d}-minute delay.',
-        delay: 'Positions are shown with a {d}-minute delay.', live: 'Positions are shown live.', toBoat: 'Show the boat', toRoute: 'Show the whole route', full: 'Full screen', from: 'from', gust: 'gusts', wx: 'MET Norway forecast for', wxStart: 'Wind at the start', kn: 'kn', route: 'Planned route', track: 'Track sailed' };
+        delay: 'Positions are shown with a {d}-minute delay.', live: 'Positions are shown live.', toBoat: 'Show the boat', about: 'About the voyage', toRoute: 'Show the whole route', full: 'Full screen', from: 'from', gust: 'gusts', wx: 'MET Norway forecast for', wxStart: 'Wind at the start', kn: 'kn', route: 'Planned route', track: 'Track sailed' };
   var locale = cs ? 'cs-CZ' : 'en-GB';
   var slug = location.pathname.replace(/\/+$/, '').split('/').pop();
   var $ = function (id) { return document.getElementById(id); };
@@ -42,6 +42,12 @@
 
   if (!slug || slug === 'tracking') { $('track-note').textContent = T.none; return; }
 
+  // Margin around the route: room for the stop labels, smaller on narrow maps.
+  function pad(top) {
+    var w = map.getSize().x;
+    var side = Math.round(Math.min(70, w * 0.1));
+    return [side, Math.round(Math.min(top, w * 0.12))];
+  }
   var map = L.map('track-map', { scrollWheelZoom: false, worldCopyJump: true, zoomControl: false, zoomSnap: 0.25 });
   L.control.zoom({ position: 'topright', zoomInTitle: cs ? 'Přiblížit' : 'Zoom in', zoomOutTitle: cs ? 'Oddálit' : 'Zoom out' }).addTo(map);
   map.attributionControl.setPrefix(false);
@@ -81,7 +87,7 @@
     onAdd: function () {
       var box = L.DomUtil.create('div', 'leaflet-bar track-buttons');
       [['boat', T.toBoat, function () { if (state.boat) map.setView(state.boat, Math.max(map.getZoom(), 10)); }],
-       ['route', T.toRoute, function () { if (state.bounds.length) map.fitBounds(state.bounds, { paddingTopLeft: [70, 60], paddingBottomRight: [70, 30], maxZoom: 12 }); }],
+       ['route', T.toRoute, function () { if (state.bounds.length) map.fitBounds(state.bounds, { paddingTopLeft: pad(60), paddingBottomRight: pad(30), maxZoom: 12 }); }],
        ['full', T.full, function () {
          var el = document.getElementById('track-map');
          if (document.fullscreenElement) document.exitFullscreen();
@@ -101,6 +107,13 @@
 
   function render(v) {
     $('track-title').textContent = cs ? v.titleCs : v.title;
+    if (v.page && !document.getElementById('track-about')) {
+      var about = document.createElement('p');
+      about.id = 'track-about';
+      about.className = 'voyage-card-links';
+      about.innerHTML = '<a href="' + (cs ? '/cs' : '') + v.page + '">' + T.about + ' <span aria-hidden="true">&rarr;</span></a>';
+      $('track-title').insertAdjacentElement('afterend', about);
+    }
     layers.clearLayers();
     var bounds = [];
     if (v.route.length) {
@@ -133,7 +146,7 @@
     state.bounds = routeBounds.length ? routeBounds : bounds;
     state.boat = v.track.length ? [v.track[v.track.length - 1][1], v.track[v.track.length - 1][2]] : null;
     document.querySelector('.track-btn-boat').classList.toggle('is-off', !state.boat);
-    if (!fitted && state.bounds.length) { map.fitBounds(state.bounds, { paddingTopLeft: [70, 60], paddingBottomRight: [70, 30], maxZoom: 12 }); fitted = true; }
+    if (!fitted && state.bounds.length) { map.fitBounds(state.bounds, { paddingTopLeft: pad(60), paddingBottomRight: pad(30), maxZoom: 12 }); fitted = true; }
   }
 
   function load() {
