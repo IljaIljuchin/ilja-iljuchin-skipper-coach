@@ -53,22 +53,18 @@
   map.setView([45, 10], 4);
 
   var layers = L.layerGroup().addTo(map);
-  var windLayer = L.layerGroup().addTo(map);
 
-  // Wind arrows (direction the wind blows to), coloured by strength. SVG attributes only (strict CSP).
-  function windColour(kn) { return kn < 10 ? '#8FB8DE' : kn < 20 ? '#3A78B2' : kn < 30 ? '#E59A3A' : '#C0392B'; }
+  // Animated wind (leaflet-velocity), only when the API sends it (weather link).
+  var windLayer = null;
   function drawWind(grid) {
-    windLayer.clearLayers();
-    if (!grid) return;
-    grid.points.forEach(function (p) {
-      var to = (p[3] + 180) % 360;
-      var html = '<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><g transform="rotate(' + to + ' 17 17)">' +
-        '<path d="M17 30 L17 8" stroke="' + windColour(p[2]) + '" stroke-width="2.5" stroke-linecap="round"/>' +
-        '<path d="M11 13 L17 5 L23 13 Z" fill="' + windColour(p[2]) + '"/></g></svg>';
-      L.marker([p[0], p[1]], { icon: L.divIcon({ html: html, className: 'wind-arrow', iconSize: [34, 34], iconAnchor: [17, 17] }), interactive: true, keyboard: false })
-        .bindTooltip(p[2] + ' ' + T.kn + ' ' + T.from + ' ' + Math.round(p[3]) + '°', { direction: 'top' })
-        .addTo(windLayer);
-    });
+    if (windLayer) { map.removeLayer(windLayer); windLayer = null; }
+    if (!grid || !L.velocityLayer) return;
+    windLayer = L.velocityLayer({
+      data: grid, displayValues: false, minVelocity: 0, maxVelocity: 15,
+      velocityScale: 0.008, lineWidth: 1.6, particleMultiplier: 1 / 220, frameRate: 20, opacity: 0.9,
+      colorScale: ['#9CC3E6', '#6FA4D6', '#3A78B2', '#2B5D93', '#E59A3A', '#E26A5C', '#B24A3E'],
+    }).addTo(map);
+    map.attributionControl.addAttribution(cs ? 'vítr: <a href="https://www.met.no">MET Norway</a>' : 'wind: <a href="https://www.met.no">MET Norway</a>');
   }
   var fitted = false;
 
@@ -99,17 +95,8 @@
     } else {
       $('track-note').textContent = T.wait.replace('{d}', v.delayMin);
     }
-    drawWind(v.windGrid);
-    if (v.weather) {
-      var w = v.weather;
-      var dirs = cs ? ['S', 'SV', 'V', 'JV', 'J', 'JZ', 'Z', 'SZ'] : ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-      var dir = w.fromDeg === null ? '' : ' ' + T.from + ' ' + dirs[Math.round(w.fromDeg / 45) % 8] + ' (' + Math.round(w.fromDeg) + '°)';
-      $('stat-wind').textContent = w.windKn === null ? '–' : w.windKn + ' ' + T.kn + dir;
-      $('stat-wx').textContent = [w.gustKn !== null ? T.gust + ' ' + w.gustKn + ' ' + T.kn : '', w.tempC !== null ? fmtNum(w.tempC, 0) + ' °C' : '', T.wx + ' ' + fmtTime(w.time)].filter(Boolean).join(' · ');
-      if (w.at === 'start') $('stat-wx-title').textContent = T.wxStart;
-      $('stat-wx-card').hidden = false;
-      document.querySelector('.track-stats').classList.add('has-wx');
-    }
+    var ref = v.wind ? v.wind[0].header.refTime : null;
+    if (ref !== drawWind.ref) { drawWind.ref = ref; drawWind(v.wind); }
     if (!fitted && bounds.length) { map.fitBounds(bounds, { padding: [30, 30], maxZoom: 12 }); fitted = true; }
   }
 
