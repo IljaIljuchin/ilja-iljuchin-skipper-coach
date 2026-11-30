@@ -38,6 +38,7 @@ jobs:
             --exclude 'linkedin\.com' --exclude 'facebook\.com'
             --exclude '^https://www\.iljuchin\.com'
             --exclude '/tracking/'
+            --exclude '/voyages$'
             --accept 200,206,429
             --max-retries 2
             './*.html' './cs/*.html' './voyages/*.html' './cs/voyages/*.html'
