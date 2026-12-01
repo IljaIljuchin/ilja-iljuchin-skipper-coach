@@ -86,8 +86,8 @@ EN:
     <p class="voyage-status">2 places free</p>
     <div class="voyage-actions">
       <a class="cta voyage-live" href="#" hidden>Follow live</a>
-      <a class="cta" data-form="enquiry" data-voyage="__PAGE__" data-ask="join" href="https://tally.so/r/QoVzPl?voyage=__PAGE__&amp;ask=join" target="_blank" rel="noopener noreferrer">Join the crew<span class="visually-hidden"> (opens in a new tab)</span></a>
-      <a class="card-link" data-form="enquiry" data-voyage="__PAGE__" data-ask="price" href="https://tally.so/r/QoVzPl?voyage=__PAGE__&amp;ask=price" target="_blank" rel="noopener noreferrer">Price on request<span class="visually-hidden"> (opens in a new tab)</span></a>
+      <a class="cta" data-form="enquiry" data-voyage="__PAGE__" data-ask="join" href="https://tally.so/r/5X1Xvb?voyage=__PAGE__&amp;ask=join" target="_blank" rel="noopener noreferrer">Join the crew<span class="visually-hidden"> (opens in a new tab)</span></a>
+      <a class="card-link" data-form="enquiry" data-voyage="__PAGE__" data-ask="price" href="https://tally.so/r/5X1Xvb?voyage=__PAGE__&amp;ask=price" target="_blank" rel="noopener noreferrer">Price on request<span class="visually-hidden"> (opens in a new tab)</span></a>
     </div>
 ```
 CZ:
@@ -95,8 +95,8 @@ CZ:
     <p class="voyage-status">2 volná místa</p>
     <div class="voyage-actions">
       <a class="cta voyage-live" href="#" hidden>Sledovat živě</a>
-      <a class="cta" data-form="enquiry" data-voyage="__PAGE__" data-ask="join" href="https://tally.so/r/6DNWao?voyage=__PAGE__&amp;ask=join" target="_blank" rel="noopener noreferrer">Přihlásit se<span class="visually-hidden"> (otevře se v novém okně)</span></a>
-      <a class="card-link" data-form="enquiry" data-voyage="__PAGE__" data-ask="price" href="https://tally.so/r/6DNWao?voyage=__PAGE__&amp;ask=price" target="_blank" rel="noopener noreferrer">Cena na dotaz<span class="visually-hidden"> (otevře se v novém okně)</span></a>
+      <a class="cta" data-form="enquiry" data-voyage="__PAGE__" data-ask="join" href="https://tally.so/r/dbxbjN?voyage=__PAGE__&amp;ask=join" target="_blank" rel="noopener noreferrer">Přihlásit se<span class="visually-hidden"> (otevře se v novém okně)</span></a>
+      <a class="card-link" data-form="enquiry" data-voyage="__PAGE__" data-ask="price" href="https://tally.so/r/dbxbjN?voyage=__PAGE__&amp;ask=price" target="_blank" rel="noopener noreferrer">Cena na dotaz<span class="visually-hidden"> (otevře se v novém okně)</span></a>
     </div>
 ```
 Ve spodním bloku stránky (`page-bridge`) upravte text a tlačítko stejně. ID formulářů Tally jsou na jednom místě: `assets/js/voyage.js` (FORMS).

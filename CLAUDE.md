@@ -59,7 +59,7 @@ Caching: only `/assets/img/` and `/assets/docs/` get a 7-day cache; CSS and JS a
 
 References: the stripe template (one quote at a time with dots) is in `docs/references-template.md`; CSS `.references` and the carousel in site.js are ready. Insert it only with real, consented quotes. Never publish invented or placeholder quotes, not even hidden.
 
-Forms (Tally): CV request EN `tally.so/r/X54beO`, CZ `tally.so/r/VpJb2N` (linked from Coach/Skipper with `?cv=coaching|skipper`); programme enquiry EN `tally.so/r/QoVzPl`, CZ `tally.so/r/6DNWao` (linked from Programs with `?programme=leadership-at-sea`). Each redirects to the matching `/thanks-cv` or `/thanks-enquiry` page.
+Forms (Tally): CV request EN `tally.so/r/X54beO`, CZ `tally.so/r/VpJb2N` (linked from Coach/Skipper with `?cv=coaching|skipper`); programme enquiry EN `tally.so/r/QoVzPl`, CZ `tally.so/r/6DNWao` (linked from Programs with `?programme=leadership-at-sea`). Voyage waiting list EN `tally.so/r/X5W5EV`, CZ `tally.so/r/zEDEJE`; voyage enquiry EN `tally.so/r/5X1Xvb`, CZ `tally.so/r/dbxbjN` (hidden fields `voyage`, enquiry also `ask`; IDs in `assets/js/voyage.js` FORMS). Each redirects to the matching `/thanks-cv` or `/thanks-enquiry` page.
 
 Personal data: the site itself collects and stores nothing, except the boat positions of the hidden tracking page (owner's own devices, Upstash Redis). Bookings go to cal.com; any form (CV request, enquiries, newsletter) must link out to an external, EU/GDPR-ready service rather than post to this site. Prefer plain links over embedded widgets, so the CSP stays strict.
 

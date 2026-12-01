@@ -11,10 +11,9 @@
   var locale = cs ? 'cs-CZ' : 'en-GB';
 
   // Tally forms. Change the IDs here only; every voyage page uses them.
-  // Until the voyage forms exist, both point to the programme enquiry form.
   var FORMS = {
-    waitlist: { en: 'QoVzPl', cs: '6DNWao' },
-    enquiry: { en: 'QoVzPl', cs: '6DNWao' },
+    waitlist: { en: 'X5W5EV', cs: 'zEDEJE' },
+    enquiry: { en: '5X1Xvb', cs: 'dbxbjN' },
   };
 
   function fmtDate(iso) {
