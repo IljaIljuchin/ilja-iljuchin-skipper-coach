@@ -9,9 +9,12 @@ test.beforeEach(async ({ page, baseURL }) => {
 });
 
 test('voyages: reachable by link, not indexed, not in the sitemap', async ({ page }) => {
-  const res = await page.request.get('/voyages', { maxRedirects: 0 });
-  expect(res.status()).toBe(200);
-  expect(res.headers()['x-robots-tag']).toContain('noindex');
+  for (const path of ['/voyages', '/cs/voyages', '/voyages/baltic-seal-2027', '/cs/voyages/baltic-seal-2027']) {
+    const res = await page.request.get(path, { maxRedirects: 0 });
+    expect(res.status(), path).toBe(200);
+    expect(res.headers()['x-robots-tag'], path).toContain('noindex');
+    expect(await res.text(), path).toContain('<meta name="robots" content="noindex');
+  }
   const sitemap = await (await page.request.get('/sitemap.xml')).text();
   expect(sitemap).not.toContain('/voyages');
   await page.goto('/');
