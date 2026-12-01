@@ -517,7 +517,7 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
   font-size: var(--text-s);
   line-height: 1.5;
 }
-.bridge-alt dt { color: var(--ink); opacity: .72; }
+.bridge-alt dt { color: var(--ink); opacity: .9; } /* .9 keeps contrast above 4.5:1 on the card colour */
 .bridge-alt dd { margin: 0; }
 .bridge-alt a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .bridge-alt a:hover { color: var(--accent); }
