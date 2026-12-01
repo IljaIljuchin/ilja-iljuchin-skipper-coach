@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-// Voyages: overview and voyage pages (parked on production, so content checks run on previews).
+// Voyages: overview and voyage pages. Reachable by direct link, but noindex, not in the sitemap and not in the navigation.
 test.beforeEach(async ({ page, baseURL }) => {
   const secret = process.env.VERCEL_BYPASS;
   if (secret) {
@@ -8,15 +8,18 @@ test.beforeEach(async ({ page, baseURL }) => {
   }
 });
 
-test('voyages are parked on production', async ({ page, baseURL }) => {
-  test.skip(baseURL !== 'https://www.iljuchin.com', 'production only');
-  const res = await page.request.get('/voyages/baltic-seal-2027', { maxRedirects: 0 });
-  expect([302, 307]).toContain(res.status());
+test('voyages: reachable by link, not indexed, not in the sitemap', async ({ page }) => {
+  const res = await page.request.get('/voyages', { maxRedirects: 0 });
+  expect(res.status()).toBe(200);
+  expect(res.headers()['x-robots-tag']).toContain('noindex');
+  const sitemap = await (await page.request.get('/sitemap.xml')).text();
+  expect(sitemap).not.toContain('/voyages');
+  await page.goto('/');
+  await expect(page.locator('.site-nav a[href*="voyages"]')).toHaveCount(0);
 });
 
 for (const path of ['/voyages/baltic-seal-2027', '/cs/voyages/baltic-seal-2027']) {
   test(`voyage page ${path}: map with route, dates, form link`, async ({ page, baseURL }) => {
-    test.skip(baseURL === 'https://www.iljuchin.com', 'parked on production');
     const res = await page.goto(path);
     expect(res?.status()).toBe(200);
     expect(res?.headers()['x-robots-tag']).toContain('noindex');
@@ -29,7 +32,6 @@ for (const path of ['/voyages/baltic-seal-2027', '/cs/voyages/baltic-seal-2027']
 }
 
 test('voyages overview lists the voyage', async ({ page, baseURL }) => {
-  test.skip(baseURL === 'https://www.iljuchin.com', 'parked on production');
   for (const path of ['/voyages', '/cs/voyages']) {
     const res = await page.goto(path);
     expect(res?.status()).toBe(200);

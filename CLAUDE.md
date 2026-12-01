@@ -53,7 +53,7 @@ Structured data (JSON-LD): `index.html` holds the full `Person` (`@id` `https://
 
 Navigation order on every page: Home · Coach · Programs · Skipper · About · flag (one line on phones). English copy is British (programme, organisation), except the navigation label and page name "Programs" (owner's choice 2026-12-01, matches the URL `/programs`). Home shows three cards (Leadership Coaching · Leadership at Sea · Offshore Skippering); Leadership at Sea uses the ink-blue domain colour (`.programs`).
 
-Voyages is parked: the voyage pages are not linked from any page's navigation, have `noindex` and an `X-Robots-Tag`, are not in `sitemap.xml`, and `vercel.json` redirects `/voyages` and `/voyages/*` (EN and CZ) to `/` on `www.iljuchin.com`; To publish, add a Voyages nav link on every page (EN + CZ), remove `noindex` and the parking redirects, and add the pages to the sitemap.
+Voyages is soft-launched (2026-12-01): the voyage pages work on production by direct link, but are not linked from any page's navigation, keep `noindex` and the `X-Robots-Tag`, and are not in `sitemap.xml`. Full publication (nav link on every page EN + CZ, remove `noindex`, add to the sitemap) is in the backlog.
 
 Caching: only `/assets/img/` and `/assets/docs/` get a 7-day cache; CSS and JS are revalidated on every load, so style changes show up immediately.
 

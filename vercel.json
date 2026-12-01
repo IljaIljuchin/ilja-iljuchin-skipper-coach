@@ -3,50 +3,6 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/voyages",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.iljuchin.com"
-        }
-      ],
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/voyages/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.iljuchin.com"
-        }
-      ],
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/cs/voyages",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.iljuchin.com"
-        }
-      ],
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/cs/voyages/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.iljuchin.com"
-        }
-      ],
-      "destination": "/",
-      "permanent": false
-    },
-    {
       "source": "/",
       "has": [
         {

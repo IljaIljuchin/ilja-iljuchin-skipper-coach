@@ -11,13 +11,12 @@ Work that is planned but not scheduled yet. Newest decisions first.
 - **References** – collect consented quotes, insert the stripe from docs/references-template.md on Home, Coach, Programs, Skipper (EN + CZ).
 
 ## Later
+- **Voyages: full publication** – today reachable by direct link only (soft launch 2026-12-01). To publish: nav link Voyages / Plavby on every page EN + CZ (Home · Coach · Programs · Skipper · Voyages · About), remove `noindex` and the voyages `X-Robots-Tag` header, add the pages to `sitemap.xml` with hreflang, update tests/e2e/voyages.spec.ts. Before that, finish the TBD legs of Scotland & Faroes 2028.
 - **Production monitoring – UptimeRobot (parked, working)** – 8 monitors up since 2026-11-29: homepage (HTTP), keyword checks on /about, /coach, /privacy, /programs, /skipper, and the privacy and Safety Policy PDFs. Public status page: https://stats.uptimerobot.com/i2hXVjb1mp. Later: decide whether to link the status page anywhere, add /cs pages and the tracking API, set alert contacts.
 - **Tracking: weather** – built on dev 2026-11-30 (MET Norway, secret link per voyage, privacy notice updated); waiting for the owner's review. Later idea: wind arrow on the map.
 - **Photo captions (parked)** – place and date captions were tried on 2026-11-29 and removed on the owner's request; code in commit d8a98a0 if wanted again. Data: hero Baltic Sea 23 Sep 2021; Home band Flensburg Fjord 18 Sep 2020; Coach band Fehmarnsund Bridge 18 Sep 2020; Programmes band Adriatic Sea off Split 18 Nov 2026; Skipper band Baltic Sea, wind force 5, 23 Sep 2021; About band Baltic Sea 23 Sep 2021; sailing portrait Baltic Sea 18 Sep 2020.
 - **Sharper photos** – done 2026-11-29 for the Home, Coach and Programmes bands (band-wake-v2, band-bridge-v2, band-night-v2; 1x/2x via image-set), the Skipper sailing portrait (portrait-sea-wide-960) and the About business portrait (portrait-about-wide-640). Still needed from the owner as full-resolution originals (not via WhatsApp, which shrinks to 1600 px): hero (pink sunset, crew at the stern), About band (clouds with red sail), Skipper band (crew in waves). Ask what photo 80 (sunset wake, not on the site) is meant for. Rule: every changed photo gets a new file name (7-day image cache).
 - **Conversion tracking** – separate cal.com event types for Coaching, Leadership at Sea and Skippering (one question each), then point each page's Book a call to its own type; later a cookieless analytics with events (Plausible or Umami) and CSP update.
-- **Runs** – planned, underway and past voyages and workshops; `Event` structured data;
-  publish it (nav links, sitemap, remove `noindex` and the production redirect).
 - **Leadership at sea** – concrete programme format: length, dates, who it is for, price or enquiry.
 - **Newsletter** – sign-up on About and Runs.
 - **LinkedIn articles** – move them onto the site and send them in the newsletter.

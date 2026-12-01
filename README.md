@@ -30,7 +30,7 @@ scripts/              Helper scripts, not deployed (Czech page scaffold, PDF pri
 CLAUDE.md             Rules for AI-assisted editing
 ```
 
-\* Voyages (`voyages.html`, `voyages/`) and tracking are parked: not linked, `noindex`, voyages redirected on production.
+\* Voyages (`voyages.html`, `voyages/`) and tracking are reachable by direct link only: not linked from the navigation, `noindex`, not in the sitemap.
 
 ## Working on the site
 
