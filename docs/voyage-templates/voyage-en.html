@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voyage | Ilja Iljuchin</title>
+<meta name="description" content="__DESCRIPTION: one sentence for search engines__">
+<meta name="author" content="Ilja Iljuchin">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://www.iljuchin.com/voyages/__PAGE__">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ilja Iljuchin">
+<meta property="og:title" content="Voyage | Ilja Iljuchin">
+<meta property="og:description" content="__DESCRIPTION: one sentence for search engines__">
+<meta property="og:url" content="https://www.iljuchin.com/voyages/__PAGE__">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:image" content="https://www.iljuchin.com/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two crew members on the deck of a sailing yacht at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Voyage | Ilja Iljuchin">
+<meta name="twitter:description" content="__DESCRIPTION: one sentence for search engines__">
+<meta name="twitter:image" content="https://www.iljuchin.com/assets/img/og-image.jpg">
+<meta name="twitter:image:alt" content="Two crew members on the deck of a sailing yacht at sunset">
+
+<link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/assets/css/theme.css?v=20261201102243">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/coach">Coach</a>
+      <a href="/programs">Programs</a>
+      <a href="/skipper">Skipper</a>
+      <a href="/about">About</a>
+      <a class="lang-switch" href="/cs/voyages/__PAGE__" lang="cs" hreflang="cs" aria-label="Česky"><img src="/assets/img/flags/flag-cs.svg" width="22" height="22" alt=""></a>
+    </nav>
+    <div class="hero-copy">
+      <h1>Ilja Iljuchin <span class="role" data-field="title">&nbsp;</span></h1>
+      <p class="tagline" data-field="route">&nbsp;</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⛔ DO NOT EDIT except __VOYAGE_ID__: the map comes from the admin. -->
+<div class="wrap voyage-map-wrap">
+  <div id="voyage-map" class="track-map voyage-map" data-track="__VOYAGE_ID__" role="region" aria-label="Route map"></div>
+</div>
+
+<div class="wrap content voyage">
+  <div class="voyage-text">
+    <!-- ✏️ TEXTS: objectives, what to expect, legs, weather. Leave everything else alone. -->
+    <section class="voyage-section" aria-labelledby="aim-title">
+      <h2 id="aim-title">The Objectives</h2>
+      <p class="lead">✏️ Why we sail: 1–2 sentences.</p>
+      <p class="voyage-expect"><strong>What to expect:</strong></p>
+      <ul class="bullet-list">
+        <li>✏️ Miles, nights, countries.</li>
+        <li>✏️ The experience they take home.</li>
+        <li>Confirmation of miles and night hours for your logbook, on request.</li>
+      </ul>
+    </section>
+
+    <section class="voyage-section" aria-labelledby="legs-title">
+      <h2 id="legs-title">Legs</h2>
+      <!-- One leg = one <article>…</article> block. Copy as many as needed; numbers are automatic. -->
+      <div class="steps voyage-legs">
+        <article class="detail-card step">
+          <h3>✏️ From → To</h3>
+          <p class="voyage-leg-meta">about ✏️ NM · about ✏️ hours</p>
+          <p>✏️ Leg description, 1–2 sentences.</p>
+        </article>
+        <article class="detail-card step">
+          <h3>✏️ From → To</h3>
+          <p class="voyage-leg-meta">about ✏️ NM · about ✏️ hours</p>
+          <p>✏️ Leg description, 1–2 sentences.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="voyage-section" aria-labelledby="cond-title">
+      <h2 id="cond-title">Weather conditions</h2>
+      <!-- One item = one <li> line. Add or remove as needed. -->
+      <ul class="voyage-chips">
+        <li><span>Air</span>✏️ °C</li>
+        <li><span>Water</span>✏️ °C</li>
+        <li><span>Wind</span>✏️ force (knots)</li>
+        <li><span>Waves</span>✏️ m</li>
+      </ul>
+    </section>
+  </div>
+
+  <aside class="voyage-box" aria-labelledby="box-title">
+    <h2 id="box-title" class="visually-hidden">Voyage at a glance</h2>
+    <dl class="voyage-facts">
+      <dt>Dates</dt><dd data-field="dates">–</dd>
+      <dt>Boat</dt><dd data-field="boat">–</dd>
+      <dt>Crew</dt><dd>✏️ number, who</dd>
+      <dt>Start and finish</dt><dd data-field="startfinish">–</dd>
+      <dt>Distance</dt><dd>✏️ about … NM · … legs</dd>
+    </dl>
+    <!-- ✏️ STATUS: crew complete = this block. Crew wanted = replace with the "OPEN" block from docs/voyages-howto.md. -->
+    <p class="voyage-status">Crew complete</p>
+    <div class="voyage-actions">
+      <a class="cta voyage-live" href="#" hidden>Follow live</a>
+      <a class="cta" data-form="waitlist" data-voyage="__PAGE__" href="https://tally.so/r/QoVzPl?voyage=__PAGE__" target="_blank" rel="noopener noreferrer">Join the waiting list<span class="visually-hidden"> (opens in a new tab)</span></a>
+    </div>
+  </aside>
+</div>
+
+<section class="wrap page-bridge" id="follow" aria-labelledby="bridge-title">
+  <div class="bridge-cols">
+    <div class="bridge-main">
+      <h2 id="bridge-title">Want to sail with me?</h2>
+      <p>This crew is complete. Join the waiting list and I will let you know when a place opens up or a similar voyage is planned.</p>
+      <div class="bridge-actions">
+        <a class="cta" data-form="waitlist" data-voyage="__PAGE__" href="https://tally.so/r/QoVzPl?voyage=__PAGE__" target="_blank" rel="noopener noreferrer">Join the waiting list<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+    <aside class="bridge-side" aria-labelledby="contact-title">
+      <h3 id="contact-title">Prefer to reach me directly?</h3>
+      <div class="qr-row">
+        <img src="/assets/img/contact.svg" width="112" height="112" alt="QR code linking to Ilja Iljuchin's contact card (vCard)">
+        <p>Scan to save my contact card to your phone.</p>
+      </div>
+      <a class="card-link" href="/contact.vcf" download>Save my contact</a>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">
+  <span>&copy; <span data-year>2026</span> Ing. Ilja Iljuchin · Skipper &amp; Coach · IČO 88162541 · <a href="/privacy">Privacy</a></span>
+  <span>Last updated: <time class="last-updated" datetime="2026-12-01T00:00:00Z">1 December 2026</time></span>
+</footer>
+<script src="/assets/vendor/leaflet/leaflet.js" defer></script>
+<script src="/assets/js/voyage.js" defer></script>
+<script src="/assets/js/site.js?v=20261201102243" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31d93321d2084221b8469917cc4ae066"}'></script>
+</body>
+</html>

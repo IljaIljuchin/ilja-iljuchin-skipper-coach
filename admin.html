@@ -32,7 +32,7 @@
 <meta name="twitter:image:alt" content="Dva členové posádky na palubě plachetnice při západu slunce">
 
 <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="/assets/css/theme.css?v=20261201083815">
+<link rel="stylesheet" href="/assets/css/theme.css?v=20261201102243">
 </head>
 <body>
 <a class="skip-link" href="#main">Přejít na obsah</a>
@@ -131,27 +131,22 @@
     </details>
     <details class="admin-help admin-help-wide">
       <summary>Jak na stránku plavby na webu</summary>
-      <p><strong>Pravidlo:</strong> <em>fakta</em> jsou jen tady v adminu (uložená v databázi), <em>texty</em> jen v HTML souborech v repozitáři. Stránka si fakta načte sama podle <code>data-track</code>. Nic nezadávejte dvakrát.</p>
+      <p><strong>Pravidlo:</strong> fakta (název, termín, loď, trasa, zastávky) jsou jen tady v adminu, texty jen v HTML. Nic nezadávejte dvakrát.</p>
       <table class="admin-list admin-map-table">
-        <thead><tr><th scope="col">Údaj</th><th scope="col">Kde ho zadáte</th><th scope="col">Kde se ukáže</th></tr></thead>
+        <thead><tr><th scope="col">Proměnná</th><th scope="col">Co to je</th><th scope="col">Odkud</th><th scope="col">Příklad</th></tr></thead>
         <tbody>
-          <tr><td>Název, termín, loď, trasa (GPX), zastávky</td><td>admin</td><td>hero (název; zastávky · loď), box vlevo, mapa, karta v přehledu, sledování</td></tr>
-          <tr><td>Cíle, Co vás čeká, Etapy, Počasí, Posádka, Vzdálenost, stav</td><td>HTML stránky plavby</td><td>stránka plavby</td></tr>
-          <tr><td>Jedna věta popisu, stav („posádka kompletní“)</td><td>HTML karty v přehledu</td><td>přehled plaveb</td></tr>
+          <tr><td><code>__VOYAGE_ID__</code></td><td>ID plavby (s náhodnou koncovkou)</td><td>tady: <em>Kopírovat odkaz</em> → část za <code>/tracking/</code></td><td><code>scotland-faroes-2028-9065cd</code></td></tr>
+          <tr><td><code>__PAGE__</code></td><td>krátká adresa stránky</td><td>vymyslíte sami</td><td><code>scotland-faroes-2028</code></td></tr>
         </tbody>
       </table>
-      <ol>
-        <li><strong>Admin → Nová plavba.</strong> Vyplňte <code>Název</code> (např. <code>France to France 2027</code>), <code>Začátek</code>, <code>Konec</code>, <code>Loď</code> (<code>Pogo 36</code>), <code>Zařízení</code>, nahrajte GPX a kliknutím do mapy přidejte zastávky <em>v pořadí plavby</em>. Uložit.<br>
-          V seznamu klikněte <em>Kopírovat odkaz</em>, dostanete např. <code>https://www.iljuchin.com/tracking/france-to-france-2027-4df097</code>. Část za <code>/tracking/</code> je <var>ID plavby</var>: <code>france-to-france-2027-4df097</code>.</li>
-        <li><strong>Stránka plavby (HTML).</strong> Zvolte krátkou <var>adresu stránky</var>, např. <code>france-to-france-2027</code>. Zkopírujte šablonu:<br>
-          <code>docs/voyage-template.html</code> → <code>voyages/france-to-france-2027.html</code> a <code>cs/voyages/france-to-france-2027.html</code>.<br>
-          V obou souborech: (a) <code>data-track="baltic-seal-voyage-dehler-38-sq-2a13ee"</code> nahraďte <var>ID plavby</var> z bodu 1; (b) všechna <code>baltic-seal-2027</code> nahraďte <var>adresou stránky</var>; (c) přepište texty v sekcích Cíle, Co vás čeká, Etapy, Počasí a v boxu řádky <code>Crew</code> a <code>Distance</code>; (d) stav: posádka kompletní = tlačítko <code>data-form="waitlist"</code>, hledám posádku = varianta OPEN z komentáře na začátku šablony.<br>
-          Prvky s <code>data-field="…"</code> (název, zastávky, termín, loď, start a cíl) <strong>neměňte</strong>, plní je admin.</li>
-        <li><strong>Karta v přehledu.</strong> V <code>voyages.html</code> a <code>cs/voyages.html</code> zkopírujte celý blok <code>&lt;article class="voyage-card" …&gt;…&lt;/article&gt;</code> a změňte <code>data-track</code> (<var>ID plavby</var>), oba odkazy <code>/voyages/<var>adresa-stránky</var></code> a větu popisu. Po termínu <code>Konec</code> se karta sama přesune do „Proběhlé plavby“.</li>
-        <li><strong>Admin → Upravit plavbu.</strong> Do <code>Stránka plavby</code> napište <code>/voyages/france-to-france-2027</code>. Sledování pak ukáže odkaz „O plavbě“.</li>
-        <li><strong>Git.</strong> <code>git add -A</code>, <code>git commit</code>, <code>git push origin dev</code> → zkontrolovat náhled na Vercelu → nasazení <code>git push origin dev:main</code>.</li>
+      <ol class="admin-steps">
+        <li><span class="admin-step-tag">Admin</span> <strong>Nová plavba:</strong> název, termín, loď, zařízení, GPX, zastávky <em>v pořadí plavby</em>. Uložit a zkopírovat <var>__VOYAGE_ID__</var>.</li>
+        <li><span class="admin-step-tag">HTML</span> <strong>Dvě stránky:</strong> <code>docs/voyage-templates/voyage-en.html</code> → <code>voyages/__PAGE__.html</code> a <code>docs/voyage-templates/voyage-cs.html</code> → <code>cs/voyages/__PAGE__.html</code>. V obou Najít a nahradit <code>__VOYAGE_ID__</code> a <code>__PAGE__</code>, pak přepsat vše s ✏️. Prvky <code>data-field</code> a ⛔ neměnit.</li>
+        <li><span class="admin-step-tag">HTML</span> <strong>Dvě karty:</strong> obsah <code>card-en.html</code> do <code>voyages.html</code>, <code>card-cs.html</code> do <code>cs/voyages.html</code> (do <code>id="planned-list"</code>). Nahradit proměnné a ✏️.</li>
+        <li><span class="admin-step-tag">Admin</span> <strong>Upravit plavbu:</strong> <em>Stránka plavby</em> = <code>/voyages/__PAGE__</code>.</li>
+        <li><span class="admin-step-tag">Git</span> <code>python3 scripts/check_voyages.py</code> (musí napsat OK) → <code>git commit</code> → <code>git push origin dev</code> → náhled → <code>git push origin dev:main</code>.</li>
       </ol>
-      <p>Podrobně: <code>docs/voyages-howto.md</code> v repozitáři webu.</p>
+      <p>Na zapomenutou českou stránku, kartu nebo špatné <code>data-track</code> upozorní kontrola při commitu i na GitHubu. Podrobný návod s kontrolním seznamem: <code>docs/voyages-howto.md</code>.</p>
     </details>
     <p><button id="logout" class="admin-link" type="button">Odhlásit</button></p>
   </div>
@@ -160,11 +155,11 @@
 </main>
 <footer class="wrap">
   <span>&copy; <span data-year>2026</span> Ing. Ilja Iljuchin · Skipper &amp; Coach · IČO 88162541 · <a href="/cs/privacy">Ochrana osobních údajů</a></span>
-  <span>Aktualizováno: <time class="last-updated" datetime="2026-11-30T19:15:53Z">30 November 2026</time></span>
+  <span>Aktualizováno: <time class="last-updated" datetime="2026-12-01T10:22:43Z">1 December 2026</time></span>
 </footer>
 <script src="/assets/vendor/leaflet/leaflet.js" defer></script>
 <script src="/assets/js/tracking-admin.js" defer></script>
-<script src="/assets/js/site.js?v=20261201083815" defer></script>
+<script src="/assets/js/site.js?v=20261201102243" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31d93321d2084221b8469917cc4ae066"}'></script>
 </body>
 </html>

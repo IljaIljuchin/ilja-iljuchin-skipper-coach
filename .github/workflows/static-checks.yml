@@ -23,6 +23,13 @@ jobs:
       - run: npm ci
       - run: npm run validate
 
+  voyages:
+    name: Voyage pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_voyages.py
+
   links:
     name: Broken links
     runs-on: ubuntu-latest

@@ -180,6 +180,7 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .admin-help var { font-style: normal; font-weight: 700; color: var(--action-text); }
 .admin-help .admin-map-table { margin: 12px 0 4px; }
 .admin-help li { margin: 10px 0; }
+.admin-step-tag { display: inline-block; min-width: 46px; margin-right: 6px; padding: 1px 6px; border: 1px solid var(--accent); border-radius: 4px; font: 700 11px/1.5 Arial, Helvetica, sans-serif; letter-spacing: .06em; text-align: center; text-transform: uppercase; }
 .admin-help summary { cursor: pointer; font: 400 24px/1.3 Georgia, serif; color: var(--ink); }
 .admin-help ol { margin: 14px 0 10px; padding-left: 22px; }
 .admin-help li { margin: 6px 0; }

@@ -2,6 +2,11 @@
 # For every staged HTML page: stamp the footer "Last updated" date and
 # update that page's <lastmod> in sitemap.xml.
 # Enable once per clone with: git config core.hooksPath .githooks
+# Voyages: every voyage needs EN + CZ page, cards in both overviews and the same voyage ID.
+if git diff --cached --name-only | grep -qE '^(cs/)?voyages(/|\.html$)'; then
+  python3 scripts/check_voyages.py || { echo "Commit stopped: fix the voyage problems above (see docs/voyages-howto.md)."; exit 1; }
+fi
+
 now_iso=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 now_text=$(LC_ALL=C date -u "+%-d %B %Y")
 today=$(date -u +%Y-%m-%d)

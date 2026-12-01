@@ -24,5 +24,5 @@ Until these exist, the voyage pages use the programme enquiry form (QoVzPl / 6DN
 > Then, in the repository ~/Developer/ilja-iljuchin-skipper-coach on branch `dev`:
 > put the four form IDs into `assets/js/voyage.js` (FORMS: waitlist en/cs, enquiry en/cs), replace the
 > fallback IDs QoVzPl / 6DNWao in the `href` of every `a[data-form]` in `voyages/`, `cs/voyages/` and
-> `docs/voyage-template.html`, add the forms to the Forms line in CLAUDE.md, commit and push to `dev`.
+> `docs/voyage-templates/*.html` and `docs/voyages-howto.md`, add the forms to the Forms line in CLAUDE.md, commit and push to `dev`.
 > Do not touch other Tally links (CV request, programme enquiry).
