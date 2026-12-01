@@ -7,9 +7,9 @@ const ACTION = 'rgb(226, 106, 92)'; // --action #E26A5C
 const BANDS = [
   { path: '/', sel: '.band-habit', photo: 'band-wake', height: 728 },
   { path: '/skipper', sel: '.band-crew', photo: 'band-crew-level', height: 728 },
-  { path: '/coach', sel: '.band-bridge', photo: 'band-bridge', height: 940 },
-  { path: '/programs', sel: '.band-night', photo: 'band-night', height: 940 },
-  { path: '/about', sel: '.qualifications', photo: 'band-clouds', height: 940 },
+  { path: '/coach', sel: '.band-bridge', photo: 'band-bridge', height: 990 },
+  { path: '/programs', sel: '.band-night', photo: 'band-night', height: 990 },
+  { path: '/about', sel: '.qualifications', photo: 'band-clouds', height: 990 },
 ];
 
 test.beforeEach(async ({ page, baseURL }) => {

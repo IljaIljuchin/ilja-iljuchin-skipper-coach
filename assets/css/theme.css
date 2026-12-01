@@ -389,7 +389,7 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 @media (min-width: 621px) {
   .band { display: grid; align-content: center; }
   :is(.band-habit, .band-crew) { min-height: 728px; }
-  :is(.band-bridge, .band-night, .qualifications) { min-height: 940px; }
+  :is(.band-bridge, .band-night, .qualifications) { min-height: 990px; }
 }
 .read-more { display: none; }
 @media (max-width: 620px) {
