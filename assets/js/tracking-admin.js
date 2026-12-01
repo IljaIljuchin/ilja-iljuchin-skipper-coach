@@ -1,4 +1,4 @@
-// Voyage admin (/tracking/admin, Czech only, for the owner). Talks to /api/voyage with the
+// Voyage admin (/admin, Czech only, for the owner). Talks to /api/voyage with the
 // admin key kept in this browser (localStorage). Voyages: name, time window, delay, one device,
 // planned route from a GPX file and named marks. Devices: list with Traccar identifiers, add, remove.
 (function () {

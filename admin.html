@@ -8,7 +8,7 @@
 <meta name="author" content="Ilja Iljuchin">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="canonical" href="https://www.iljuchin.com/tracking/admin">
+<link rel="canonical" href="https://www.iljuchin.com/admin">
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="Ilja Iljuchin">
 <meta property="og:title" content="Ilja Iljuchin — Správa plaveb">
 <meta property="og:description" content="Správa plaveb pro sledování polohy lodi.">
-<meta property="og:url" content="https://www.iljuchin.com/tracking/admin">
+<meta property="og:url" content="https://www.iljuchin.com/admin">
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="https://www.iljuchin.com/assets/img/og-image.jpg">
@@ -32,7 +32,7 @@
 <meta name="twitter:image:alt" content="Dva členové posádky na palubě plachetnice při západu slunce">
 
 <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="/assets/css/theme.css?v=20261201080508">
+<link rel="stylesheet" href="/assets/css/theme.css?v=20261201083815">
 </head>
 <body>
 <a class="skip-link" href="#main">Přejít na obsah</a>
@@ -57,7 +57,7 @@
 <section class="wrap subpage-section track-admin" aria-labelledby="admin-title">
   <div id="admin-login" hidden>
     <h2 id="admin-title">Přihlášení</h2>
-    <form id="login-form" class="admin-form" method="post" action="/tracking-admin">
+    <form id="login-form" class="admin-form" method="post" action="/admin">
       <label for="admin-user">Uživatel</label>
       <input id="admin-user" name="username" type="text" autocomplete="username" value="admin" readonly>
       <label for="admin-key">Správcovský klíč</label>
@@ -131,13 +131,25 @@
     </details>
     <details class="admin-help admin-help-wide">
       <summary>Jak na stránku plavby na webu</summary>
-      <p>Fakta jsou jen tady ve správě (název, termín, loď, trasa, zastávky). Texty jsou v HTML stránce plavby. Stránka si fakta načte sama.</p>
+      <p><strong>Pravidlo:</strong> <em>fakta</em> jsou jen tady v adminu (uložená v databázi), <em>texty</em> jen v HTML souborech v repozitáři. Stránka si fakta načte sama podle <code>data-track</code>. Nic nezadávejte dvakrát.</p>
+      <table class="admin-list admin-map-table">
+        <thead><tr><th scope="col">Údaj</th><th scope="col">Kde ho zadáte</th><th scope="col">Kde se ukáže</th></tr></thead>
+        <tbody>
+          <tr><td>Název, termín, loď, trasa (GPX), zastávky</td><td>admin</td><td>hero (název; zastávky · loď), box vlevo, mapa, karta v přehledu, sledování</td></tr>
+          <tr><td>Cíle, Co vás čeká, Etapy, Počasí, Posádka, Vzdálenost, stav</td><td>HTML stránky plavby</td><td>stránka plavby</td></tr>
+          <tr><td>Jedna věta popisu, stav („posádka kompletní“)</td><td>HTML karty v přehledu</td><td>přehled plaveb</td></tr>
+        </tbody>
+      </table>
       <ol>
-        <li><strong>Tady:</strong> Nová plavba. Vyplňte název (ten se ukáže na webu i ve sledování), termín, loď, zařízení, nahrajte GPX a klikněte zastávky v pořadí plavby (start, mezicíle, cíl). Uložte a v seznamu si zkopírujte odkaz: adresa plavby je část za <code>/tracking/</code>.</li>
-        <li><strong>Stránka plavby:</strong> zkopírujte <code>docs/voyage-template.html</code> do <code>voyages/&lt;krátká-adresa&gt;.html</code> a <code>cs/voyages/&lt;krátká-adresa&gt;.html</code>. V obou nastavte <code>data-track</code> na adresu plavby z bodu 1 a přepište texty: cíle, co vás čeká, etapy, očekávané podmínky, posádka, vzdálenost, stav (kompletní posádka / hledám posádku).</li>
-        <li><strong>Přehled plaveb:</strong> v <code>voyages.html</code> a <code>cs/voyages.html</code> zkopírujte kartu, změňte <code>data-track</code>, odkaz a jednu větu popisu. Po skončení plavby se karta sama přesune do „Proběhlé plavby“.</li>
-        <li><strong>Tady:</strong> u plavby vyplňte <em>Stránka plavby</em> <code>/voyages/&lt;krátká-adresa&gt;</code>. Sledování pak ukáže odkaz „O plavbě“.</li>
-        <li>Commit na <code>dev</code>, kontrola na náhledu, pak nasazení do produkce.</li>
+        <li><strong>Admin → Nová plavba.</strong> Vyplňte <code>Název</code> (např. <code>France to France 2027</code>), <code>Začátek</code>, <code>Konec</code>, <code>Loď</code> (<code>Pogo 36</code>), <code>Zařízení</code>, nahrajte GPX a kliknutím do mapy přidejte zastávky <em>v pořadí plavby</em>. Uložit.<br>
+          V seznamu klikněte <em>Kopírovat odkaz</em>, dostanete např. <code>https://www.iljuchin.com/tracking/france-to-france-2027-4df097</code>. Část za <code>/tracking/</code> je <var>ID plavby</var>: <code>france-to-france-2027-4df097</code>.</li>
+        <li><strong>Stránka plavby (HTML).</strong> Zvolte krátkou <var>adresu stránky</var>, např. <code>france-to-france-2027</code>. Zkopírujte šablonu:<br>
+          <code>docs/voyage-template.html</code> → <code>voyages/france-to-france-2027.html</code> a <code>cs/voyages/france-to-france-2027.html</code>.<br>
+          V obou souborech: (a) <code>data-track="baltic-seal-voyage-dehler-38-sq-2a13ee"</code> nahraďte <var>ID plavby</var> z bodu 1; (b) všechna <code>baltic-seal-2027</code> nahraďte <var>adresou stránky</var>; (c) přepište texty v sekcích Cíle, Co vás čeká, Etapy, Počasí a v boxu řádky <code>Crew</code> a <code>Distance</code>; (d) stav: posádka kompletní = tlačítko <code>data-form="waitlist"</code>, hledám posádku = varianta OPEN z komentáře na začátku šablony.<br>
+          Prvky s <code>data-field="…"</code> (název, zastávky, termín, loď, start a cíl) <strong>neměňte</strong>, plní je admin.</li>
+        <li><strong>Karta v přehledu.</strong> V <code>voyages.html</code> a <code>cs/voyages.html</code> zkopírujte celý blok <code>&lt;article class="voyage-card" …&gt;…&lt;/article&gt;</code> a změňte <code>data-track</code> (<var>ID plavby</var>), oba odkazy <code>/voyages/<var>adresa-stránky</var></code> a větu popisu. Po termínu <code>Konec</code> se karta sama přesune do „Proběhlé plavby“.</li>
+        <li><strong>Admin → Upravit plavbu.</strong> Do <code>Stránka plavby</code> napište <code>/voyages/france-to-france-2027</code>. Sledování pak ukáže odkaz „O plavbě“.</li>
+        <li><strong>Git.</strong> <code>git add -A</code>, <code>git commit</code>, <code>git push origin dev</code> → zkontrolovat náhled na Vercelu → nasazení <code>git push origin dev:main</code>.</li>
       </ol>
       <p>Podrobně: <code>docs/voyages-howto.md</code> v repozitáři webu.</p>
     </details>
@@ -152,7 +164,7 @@
 </footer>
 <script src="/assets/vendor/leaflet/leaflet.js" defer></script>
 <script src="/assets/js/tracking-admin.js" defer></script>
-<script src="/assets/js/site.js?v=20261201080508" defer></script>
+<script src="/assets/js/site.js?v=20261201083815" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31d93321d2084221b8469917cc4ae066"}'></script>
 </body>
 </html>

@@ -8,12 +8,6 @@ test.beforeEach(async ({ page, baseURL }) => {
   }
 });
 
-test('old /runs address leads to /voyages', async ({ page }) => {
-  const res = await page.request.get('/runs', { maxRedirects: 0 });
-  expect([301, 307, 308]).toContain(res.status());
-  expect(res.headers()['location']).toContain('/voyages');
-});
-
 test('voyages are parked on production', async ({ page, baseURL }) => {
   test.skip(baseURL !== 'https://www.iljuchin.com', 'production only');
   const res = await page.request.get('/voyages/baltic-seal-2027', { maxRedirects: 0 });

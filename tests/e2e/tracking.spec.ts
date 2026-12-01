@@ -71,7 +71,7 @@ test('tracking round trip: Traccar positions appear on the voyage', async ({ pag
 });
 
 test('voyage admin: hidden page, key required', async ({ page }) => {
-  const res = await page.goto('/tracking/admin');
+  const res = await page.goto('/admin');
   expect(res?.status()).toBe(200);
   expect(res?.headers()['x-robots-tag']).toContain('noindex');
   await expect(page.locator('#login-form')).toBeVisible();
@@ -94,7 +94,7 @@ test('voyage admin: log in, create, list and delete a voyage', async ({ page }) 
   const one = await (await page.request.get(`/api/voyage?v=${slug}`, { headers: auth })).json();
   expect(one.marks[0].name).toBe('Malmö');
 
-  await page.goto('/tracking/admin');
+  await page.goto('/admin');
   await page.fill('#admin-key', adminKey());
   await page.click('#login-form button');
   await expect(page.locator('#voyage-list')).toContainText('Test správy');

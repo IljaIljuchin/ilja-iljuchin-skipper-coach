@@ -88,9 +88,6 @@ test('PDF documents are served', async ({ page }) => {
 test('old URLs redirect', async ({ page }) => {
   const cases: [string, string][] = [
     ['/coach.html', '/coach'],
-    ['/assets/docs/risk-policy.pdf', '/assets/docs/safety-policy-en.pdf'],
-    ['/assets/docs/risk-policy-en.pdf', '/assets/docs/safety-policy-en.pdf'],
-    ['/assets/docs/risk-policy-cs.pdf', '/assets/docs/safety-policy-cs.pdf'],
   ];
   for (const [from, to] of cases) {
     const res = await page.request.get(from, { maxRedirects: 0 });

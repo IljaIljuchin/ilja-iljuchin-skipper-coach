@@ -89,7 +89,7 @@ Rozhodnutí: správcovský klíč (možnost výměny přes `TRACK_ADMIN_KEY`), s
 
 Cíl: novou plavbu založit bez programátora, z počítače i z mobilu, za pár minut.
 
-### Doporučení: skrytá správa plaveb na webu (`/tracking/admin`)
+### Doporučení: skrytá správa plaveb na webu (`/admin`)
 
 Jednoduchá stránka jen pro majitele. Při prvním otevření se zadá **správcovský klíč** (jednou, prohlížeč si ho pamatuje;
 uložit i do správce hesel). Bez klíče stránka nic neukáže ani neuloží.
@@ -118,7 +118,7 @@ Které body patří ke které plavbě, určuje termín plavby na webu. Co je mim
 ### Postup jedné plavby
 
 1. OpenSeaMap → plánovač → zakreslit trasu → export **GPX**.
-2. `/tracking/admin` → *Nová plavba* → vyplnit, nahrát GPX, kliknout přístavy → *Uložit*.
+2. `/admin` → *Nová plavba* → vyplnit, nahrát GPX, kliknout přístavy → *Uložit*.
 3. *Kopírovat odkaz* → poslat posádce, rodinám, klientovi.
 4. V mobilu zapnout sledování. Po plavbě vypnout.
 

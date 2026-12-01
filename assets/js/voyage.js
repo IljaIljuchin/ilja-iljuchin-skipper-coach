@@ -1,5 +1,5 @@
 // Voyage pages (/voyages, /voyages/<voyage>) and the voyage overview.
-// One place for the facts: the voyage admin (/tracking/admin). The HTML holds the story
+// One place for the facts: the voyage admin (/admin). The HTML holds the story
 // (objectives, what to expect, legs, conditions, status); this script fills in from the admin,
 // through the voyage's tracking address (data-track), every element with data-field:
 //   title (name), route (stops → … · boat), dates, boat, startfinish,

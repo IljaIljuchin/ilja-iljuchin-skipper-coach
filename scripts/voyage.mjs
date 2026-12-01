@@ -4,7 +4,7 @@
 // (never from this public repository).
 //
 //   node scripts/voyage.mjs ids phone android            identifiers for Traccar Client
-//   node scripts/voyage.mjs admin-key                    key for /tracking/admin
+//   node scripts/voyage.mjs admin-key                    key for /admin
 //   node scripts/voyage.mjs put --slug kastela-gibraltar-2026 --title "Kaštela – Gibraltar" \
 //        --title-cs "Kaštela – Gibraltar" --from 2026-12-01T08:00Z --to 2026-12-20T18:00Z \
 //        --devices phone,android [--delay 60] [--gpx route.gpx] [--mark "Malmö:55.62,12.97"] [--base https://www.iljuchin.com]

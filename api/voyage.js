@@ -1,4 +1,4 @@
-// Voyages (admin only, header Authorization: Bearer <admin key>). Used by /tracking/admin.
+// Voyages (admin only, header Authorization: Bearer <admin key>). Used by /admin.
 //   GET    /api/voyage              list: [{slug, title, titleCs, from, to, delayMin, devices}], plus known devices
 //   GET    /api/voyage?v=<slug>     one voyage with route and marks (for editing)
 //   PUT    /api/voyage              create or update. JSON {slug?, title, titleCs?, from, to, devices[], delayMin?,

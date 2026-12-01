@@ -4,7 +4,7 @@ Plavba má tři části. Trasa a termín se zadávají **jen jednou**, ve správ
 
 | Kde | Co | Kdo to čte |
 |---|---|---|
-| Správa plaveb `/tracking/admin` | **fakta**: název, termín, loď, zařízení, trasa (GPX), zastávky v pořadí plavby, počasí, odkaz na stránku plavby | hero (název, zastávky · loď), informační box, mapa, karta v přehledu, sledování |
+| Správa plaveb `/admin` | **fakta**: název, termín, loď, zařízení, trasa (GPX), zastávky v pořadí plavby, počasí, odkaz na stránku plavby | hero (název, zastávky · loď), informační box, mapa, karta v přehledu, sledování |
 | `voyages/<plavba>.html` + `cs/voyages/<plavba>.html` | **příběh**: cíle, co vás čeká, etapy, očekávané podmínky, posádka, vzdálenost, stav (posádka kompletní / hledám posádku) | veřejnost |
 | karta v `voyages.html` + `cs/voyages.html` | odkaz, jedna věta, stav (název, měsíc a loď doplní správa) | přehled plaveb; po skončení se karta sama přesune do „Proběhlé plavby“ |
 

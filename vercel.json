@@ -47,16 +47,6 @@
       "permanent": false
     },
     {
-      "source": "/runs",
-      "destination": "/voyages",
-      "permanent": true
-    },
-    {
-      "source": "/runs.html",
-      "destination": "/voyages",
-      "permanent": true
-    },
-    {
       "source": "/",
       "has": [
         {
@@ -120,16 +110,6 @@
         }
       ],
       "destination": "https://www.iljuchin.com/cs/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/assets/docs/risk-policy.pdf",
-      "destination": "/assets/docs/safety-policy-en.pdf",
-      "permanent": true
-    },
-    {
-      "source": "/assets/docs/risk-policy-:lang(en|cs).pdf",
-      "destination": "/assets/docs/safety-policy-:lang.pdf",
       "permanent": true
     }
   ],
@@ -199,13 +179,22 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ],
   "rewrites": [
-    {
-      "source": "/tracking/admin",
-      "destination": "/tracking-admin"
-    },
     {
       "source": "/tracking/:voyage",
       "destination": "/tracking"
