@@ -161,6 +161,8 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .admin-link { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--text-s); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #C9D3DF; cursor: pointer; }
 .admin-link:hover { text-decoration-color: var(--ink); }
 .admin-info { cursor: help; font-size: 15px; opacity: .7; }
+.admin-stack { display: grid; gap: 2px; }
+.admin-stack code { font-size: 12px; }
 .admin-msg { min-height: 1.4em; margin: 8px 0; font-size: var(--text-s); }
 .admin-hint { margin: 8px 0 0; font-size: var(--text-s); opacity: .8; }
 .admin-table-wrap { overflow-x: auto; }

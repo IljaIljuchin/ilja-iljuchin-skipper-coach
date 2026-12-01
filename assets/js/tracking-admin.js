@@ -81,6 +81,11 @@
     });
     return tr;
   }
+  function stack(items) {
+    var box = el('div', 'admin-stack');
+    items.forEach(function (i) { if (i) box.appendChild(i); });
+    return box;
+  }
   function actions(items) {
     var box = el('div', 'admin-row');
     items.forEach(function (i) { box.appendChild(i); });
@@ -99,16 +104,20 @@
       document.querySelector('.admin-table-wrap').hidden = !voyages.length;
       voyages.forEach(function (v) {
         var url = location.origin + '/tracking/' + v.slug;
-        var open = el('a', 'admin-link', 'Otevřít');
+        var open = el('a', 'admin-link', 'Sledování');
         open.href = '/tracking/' + v.slug; open.target = '_blank'; open.rel = 'noopener';
         var copyBtn = linkButton('Kopírovat odkaz', function () { copy(url, copyBtn); });
         var wxBtn = v.weather && v.weatherKey ? linkButton('Odkaz s počasím', function () { copy(url + '?w=' + v.weatherKey, wxBtn); }) : null;
         tbody.appendChild(row([
-          v.titleCs || v.title,
+          stack([el('strong', null, v.titleCs || v.title), v.boat ? el('span', 'admin-hint', v.boat) : null]),
           fmt(v.from),
           fmt(v.to),
           status(v),
-          v.devices.map(label).join(', '),
+          stack([el('span', null, v.devices.map(label).join(', ')),
+                 el('span', 'admin-hint', (v.delayMin ? v.delayMin + ' min' : 'bez zpoždění') + ' · počasí ' + (v.weather ? 'ano' : 'ne'))]),
+          stack([el('code', null, v.slug),
+                 v.page ? (function () { var a = el('a', 'admin-link', v.page.replace('/voyages/', '')); a.href = v.page; a.target = '_blank'; a.rel = 'noopener'; return a; })()
+                        : el('span', 'admin-hint', 'stránka plavby nevyplněná')]),
           actions([copyBtn].concat(wxBtn ? [wxBtn] : []).concat([open,
             linkButton('Upravit', function () { edit(v.slug); }),
             linkButton('Smazat', function () {
