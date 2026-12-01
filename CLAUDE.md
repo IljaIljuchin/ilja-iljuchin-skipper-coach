@@ -29,7 +29,7 @@ Personal website of Ilja Iljuchin ("Skipper & Coach"). What is offered and how i
 - `vercel.json` — `cleanUrls` (pages are served as `/coach`, `/skipper`, …; `.html` URLs redirect) and response headers.
 - `sitemap.xml` & `robots.txt` — Search indexing metadata. The voyage pages are `noindex` and left out of the sitemap until Voyages is published.
 
-**URLs & links:** internal links, canonical, `og:url`, and sitemap use clean paths without `.html` (`/coach`, `https://www.iljuchin.com/coach`). Because of that, preview locally through a server (e.g. `npx serve .`), not by opening files directly. "Book a call" links go to `https://cal.com/ilja-iljuchin/quick-chat-30-min`.
+**URLs & links:** internal links, canonical, `og:url`, and sitemap use clean paths without `.html` (`/coach`, `https://www.iljuchin.com/coach`). Because of that, preview locally through a server (e.g. `npx serve .`), not by opening files directly. "Book a call" links go to one cal.com event type per page, so bookings show where they came from: Home `cal.com/ilja-iljuchin/quick-chat-30-min`, Coach `/coaching-intro`, Programs `/leadership-at-sea`, Skipper `/skipper-call` (EN and CZ).
 
 ## Page Structure
 Every page follows the same skeleton; keep it identical across pages.

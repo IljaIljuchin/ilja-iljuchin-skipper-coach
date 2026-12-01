@@ -70,7 +70,7 @@ test('FAQ structured data matches the visible questions', async ({ page }) => {
 
 test('booking and form links point to cal.com and Tally', async ({ page }) => {
   await open(page, '/coach');
-  await expect(page.locator('a.cta').first()).toHaveAttribute('href', /cal\.com\/ilja-iljuchin\/quick-chat-30-min/);
+  await expect(page.locator('a.cta').first()).toHaveAttribute('href', /cal\.com\/ilja-iljuchin\/coaching-intro/);
   await expect(page.locator('a[href*="tally.so/r/"]').first()).toBeVisible();
   await open(page, '/programs');
   await expect(page.locator('a[href*="tally.so/r/"]')).toHaveCount(1);
