@@ -716,7 +716,7 @@ footer a:hover { color: var(--accent); }
   .content { padding: 36px 0; }
   .qual-grid { grid-template-columns: 1fr; gap: 16px; }
   /* A QR code can't be scanned from the phone showing it; keep only the vCard button. */
-  .bridge-side .qr-row { display: none; }
+  .bridge-side .qr-row, .bridge-side h3 { display: none; }
   .bridge-alt { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .bridge-alt dd + dt { margin-top: 10px; }
 }

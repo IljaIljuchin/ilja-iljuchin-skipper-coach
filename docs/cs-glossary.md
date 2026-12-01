@@ -18,7 +18,7 @@ Keep terms consistent across all Czech pages. Proposals only; confirm before tra
 | Crew Brief | Crew Brief | keep English, explain once |
 | Passage plan | plán plavby | |
 | Follow the journey | Sledujte cestu | |
-| (contact card, no heading) | (kontaktní karta, bez nadpisu) | heading removed 2026-11-30 |
+| Prefer to reach me directly? | Raději napřímo? | hidden on phones (only the vCard button) |
 | Save my contact | Uložit kontakt | |
 | Reading & Learning | Četba a vzdělávání | |
 | coaching session | sezení | one coaching meeting; „rozhovor“ only for the nature of coaching (a structured conversation) |
