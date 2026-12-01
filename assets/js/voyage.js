@@ -55,7 +55,10 @@
   Array.prototype.forEach.call(document.querySelectorAll('a[data-form]'), function (a) {
     var form = FORMS[a.getAttribute('data-form')];
     if (!form) return;
-    var extra = a.getAttribute('data-ask') ? '&ask=' + a.getAttribute('data-ask') : '';
+    // Tally preselects a choice only when the URL value equals the option text exactly.
+    var ASK = { join: { en: 'Join the crew', cs: 'Přihlásit se' }, price: { en: 'Know the price', cs: 'Zjistit cenu' } };
+    var ask = ASK[a.getAttribute('data-ask')];
+    var extra = ask ? '&ask=' + encodeURIComponent(ask[cs ? 'cs' : 'en']) : '';
     a.href = 'https://tally.so/r/' + form[cs ? 'cs' : 'en'] + '?voyage=' + encodeURIComponent(a.getAttribute('data-voyage') || '') + extra;
   });
 
