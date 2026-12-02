@@ -241,8 +241,8 @@ Na moři od roku 2017: offshore plavby a závody na Jadranu a Baltu, od roku 201
 
 Úvodní 30minutová konzultace zdarma: zjistíme, jestli se program na moři hodí pro vás nebo váš tým.
 
-- Domluvit konzultaci: cal.com/ilja-iljuchin/quick-chat-30-min
-- Odeslat poptávku: tally.so/r/6DNWao
+- Domluvit konzultaci: cal.com/ilja-iljuchin/leadership-at-sea
+- Odeslat poptávku: tally.so/r/6DNWao?programme=leadership-at-sea
 - QR kód na kontakt (`contact.svg`)
 
 Ilja Iljuchin · ilja@iljuchin.com · www.iljuchin.com/cs/programs
