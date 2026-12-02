@@ -55,7 +55,7 @@ Prvky s `data-field="…"` (název, zastávky · loď, termín, loď, start a c�
 ### Krok 3 – Karty v přehledu (EN + CZ)
 1. Obsah `card-en.html` vložit do `voyages.html` dovnitř `<div class="voyage-cards" id="planned-list">`, před jeho `</div>`.
 2. Obsah `card-cs.html` vložit do `cs/voyages.html` na stejné místo.
-3. V obou nahradit `__VOYAGE_ID__`, `__PAGE__` a ✏️ (stav, jedna věta).
+3. V obou nahradit `__VOYAGE_ID__`, `__PAGE__` a ✏️ (jedna věta, vzdálenost, stav posádky: *complete* / *kompletní* nebo např. *2 places free* / *2 volná místa*). Měsíc a loď doplní admin. Karty řaďte podle data.
 
 ### Krok 4 – Admin
 `/admin` → plavba → **Edit** → *Voyage page* = `/voyages/scotland-faroes-2028` → Save. (Sledování pak ukáže „O plavbě“.)
