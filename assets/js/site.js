@@ -71,4 +71,26 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   });
+  // Phones: long card lists show the first cards and a "Show more" button (data-show-more="2").
+  // Desktop always shows every card; without JavaScript everything stays visible.
+  document.querySelectorAll('[data-show-more]').forEach(function (grid) {
+    var keep = parseInt(grid.getAttribute('data-show-more'), 10) || 2;
+    var hidden = grid.children.length - keep;
+    if (hidden < 1) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'read-more show-more';
+    var more = (locale === 'cs-CZ' ? 'Zobrazit další (' : 'Show more (') + hidden + ')';
+    var less = locale === 'cs-CZ' ? 'Zobrazit méně' : 'Show less';
+    btn.textContent = more;
+    btn.setAttribute('aria-expanded', 'false');
+    grid.after(btn);
+    grid.classList.add('is-collapsed');
+    btn.addEventListener('click', function () {
+      var open = grid.classList.toggle('is-collapsed') === false;
+      btn.textContent = open ? less : more;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open) grid.scrollIntoView({ block: 'start' });
+    });
+  });
 })();

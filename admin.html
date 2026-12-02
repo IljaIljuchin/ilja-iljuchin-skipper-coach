@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="cs">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ilja Iljuchin — Správa plaveb</title>
-<meta name="description" content="Správa plaveb pro sledování polohy lodi.">
+<title>Ilja Iljuchin — Voyage admin</title>
+<meta name="description" content="Voyage admin for boat tracking.">
 <meta name="author" content="Ilja Iljuchin">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#FFFFFF">
@@ -16,150 +16,148 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ilja Iljuchin">
-<meta property="og:title" content="Ilja Iljuchin — Správa plaveb">
-<meta property="og:description" content="Správa plaveb pro sledování polohy lodi.">
+<meta property="og:title" content="Ilja Iljuchin — Voyage admin">
+<meta property="og:description" content="Voyage admin for boat tracking.">
 <meta property="og:url" content="https://www.iljuchin.com/admin">
-<meta property="og:locale" content="cs_CZ">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://www.iljuchin.com/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Dva členové posádky na palubě plachetnice při západu slunce">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ilja Iljuchin — Správa plaveb">
-<meta name="twitter:description" content="Správa plaveb pro sledování polohy lodi.">
+<meta name="twitter:title" content="Ilja Iljuchin — Voyage admin">
+<meta name="twitter:description" content="Voyage admin for boat tracking.">
 <meta name="twitter:image" content="https://www.iljuchin.com/assets/img/og-image.jpg">
 <meta name="twitter:image:alt" content="Dva členové posádky na palubě plachetnice při západu slunce">
 
 <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="/assets/css/theme.css?v=20261201111911">
+<link rel="stylesheet" href="/assets/css/theme.css?v=20261202010152">
 </head>
 <body>
-<a class="skip-link" href="#main">Přejít na obsah</a>
+<a class="skip-link" href="#main">Skip to content</a>
 <main id="main">
 
 <section class="hero hero-admin">
   <div class="wrap">
-    <nav class="site-nav" aria-label="Hlavní navigace">
-      <a href="/cs">Úvod</a>
-      <a href="/cs/coach">Kouč</a>
-      <a href="/cs/programs">Programy</a>
-      <a href="/cs/skipper">Skipper</a>
-      <a href="/cs/about">O mně</a>
-      <a class="lang-switch" href="/" lang="en" hreflang="en" aria-label="English"><img src="/assets/img/flags/flag-en.svg" width="22" height="22" alt=""></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/coach">Coach</a>
+      <a href="/programs">Programs</a>
+      <a href="/skipper">Skipper</a>
+      <a href="/about">About</a>
     </nav>
     <div class="hero-copy">
-      <h1>Ilja Iljuchin <span class="role">Správa plaveb</span></h1>
+      <h1>Ilja Iljuchin <span class="role">Voyage admin</span></h1>
     </div>
   </div>
 </section>
 
 <section class="wrap subpage-section track-admin" aria-labelledby="admin-title">
   <div id="admin-login" hidden>
-    <h2 id="admin-title">Přihlášení</h2>
+    <h2 id="admin-title">Log in</h2>
     <form id="login-form" class="admin-form" method="post" action="/admin">
-      <label for="admin-user">Uživatel</label>
+      <label for="admin-user">User</label>
       <input id="admin-user" name="username" type="text" autocomplete="username" value="admin" readonly>
-      <label for="admin-key">Správcovský klíč</label>
+      <label for="admin-key">Admin key</label>
       <input id="admin-key" name="password" type="password" autocomplete="current-password" required>
-      <p class="admin-hint">Prohlížeč si klíč zapamatuje, příště už ho zadávat nemusíte.</p>
-      <button class="admin-primary" type="submit">Přihlásit</button>
+      <p class="admin-hint">Your browser remembers the key, so you only enter it once.</p>
+      <button class="admin-primary" type="submit">Log in</button>
       <p id="login-msg" class="admin-msg" role="alert"></p>
     </form>
   </div>
 
   <div id="admin-app" hidden>
     <div class="admin-head">
-      <h2>Plavby</h2>
-      <button id="new-voyage" class="admin-primary" type="button">Nová plavba</button>
+      <h2>Voyages</h2>
+      <button id="new-voyage" class="admin-primary" type="button">New voyage</button>
     </div>
     <p id="list-msg" class="admin-msg" role="status"></p>
     <div class="admin-table-wrap">
       <table class="admin-list">
-        <thead><tr><th scope="col">Plavba</th><th scope="col">Od</th><th scope="col">Do</th><th scope="col">Stav</th><th scope="col">Zařízení · zpoždění · počasí</th><th scope="col">ID plavby (<code>__VOYAGE_ID__</code>) · adresa stránky (<code>__PAGE__</code>)</th><th scope="col"><span class="visually-hidden">Akce</span></th></tr></thead>
+        <thead><tr><th scope="col">Voyage</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Status</th><th scope="col">Device · delay · weather</th><th scope="col">Voyage ID (<code>__VOYAGE_ID__</code>) · page address (<code>__PAGE__</code>)</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
         <tbody id="voyage-list"></tbody>
       </table>
     </div>
 
     <form id="voyage-form" class="admin-form admin-voyage" hidden>
-      <h2 id="form-title">Nová plavba</h2>
+      <h2 id="form-title">New voyage</h2>
       <div class="admin-grid">
-        <div><label for="f-title">Název</label><input id="f-title" type="text" required maxlength="120" placeholder="Baltic Seal Voyage 2027"></div>
-        <div><label for="f-boat">Loď</label><input id="f-boat" type="text" maxlength="60" placeholder="Dehler 38 SQ"></div>
-        <div><label for="f-from">Začátek</label><input id="f-from" type="datetime-local" required></div>
-        <div><label for="f-to">Konec</label><input id="f-to" type="datetime-local" required></div>
-        <div><label for="f-device">Zařízení</label><select id="f-device" required></select></div>
-        <div><label for="f-page">Stránka plavby (nepovinné)</label><input id="f-page" type="text" maxlength="90" placeholder="/voyages/baltic-seal-2027" pattern="/voyages/[a-z0-9-]+"></div>
-        <div><label for="f-delay">Zpoždění zobrazení (min)</label><input id="f-delay" type="number" min="0" max="1440" step="5" value="60" required></div>
-        <div class="admin-wide admin-check"><label class="admin-check-label"><input id="f-weather" type="checkbox"> Zobrazit počasí u lodi</label><p class="admin-hint">Vidí ho jen ten, kdo má odkaz s počasím. Běžný odkaz počasí neukáže.</p></div>
+        <div><label for="f-title">Name</label><input id="f-title" type="text" required maxlength="120" placeholder="Baltic Seal Voyage 2027"></div>
+        <div><label for="f-boat">Boat</label><input id="f-boat" type="text" maxlength="60" placeholder="Dehler 38 SQ"></div>
+        <div><label for="f-from">Start</label><input id="f-from" type="datetime-local" required></div>
+        <div><label for="f-to">End</label><input id="f-to" type="datetime-local" required></div>
+        <div><label for="f-device">Device</label><select id="f-device" required></select></div>
+        <div><label for="f-page">Voyage page (optional)</label><input id="f-page" type="text" maxlength="90" placeholder="/voyages/baltic-seal-2027" pattern="/voyages/[a-z0-9-]+"></div>
+        <div><label for="f-delay">Display delay (min)</label><input id="f-delay" type="number" min="0" max="1440" step="5" value="60" required></div>
+        <div class="admin-wide admin-check"><label class="admin-check-label"><input id="f-weather" type="checkbox"> Show weather on the map</label><p class="admin-hint">Only people with the weather link see it. The normal link never shows weather.</p></div>
       </div>
-      <label for="f-gpx">Plánovaná trasa (GPX z OpenSeaMap)</label>
+      <label for="f-gpx">Planned route (GPX from OpenSeaMap)</label>
       <input id="f-gpx" type="file" accept=".gpx,application/gpx+xml">
       <p id="gpx-msg" class="admin-hint"></p>
-      <p class="admin-hint">Přístavy a body s názvem: klikněte do mapy a napište název.</p>
+      <p class="admin-hint">Ports and named stops: click the map and type the name.</p>
       <div id="admin-map" class="track-map"></div>
       <ul id="f-marks" class="admin-marks"></ul>
       <div class="admin-actions">
-        <button class="admin-primary" type="submit">Uložit</button>
-        <button id="cancel-form" class="admin-link" type="button">Zrušit</button>
+        <button class="admin-primary" type="submit">Save</button>
+        <button id="cancel-form" class="admin-link" type="button">Cancel</button>
       </div>
       <p id="form-msg" class="admin-msg" role="status"></p>
     </form>
 
-    <h2 class="admin-section">Zařízení</h2>
-    <p class="admin-hint">Identifikátor zadejte v Traccar Clientu do pole Device identifier. Je pevný, nemění se. Server URL je vždy https://www.iljuchin.com/api/track.</p>
+    <h2 class="admin-section">Devices</h2>
+    <p class="admin-hint">Enter the identifier in Traccar Client under Device identifier. It is fixed and never changes. The server URL is always https://www.iljuchin.com/api/track.</p>
     <table class="admin-list">
-      <thead><tr><th scope="col">Název</th><th scope="col">Identifikátor pro Traccar</th><th scope="col"><span class="visually-hidden">Akce</span></th></tr></thead>
+      <thead><tr><th scope="col">Name</th><th scope="col">Traccar identifier</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
       <tbody id="device-list"></tbody>
     </table>
     <form id="device-form" class="admin-form admin-inline">
-      <label for="d-name">Přidat zařízení</label>
-      <input id="d-name" type="text" required maxlength="40" placeholder="např. Ilja-iPhone">
-      <button class="admin-primary" type="submit">Přidat</button>
+      <label for="d-name">Add a device</label>
+      <input id="d-name" type="text" required maxlength="40" placeholder="e.g. Ilja-iPhone">
+      <button class="admin-primary" type="submit">Add</button>
       <p id="device-msg" class="admin-msg" role="status"></p>
     </form>
 
     <details class="admin-help">
-      <summary>Jak na novou plavbu</summary>
+      <summary>How to track a new voyage</summary>
       <ol>
-        <li>Na map.openseamap.org zakreslete trasu a exportujte ji jako GPX.</li>
-        <li>Nová plavba: vyplňte název a termín, vyberte zařízení, nahrajte GPX a kliknutím do mapy přidejte přístavy. Uložte.</li>
-        <li>V seznamu klikněte na Kopírovat odkaz a pošlete ho posádce a blízkým.</li>
-        <li>V Traccar Clientu před vyplutím zapněte Continuous tracking, po plavbě vypněte.</li>
+        <li>Draw the route at map.openseamap.org and export it as GPX.</li>
+        <li><strong>New voyage:</strong> fill in the name and dates, pick the device, upload the GPX and click the map to add the ports. Save.</li>
+        <li>In the list, click <em>Copy link</em> and send it to the crew and family.</li>
+        <li>In Traccar Client, switch on Continuous tracking before you sail and off after the voyage.</li>
       </ol>
-      <p>Poloha se zobrazuje jen v termínu plavby a se zadaným zpožděním. Body polohy se po 12 měsících samy smažou.</p>
+      <p>Positions are shown only during the voyage dates and with the set delay. Positions delete themselves after 12 months.</p>
     </details>
     <details class="admin-help admin-help-wide">
-      <summary>Jak na stránku plavby na webu</summary>
-      <p><strong>Pravidlo:</strong> fakta (název, termín, loď, trasa, zastávky) jsou jen tady v adminu, texty jen v HTML. Nic nezadávejte dvakrát.</p>
+      <summary>How to add the voyage page on the website</summary>
+      <p><strong>Rule:</strong> facts (name, dates, boat, route, stops) live only here in the admin, texts only in the HTML. Never enter anything twice.</p>
       <table class="admin-list admin-map-table">
-        <thead><tr><th scope="col">Proměnná</th><th scope="col">Co to je</th><th scope="col">Odkud</th><th scope="col">Příklad</th></tr></thead>
+        <thead><tr><th scope="col">Variable</th><th scope="col">What it is</th><th scope="col">Where from</th><th scope="col">Example</th></tr></thead>
         <tbody>
-          <tr><td><code>__VOYAGE_ID__</code></td><td>ID plavby (s náhodnou koncovkou)</td><td>tady: <em>Kopírovat odkaz</em> → část za <code>/tracking/</code></td><td><code>scotland-faroes-2028-9065cd</code></td></tr>
-          <tr><td><code>__PAGE__</code></td><td>krátká adresa stránky</td><td>vymyslíte sami</td><td><code>scotland-faroes-2028</code></td></tr>
+          <tr><td><code>__VOYAGE_ID__</code></td><td>voyage ID (with a random ending)</td><td>here: <em>Copy link</em> → the part after <code>/tracking/</code></td><td><code>scotland-faroes-2028-9065cd</code></td></tr>
+          <tr><td><code>__PAGE__</code></td><td>short page address</td><td>you choose it</td><td><code>scotland-faroes-2028</code></td></tr>
         </tbody>
       </table>
       <ol class="admin-steps">
-        <li><span class="admin-step-tag">Admin</span> <strong>Nová plavba:</strong> název, termín, loď, zařízení, GPX, zastávky <em>v pořadí plavby</em>. Uložit a zkopírovat <var>__VOYAGE_ID__</var>.</li>
-        <li><span class="admin-step-tag">HTML</span> <strong>Dvě stránky:</strong> <code>docs/voyage-templates/voyage-en.html</code> → <code>voyages/__PAGE__.html</code> a <code>docs/voyage-templates/voyage-cs.html</code> → <code>cs/voyages/__PAGE__.html</code>. V obou Najít a nahradit <code>__VOYAGE_ID__</code> a <code>__PAGE__</code>, pak přepsat vše s ✏️. Prvky <code>data-field</code> a ⛔ neměnit.</li>
-        <li><span class="admin-step-tag">HTML</span> <strong>Dvě karty:</strong> obsah <code>card-en.html</code> do <code>voyages.html</code>, <code>card-cs.html</code> do <code>cs/voyages.html</code> (do <code>id="planned-list"</code>). Nahradit proměnné a ✏️.</li>
-        <li><span class="admin-step-tag">Admin</span> <strong>Upravit plavbu:</strong> <em>Stránka plavby</em> = <code>/voyages/__PAGE__</code>.</li>
-        <li><span class="admin-step-tag">Git</span> <code>python3 scripts/check_voyages.py</code> (musí napsat OK) → <code>git commit</code> → <code>git push origin dev</code> → náhled → <code>git push origin dev:main</code>.</li>
+        <li><span class="admin-step-tag">Admin</span> <strong>New voyage:</strong> name, dates, boat, device, GPX, stops <em>in voyage order</em>. Save and copy the <var>__VOYAGE_ID__</var>.</li>
+        <li><span class="admin-step-tag">HTML</span> <strong>Two pages:</strong> <code>docs/voyage-templates/voyage-en.html</code> → <code>voyages/__PAGE__.html</code> and <code>docs/voyage-templates/voyage-cs.html</code> → <code>cs/voyages/__PAGE__.html</code>. In both, Find and Replace <code>__VOYAGE_ID__</code> and <code>__PAGE__</code>, then rewrite everything marked ✏️. Leave <code>data-field</code> elements and ⛔ alone.</li>
+        <li><span class="admin-step-tag">HTML</span> <strong>Two cards:</strong> paste <code>card-en.html</code> into <code>voyages.html</code> and <code>card-cs.html</code> into <code>cs/voyages.html</code> (inside <code>id="planned-list"</code>). Replace the variables and ✏️.</li>
+        <li><span class="admin-step-tag">Admin</span> <strong>Edit voyage:</strong> <em>Voyage page</em> = <code>/voyages/__PAGE__</code>.</li>
+        <li><span class="admin-step-tag">Git</span> <code>python3 scripts/check_voyages.py</code> (must say OK) → <code>git commit</code> → <code>git push origin dev</code> → preview → <code>git push origin dev:main</code>.</li>
       </ol>
-      <p>Na zapomenutou českou stránku, kartu nebo špatné <code>data-track</code> upozorní kontrola při commitu i na GitHubu. Podrobný návod s kontrolním seznamem: <code>docs/voyages-howto.md</code>.</p>
+      <p>A missing Czech page, missing card or wrong <code>data-track</code> is caught by the check on commit and on GitHub. Step-by-step guide with a checklist: <code>docs/voyages-howto.md</code>.</p>
     </details>
-    <p><button id="logout" class="admin-link" type="button">Odhlásit</button></p>
+    <p><button id="logout" class="admin-link" type="button">Log out</button></p>
   </div>
 </section>
 
 </main>
 <footer class="wrap">
-  <span>&copy; <span data-year>2026</span> Ing. Ilja Iljuchin · Skipper &amp; Coach · IČO 88162541 · <a href="/cs/privacy">Ochrana osobních údajů</a></span>
-  <span>Aktualizováno: <time class="last-updated" datetime="2026-12-01T10:30:08Z">1 December 2026</time></span>
+  <span>&copy; <span data-year>2026</span> Ing. Ilja Iljuchin · Skipper &amp; Coach · IČO 88162541 · <a href="/privacy">Privacy</a></span>
+  <span>Last updated: <time class="last-updated" datetime="2026-12-02T01:01:52Z">2 December 2026</time></span>
 </footer>
 <script src="/assets/vendor/leaflet/leaflet.js" defer></script>
 <script src="/assets/js/tracking-admin.js" defer></script>
-<script src="/assets/js/site.js?v=20261201111911" defer></script>
+<script src="/assets/js/site.js?v=20261202010152" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31d93321d2084221b8469917cc4ae066"}'></script>
 </body>
 </html>

@@ -1,5 +1,7 @@
 # Nová plavba – krok za krokem
 
+Admin (`/admin`) je v angličtině; názvy polí a tlačítek níže jsou proto anglicky.
+
 Fakta jsou **jen v adminu** (`/admin`), texty jsou **jen v HTML**. Nic se nezadává dvakrát.
 
 ```
@@ -7,7 +9,7 @@ ADMIN (/admin)                      HTML v repozitáři
 ─────────────────────────────       ─────────────────────────────────────────────
 Název, termín, loď, zařízení,       voyages/<PAGE>.html        ← EN stránka (texty)
 trasa GPX, zastávky, počasí,        cs/voyages/<PAGE>.html     ← CZ stránka (texty)
-Stránka plavby                      voyages.html               ← EN karta v přehledu
+Voyage page                         voyages.html               ← EN karta v přehledu
         │                           cs/voyages.html            ← CZ karta v přehledu
         └──── VOYAGE_ID ───────────►  data-track="<VOYAGE_ID>"  (ve všech 4 souborech)
 ```
@@ -16,7 +18,7 @@ Stránka plavby                      voyages.html               ← EN karta v p
 
 | Proměnná | Co to je | Odkud ji vezmete | Příklad |
 |---|---|---|---|
-| `__VOYAGE_ID__` | ID plavby v adminu (s náhodnou koncovkou) | `/admin` → *Kopírovat odkaz* → část za `/tracking/` | `scotland-faroes-2028-9065cd` |
+| `__VOYAGE_ID__` | ID plavby v adminu (s náhodnou koncovkou) | `/admin` → *Copy link* → část za `/tracking/` | `scotland-faroes-2028-9065cd` |
 | `__PAGE__` | krátká adresa stránky, kterou si vymyslíte | sami, malá písmena, čísla, pomlčky | `scotland-faroes-2028` |
 
 ⚠️ Nejčastější chyba: do `data-track` patří **`__VOYAGE_ID__`** (s koncovkou), ne `__PAGE__`.
@@ -36,11 +38,11 @@ Prvky s `data-field="…"` (název, zastávky · loď, termín, loď, start a c�
 ## Postup
 
 ### Krok 1 – Admin
-1. `/admin` → **Nová plavba**.
-2. Vyplnit: *Název* (např. `Scotland & Faroes 2028`), *Začátek*, *Konec*, *Loď*, *Zařízení*.
+1. `/admin` → **New voyage**.
+2. Vyplnit: *Name* (např. `Scotland & Faroes 2028`), *Start*, *End*, *Boat*, *Device*.
 3. Nahrát GPX z OpenSeaMap; kliknutím do mapy přidat zastávky **v pořadí plavby** (start → … → cíl).
-4. *Počasí u lodi* jen pokud chcete odkaz s počasím. **Uložit.**
-5. V seznamu *Kopírovat odkaz* → z `https://www.iljuchin.com/tracking/scotland-faroes-2028-9065cd` si poznamenejte `__VOYAGE_ID__` = `scotland-faroes-2028-9065cd`.
+4. *Show weather on the map* jen pokud chcete odkaz s počasím. **Save.**
+5. V seznamu *Copy link* → z `https://www.iljuchin.com/tracking/scotland-faroes-2028-9065cd` si poznamenejte `__VOYAGE_ID__` = `scotland-faroes-2028-9065cd`.
 
 ### Krok 2 – Stránky plavby (EN + CZ)
 1. Zvolte `__PAGE__`, např. `scotland-faroes-2028`.
@@ -56,7 +58,7 @@ Prvky s `data-field="…"` (název, zastávky · loď, termín, loď, start a c�
 3. V obou nahradit `__VOYAGE_ID__`, `__PAGE__` a ✏️ (stav, jedna věta).
 
 ### Krok 4 – Admin
-`/admin` → plavba → **Upravit** → *Stránka plavby* = `/voyages/scotland-faroes-2028` → Uložit. (Sledování pak ukáže „O plavbě“.)
+`/admin` → plavba → **Edit** → *Voyage page* = `/voyages/scotland-faroes-2028` → Save. (Sledování pak ukáže „O plavbě“.)
 
 ### Krok 5 – Kontrola a nasazení
 ```
@@ -73,7 +75,7 @@ Zkontrolovat náhled na Vercelu (EN i CZ stránka, přehled), pak nasazení: `gi
 - [ ] Karta v `voyages.html` **a** `cs/voyages.html`
 - [ ] Všude `data-track="__VOYAGE_ID__"` (s koncovkou z adminu)
 - [ ] Žádné `✏️`, `__VOYAGE_ID__`, `__PAGE__`; soubor začíná `<!doctype html>`
-- [ ] Admin: *Stránka plavby* vyplněná
+- [ ] Admin: *Voyage page* vyplněná
 - [ ] `python3 scripts/check_voyages.py` → OK
 
 Kontrola `scripts/check_voyages.py` hlídá body 2–5 automaticky (při commitu i na GitHubu, krok „Voyage pages“).

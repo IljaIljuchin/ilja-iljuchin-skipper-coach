@@ -1,4 +1,4 @@
-// Voyage admin (/admin, Czech only, for the owner). Talks to /api/voyage with the
+// Voyage admin (/admin, English only, for the owner). Talks to /api/voyage with the
 // admin key kept in this browser (localStorage). Voyages: name, time window, delay, one device,
 // planned route from a GPX file and named marks. Devices: list with Traccar identifiers, add, remove.
 (function () {
@@ -9,7 +9,7 @@
   var ink = css.getPropertyValue('--ink').trim() || '#234B78';
   var red = css.getPropertyValue('--action-text').trim() || '#B24A3E';
   var state = { slug: null, route: [], marks: [], map: null, layers: null, devices: [], weatherKey: null };
-  var LABELS = { phone: 'Mobil', android: 'Záložní Android' };
+  var LABELS = { phone: 'Phone', android: 'Backup Android' };
   var label = function (name) {
     var d = state.devices.filter(function (x) { return x.name === name; })[0];
     return (d && d.label) || LABELS[name] || name;
@@ -24,7 +24,7 @@
       headers: { Authorization: 'Bearer ' + key(), 'Content-Type': 'application/json' },
       body: body ? JSON.stringify(body) : undefined,
     }).then(function (r) {
-      if (r.status === 401) { setKey(''); showLogin('Klíč nesedí. Zadejte ho prosím znovu.'); throw new Error('401'); }
+      if (r.status === 401) { setKey(''); showLogin('Wrong key. Please enter it again.'); throw new Error('401'); }
       if (!r.ok) return r.text().then(function (t) { throw new Error(t || r.status); });
       return r.json();
     });
@@ -43,9 +43,9 @@
     return b;
   }
   function copy(text, btn) {
-    var done = function () { var t = btn.textContent; btn.textContent = 'Zkopírováno'; setTimeout(function () { btn.textContent = t; }, 1500); };
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { window.prompt('Zkopírujte:', text); });
-    else window.prompt('Zkopírujte:', text);
+    var done = function () { var t = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = t; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copy:', text); });
+    else window.prompt('Copy:', text);
   }
 
   // ---------- Login ----------
@@ -60,17 +60,17 @@
     setKey($('admin-key').value.trim());
     loadList();
   });
-  $('logout').addEventListener('click', function () { setKey(''); showLogin('Odhlášeno.'); });
+  $('logout').addEventListener('click', function () { setKey(''); showLogin('Logged out.'); });
 
   // ---------- Lists ----------
   function fmt(iso) {
-    return new Intl.DateTimeFormat('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+    return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
   }
   function status(v) {
     var now = Date.now();
-    if (now < Date.parse(v.from)) return 'připravená';
-    if (now <= Date.parse(v.to)) return 'probíhá';
-    return 'skončená';
+    if (now < Date.parse(v.from)) return 'planned';
+    if (now <= Date.parse(v.to)) return 'underway';
+    return 'finished';
   }
   function row(cells) {
     var tr = el('tr');
@@ -100,34 +100,34 @@
       var voyages = data.voyages.filter(function (v) { return v.slug !== 'ci-test'; });
       var tbody = $('voyage-list');
       tbody.textContent = '';
-      if (!voyages.length) $('list-msg').textContent = 'Zatím žádná plavba.';
+      if (!voyages.length) $('list-msg').textContent = 'No voyages yet.';
       document.querySelector('.admin-table-wrap').hidden = !voyages.length;
       voyages.forEach(function (v) {
         var url = location.origin + '/tracking/' + v.slug;
-        var open = el('a', 'admin-link', 'Sledování');
+        var open = el('a', 'admin-link', 'Tracking');
         open.href = '/tracking/' + v.slug; open.target = '_blank'; open.rel = 'noopener';
-        var copyBtn = linkButton('Kopírovat odkaz', function () { copy(url, copyBtn); });
-        var wxBtn = v.weather && v.weatherKey ? linkButton('Odkaz s počasím', function () { copy(url + '?w=' + v.weatherKey, wxBtn); }) : null;
+        var copyBtn = linkButton('Copy link', function () { copy(url, copyBtn); });
+        var wxBtn = v.weather && v.weatherKey ? linkButton('Weather link', function () { copy(url + '?w=' + v.weatherKey, wxBtn); }) : null;
         tbody.appendChild(row([
-          stack([el('strong', null, v.titleCs || v.title), v.boat ? el('span', 'admin-hint', v.boat) : null]),
+          stack([el('strong', null, v.title || v.titleCs), v.boat ? el('span', 'admin-hint', v.boat) : null]),
           fmt(v.from),
           fmt(v.to),
           status(v),
           stack([el('span', null, v.devices.map(label).join(', ')),
-                 el('span', 'admin-hint', (v.delayMin ? v.delayMin + ' min' : 'bez zpoždění') + ' · počasí ' + (v.weather ? 'ano' : 'ne'))]),
+                 el('span', 'admin-hint', (v.delayMin ? v.delayMin + ' min' : 'no delay') + ' · weather ' + (v.weather ? 'on' : 'off'))]),
           stack([el('code', null, v.slug),
                  v.page ? (function () { var a = el('a', 'admin-link', v.page.replace('/voyages/', '')); a.href = v.page; a.target = '_blank'; a.rel = 'noopener'; return a; })()
-                        : el('span', 'admin-hint', 'stránka plavby nevyplněná')]),
+                        : el('span', 'admin-hint', 'no voyage page set')]),
           actions([copyBtn].concat(wxBtn ? [wxBtn] : []).concat([open,
-            linkButton('Upravit', function () { edit(v.slug); }),
-            linkButton('Smazat', function () {
-              if (!window.confirm('Smazat plavbu „' + (v.titleCs || v.title) + '“? Odkaz přestane fungovat.')) return;
+            linkButton('Edit', function () { edit(v.slug); }),
+            linkButton('Delete', function () {
+              if (!window.confirm('Delete the voyage "' + (v.title || v.titleCs) + '"? Its link will stop working.')) return;
               api('DELETE', '?v=' + encodeURIComponent(v.slug)).then(loadList);
             })])),
         ]));
       });
       renderDevices();
-    }).catch(function (e) { if (e.message !== '401') $('list-msg').textContent = 'Chyba: ' + e.message; });
+    }).catch(function (e) { if (e.message !== '401') $('list-msg').textContent = 'Error: ' + e.message; });
   }
 
   function renderDevices() {
@@ -135,17 +135,17 @@
     tbody.textContent = '';
     state.devices.forEach(function (d) {
       var code = el('code', null, d.id);
-      var copyBtn = linkButton('Kopírovat', function () { copy(d.id, copyBtn); });
+      var copyBtn = linkButton('Copy', function () { copy(d.id, copyBtn); });
       var items = [copyBtn];
       if (d.voyages && d.voyages.length) {
         var note = el('span', 'admin-info', 'ⓘ');
-        note.title = 'Nejde odebrat, používá ho: ' + d.voyages.join(', ');
+        note.title = 'Cannot be removed, used by: ' + d.voyages.join(', ');
         note.setAttribute('aria-label', note.title);
         note.tabIndex = 0;
         items.push(note);
       } else {
-        items.push(linkButton('Odebrat', function () {
-          if (!window.confirm('Odebrat zařízení „' + label(d.name) + '“?')) return;
+        items.push(linkButton('Remove', function () {
+          if (!window.confirm('Remove the device "' + label(d.name) + '"?')) return;
           api('DELETE', '?device=' + encodeURIComponent(d.name)).then(loadList)
             .catch(function (err) { if (err.message !== '401') $('device-msg').textContent = err.message; });
         }));
@@ -158,9 +158,9 @@
     var name = $('d-name').value.trim();
     api('POST', '?device=' + encodeURIComponent(name)).then(function (d) {
       $('d-name').value = '';
-      $('device-msg').textContent = 'Přidáno: ' + d.label + ', identifikátor ' + d.id;
+      $('device-msg').textContent = 'Added: ' + d.label + ', identifier ' + d.id;
       loadList();
-    }).catch(function (err) { if (err.message !== '401') $('device-msg').textContent = 'Chyba: ' + err.message; });
+    }).catch(function (err) { if (err.message !== '401') $('device-msg').textContent = 'Error: ' + err.message; });
   });
 
   // ---------- Voyage form ----------
@@ -188,7 +188,7 @@
     state.layers = L.layerGroup().addTo(state.map);
     state.map.setView([55, 12], 5);
     state.map.on('click', function (e) {
-      var name = window.prompt('Název místa (např. Flensburg, Malmö):');
+      var name = window.prompt('Place name (e.g. Flensburg, Malmö):');
       if (!name) return;
       state.marks.push({ name: name.trim().slice(0, 60), lat: +e.latlng.lat.toFixed(5), lon: +e.latlng.lng.toFixed(5) });
       draw(false);
@@ -205,7 +205,7 @@
         .bindTooltip(m.name, { permanent: true, direction: 'top', className: 'track-label' }).addTo(state.layers);
       bounds.push([m.lat, m.lon]);
       var li = el('li', null, m.name + ' ');
-      li.appendChild(linkButton('Odebrat', function () { state.marks.splice(i, 1); draw(false); }));
+      li.appendChild(linkButton('Remove', function () { state.marks.splice(i, 1); draw(false); }));
       list.appendChild(li);
     });
     if (fit && bounds.length) state.map.fitBounds(bounds, { padding: [30, 30], maxZoom: 11 });
@@ -214,8 +214,8 @@
     state.slug = v ? v.slug : null;
     state.route = v ? v.route : [];
     state.marks = v ? v.marks.slice() : [];
-    $('form-title').textContent = v ? 'Upravit plavbu' : 'Nová plavba';
-    $('f-title').value = v ? (v.titleCs || v.title) : '';
+    $('form-title').textContent = v ? 'Edit voyage' : 'New voyage';
+    $('f-title').value = v ? (v.title || v.titleCs) : '';
     $('f-from').value = v ? localInput(v.from) : '';
     $('f-to').value = v ? localInput(v.to) : '';
     $('f-delay').value = v ? v.delayMin : 60;
@@ -224,7 +224,7 @@
     $('f-weather').checked = Boolean(v && v.weather);
     state.weatherKey = v ? v.weatherKey : null;
     $('f-gpx').value = '';
-    $('gpx-msg').textContent = v && v.route.length ? 'Trasa: ' + v.route.length + ' bodů. Nový soubor ji nahradí.' : '';
+    $('gpx-msg').textContent = v && v.route.length ? 'Route: ' + v.route.length + ' points. A new file replaces it.' : '';
     $('form-msg').textContent = '';
     renderDeviceSelect(v ? v.devices[0] : 'phone');
     $('voyage-form').hidden = false;
@@ -251,12 +251,12 @@
       };
       var rte = pts('rtept');
       var line = rte.length ? rte : pts('trkpt');
-      if (!line.length) { $('gpx-msg').textContent = 'V souboru jsem nenašel žádnou trasu.'; return; }
+      if (!line.length) { $('gpx-msg').textContent = 'No route found in this file.'; return; }
       state.route = line.map(function (p) { return [+p.lat.toFixed(5), +p.lon.toFixed(5)]; });
       pts('wpt').concat(rte).filter(function (p) { return p.name; }).forEach(function (p) {
         state.marks.push({ name: p.name.slice(0, 60), lat: +p.lat.toFixed(5), lon: +p.lon.toFixed(5) });
       });
-      $('gpx-msg').textContent = 'Trasa načtena: ' + state.route.length + ' bodů.';
+      $('gpx-msg').textContent = 'Route loaded: ' + state.route.length + ' points.';
       draw(true);
     });
   });
@@ -264,7 +264,7 @@
   $('voyage-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var from = new Date($('f-from').value), to = new Date($('f-to').value);
-    if (!(to > from)) { $('form-msg').textContent = 'Konec musí být po začátku.'; return; }
+    if (!(to > from)) { $('form-msg').textContent = 'The end must be after the start.'; return; }
     var title = $('f-title').value.trim();
     api('PUT', '', {
       slug: state.slug || undefined, title: title, titleCs: title,
@@ -275,9 +275,9 @@
       weather: $('f-weather').checked, weatherKey: state.weatherKey || undefined,
     }).then(function (r) {
       $('voyage-form').hidden = true;
-      $('list-msg').textContent = 'Uloženo. Odkaz: ' + location.origin + '/tracking/' + r.slug;
+      $('list-msg').textContent = 'Saved. Link: ' + location.origin + '/tracking/' + r.slug;
       loadList();
-    }).catch(function (err) { if (err.message !== '401') $('form-msg').textContent = 'Chyba: ' + err.message; });
+    }).catch(function (err) { if (err.message !== '401') $('form-msg').textContent = 'Error: ' + err.message; });
   });
 
   if (key()) loadList(); else showLogin();

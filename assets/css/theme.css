@@ -398,6 +398,11 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
   .bio.is-collapsible .read-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 6px 14px; border: 1px solid var(--soft); border-radius: 999px; background: transparent; color: var(--ink); font: 700 var(--text-s)/1.4 Arial, Helvetica, sans-serif; cursor: pointer; }
   .bio.is-collapsible .read-more::after { content: '↓'; }
   .bio.is-collapsible:not(.is-collapsed) .read-more::after { content: '↑'; }
+  /* Long card lists: first two cards plus "Show more" (button added by site.js). */
+  [data-show-more="2"].is-collapsed > :nth-child(n+3) { display: none; }
+  .read-more.show-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; padding: 6px 14px; border: 1px solid var(--soft); border-radius: 999px; background: transparent; color: var(--ink); font: 700 var(--text-s)/1.4 Arial, Helvetica, sans-serif; cursor: pointer; }
+  .read-more.show-more::after { content: '↓'; }
+  .read-more.show-more[aria-expanded="true"]::after { content: '↑'; }
   :is(.band-habit, .qualifications, .band-bridge, .band-crew, .band-night) { background-image: linear-gradient(var(--overlay), var(--overlay)), var(--band-img-sm); }
 }
 .habit-arrow { display: inline-block; margin: 0 .25em; font-family: Arial, Helvetica, sans-serif; font-size: .75em; vertical-align: .1em; }

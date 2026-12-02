@@ -97,7 +97,7 @@ test('voyage admin: log in, create, list and delete a voyage', async ({ page }) 
   await page.goto('/admin');
   await page.fill('#admin-key', adminKey());
   await page.click('#login-form button');
-  await expect(page.locator('#voyage-list')).toContainText('Test správy');
+  await expect(page.locator('#voyage-list')).toContainText('CI admin test');
 
   const dev = await (await page.request.post('/api/voyage?device=Test-iPhone%20CI', { headers: auth })).json();
   expect(dev.name).toBe('testiphoneci');

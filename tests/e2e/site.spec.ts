@@ -143,3 +143,20 @@ test('screenshots of all pages', async ({ page }, info) => {
     });
   }
 });
+
+test('phones: long card lists show two cards and Show more', async ({ page, isMobile }) => {
+  for (const [path, sel] of [['/coach', '.situations'], ['/cs/programs', '#develop .detail-grid']]) {
+    await open(page, path);
+    const grid = page.locator(sel);
+    const btn = page.locator('.show-more');
+    if (!isMobile) {
+      await expect(btn).toBeHidden();
+      await expect(grid.locator(':scope > *').last()).toBeVisible();
+      continue;
+    }
+    await expect(grid.locator(':scope > *').nth(1)).toBeVisible();
+    await expect(grid.locator(':scope > *').nth(2)).toBeHidden();
+    await btn.click();
+    await expect(grid.locator(':scope > *').last()).toBeVisible();
+  }
+});

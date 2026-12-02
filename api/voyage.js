@@ -100,7 +100,7 @@ module.exports = async (req, res) => {
       // Any label works ("Ilja-iPhone"); the identifier uses a plain version of it ("iljaiphone").
       const label = String(q.device).trim().slice(0, 40);
       const name = label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
-      if (!DEVICE.test(name) || name === 'ci') return res.status(400).send('Název musí obsahovat aspoň jedno písmeno nebo číslici.');
+      if (!DEVICE.test(name) || name === 'ci') return res.status(400).send('The name needs at least one letter or digit.');
       if (req.method === 'POST') {
         await redis([['SADD', 'devnames', name], ['HSET', 'devlabels', name, label], ['SREM', 'devremoved', name]]);
         return res.status(200).json({ name, label, id: deviceId(name) });
@@ -110,7 +110,7 @@ module.exports = async (req, res) => {
         const keys = await scan('voy:*');
         const raws = keys.length ? (await redis([['MGET', ...keys]]))[0] : [];
         const using = raws.map((r) => JSON.parse(r)).filter((v) => v.devices.indexOf(name) >= 0);
-        if (using.length) return res.status(409).send('Zařízení používá plavba: ' + using.map((v) => v.titleCs || v.title).join(', '));
+        if (using.length) return res.status(409).send('The device is used by: ' + using.map((v) => v.titleCs || v.title).join(', '));
         await redis([['SREM', 'devnames', name], ['HDEL', 'devlabels', name], ['SADD', 'devremoved', name]]);
         return res.status(200).json({ ok: true });
       }
