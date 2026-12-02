@@ -16,8 +16,10 @@
     enquiry: { en: '5X1Xvb', cs: 'dbxbjN' },
   };
 
+  // 22.5.2027 in both languages (no slashes).
   function fmtDate(iso) {
-    return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date(iso));
+    var d = new Date(iso);
+    return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear();
   }
   function voyage(slug) {
     return fetch('/api/track?v=' + encodeURIComponent(slug), { headers: { Accept: 'application/json' } })

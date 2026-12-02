@@ -63,8 +63,11 @@
   $('logout').addEventListener('click', function () { setKey(''); showLogin('Logged out.'); });
 
   // ---------- Lists ----------
+  // Dates as 27.12.2026 10:00 (local time), no slashes.
   function fmt(iso) {
-    return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+    var d = new Date(iso);
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
   function status(v) {
     var now = Date.now();
@@ -110,14 +113,13 @@
         var wxBtn = v.weather && v.weatherKey ? linkButton('Weather link', function () { copy(url + '?w=' + v.weatherKey, wxBtn); }) : null;
         tbody.appendChild(row([
           stack([el('strong', null, v.title || v.titleCs), v.boat ? el('span', 'admin-hint', v.boat) : null]),
-          fmt(v.from),
-          fmt(v.to),
+          stack([el('span', 'admin-nowrap', fmt(v.from) + ' –'), el('span', 'admin-nowrap', fmt(v.to))]),
           status(v),
           stack([el('span', null, v.devices.map(label).join(', ')),
                  el('span', 'admin-hint', (v.delayMin ? v.delayMin + ' min' : 'no delay') + ' · weather ' + (v.weather ? 'on' : 'off'))]),
-          stack([el('code', null, v.slug),
-                 v.page ? (function () { var a = el('a', 'admin-link', v.page.replace('/voyages/', '')); a.href = v.page; a.target = '_blank'; a.rel = 'noopener'; return a; })()
-                        : el('span', 'admin-hint', 'no voyage page set')]),
+          stack([v.page ? (function () { var a = el('a', 'admin-link', v.page.replace('/voyages/', '')); a.href = v.page; a.target = '_blank'; a.rel = 'noopener'; return a; })()
+                        : el('span', 'admin-hint', 'no voyage page'),
+                 el('span', 'admin-hint', '(' + v.slug + ')')]),
           actions([copyBtn].concat(wxBtn ? [wxBtn] : []).concat([open,
             linkButton('Edit', function () { edit(v.slug); }),
             linkButton('GPX', function () { api('GET', '?v=' + encodeURIComponent(v.slug)).then(downloadGpx); }),

@@ -165,6 +165,8 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .admin-stack code { font-size: 12px; }
 .admin-msg { min-height: 1.4em; margin: 8px 0; font-size: var(--text-s); }
 .admin-hint { margin: 8px 0 0; font-size: var(--text-s); opacity: .8; }
+.admin-nowrap { white-space: nowrap; }
+.admin-stack .admin-hint { margin: 0; }
 .admin-table-wrap { overflow-x: auto; }
 .admin-list { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: var(--text-s); }
 .admin-list th { padding: 8px 12px 8px 0; text-align: left; font: 700 11px/1.4 Arial, Helvetica, sans-serif; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid var(--ink); }
@@ -231,7 +233,7 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .voyage-card-facts { display: grid; grid-template-columns: repeat(3, minmax(0, auto)); justify-content: start; gap: 8px 36px; margin: auto 0 0; padding-top: 16px; border-top: 1px solid #C9D3DF; }
 .voyage-card-facts dt { color: var(--action-text); font: 700 12px/1.6 Arial, Helvetica, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
 .voyage-card-facts dd { margin: 0; font-size: var(--text-m); font-weight: 700; line-height: 1.5; }
-.voyage-card .voyage-card-links { justify-content: flex-end; margin-top: 0; padding-top: 8px; font-size: var(--text-l); }
+.voyage-card .voyage-card-links { margin-top: 0; padding-top: 8px; font-size: var(--text-l); }
 .voyage-card-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-weight: 700; }
 .voyage-card-links a { text-decoration: underline; text-underline-offset: 3px; }
 .voyage-crew h2 + .voyage-facts, .voyage-crew .lead + .voyage-facts { margin-bottom: var(--section-gap); }

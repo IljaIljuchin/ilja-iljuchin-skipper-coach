@@ -18,7 +18,7 @@ Voyage page                         voyages.html               ← EN karta v p�
 
 | Proměnná | Co to je | Odkud ji vezmete | Příklad |
 |---|---|---|---|
-| `__VOYAGE_ID__` | ID plavby v adminu (s náhodnou koncovkou) | `/admin` → *Copy link* → část za `/tracking/` | `scotland-faroes-2028-9065cd` |
+| `__VOYAGE_ID__` | ID plavby v adminu (s náhodnou koncovkou) | `/admin` → v seznamu sloupec *Page*, v závorce | `scotland-faroes-2028-9065cd` |
 | `__PAGE__` | krátká adresa stránky, kterou si vymyslíte | sami, malá písmena, čísla, pomlčky | `scotland-faroes-2028` |
 
 ⚠️ Nejčastější chyba: do `data-track` patří **`__VOYAGE_ID__`** (s koncovkou), ne `__PAGE__`.
@@ -42,7 +42,7 @@ Prvky s `data-field="…"` (název, zastávky · loď, termín, loď, start a c�
 2. Vyplnit: *Name* (např. `Scotland & Faroes 2028`), *Start*, *End*, *Boat*, *Device*.
 3. Nahrát GPX z OpenSeaMap; kliknutím do mapy přidat zastávky **v pořadí plavby** (start → … → cíl).
 4. *Show weather on the map* jen pokud chcete odkaz s počasím. **Save.**
-5. V seznamu *Copy link* → z `https://www.iljuchin.com/tracking/scotland-faroes-2028-9065cd` si poznamenejte `__VOYAGE_ID__` = `scotland-faroes-2028-9065cd`.
+5. V seznamu ve sloupci *Page* je v závorce `__VOYAGE_ID__`, např. `(scotland-faroes-2028-9065cd)`.
 
 ### Krok 2 – Stránky plavby (EN + CZ)
 1. Zvolte `__PAGE__`, např. `scotland-faroes-2028`.

@@ -21,8 +21,11 @@
     var a = Math.abs(value), d = Math.floor(a), m = (a - d) * 60;
     return d + '° ' + m.toFixed(1).replace('.', cs ? ',' : '.') + '′ ' + (value >= 0 ? pos : neg);
   }
+  // 27.12. 14:05 in both languages (no slashes).
   function fmtTime(t) {
-    return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(t));
+    var d = new Date(t);
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    return d.getDate() + '.' + (d.getMonth() + 1) + '. ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
   function fmtNum(n, digits) {
     return new Intl.NumberFormat(locale, { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(n);
