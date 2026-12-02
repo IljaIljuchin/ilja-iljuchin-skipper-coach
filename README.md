@@ -11,7 +11,8 @@ leadership coaching, Leadership at Sea programmes and offshore skippering — in
 - Plain HTML, one stylesheet and one small script. No build step, no framework.
 - Hosted on [Vercel](https://vercel.com); clean URLs (`/coach`, `/cs/coach`) via `vercel.json`.
 - Visit statistics: Cloudflare Web Analytics (no cookies).
-- Bookings: cal.com. Forms (CV request, programme enquiry): Tally. The site itself collects no personal data.
+- Bookings: cal.com. Forms (CV request, programme enquiry, voyage waiting list and enquiry): Tally. The site itself collects no personal data.
+- Voyage tracking: Vercel serverless functions (`api/`), data in Upstash Redis, maps with Leaflet + OpenStreetMap / OpenSeaMap, wind from MET Norway.
 
 ## Repository structure
 
@@ -19,13 +20,18 @@ leadership coaching, Leadership at Sea programmes and offshore skippering — in
 /                     Pages (index, coach, programs, skipper, about, privacy, thanks-*, 404, voyages*, tracking*)
 cs/                   Czech versions of the pages
 assets/css/theme.css  The only stylesheet (colour tokens in :root)
-assets/js/site.js     Footer dates, reference carousel, "Read more" on phones
+assets/js/site.js     Footer dates, reference carousel, "Read more" / "Show more" on phones
+assets/js/voyage.js   Voyage pages and overview (facts from the admin, route map, Tally links)
+assets/js/tracking*.js Tracking page and the voyage admin (/admin)
+assets/vendor/        Map libraries (Leaflet, leaflet-velocity) with their licences
+api/                  Serverless functions: positions and voyages (track.js, voyage.js, _lib.js)
 assets/img/           Images (hero, band photos, portraits, share images), flags/
 assets/docs/          Downloadable PDFs (Safety Policy, privacy notice)
 contact.vcf           Contact card (its URL is printed in QR codes, keep it at the root)
 robots.txt, sitemap.xml, vercel.json, favicons
 docs/                 Working documents, not deployed (backlog, Czech glossary, templates, PDF sources)
-scripts/              Helper scripts, not deployed (Czech page scaffold, PDF printing)
+scripts/              Helper scripts, not deployed (voyages, Czech page scaffold, PDF printing)
+tests/                Playwright tests, HTML validation config, Lighthouse config
 .githooks/            Pre-commit hook (dates, sitemap, FAQ structured data, cache busting, privacy PDFs)
 CLAUDE.md             Rules for AI-assisted editing
 ```
@@ -50,6 +56,62 @@ See [`docs/cs-glossary.md`](docs/cs-glossary.md) for consistent Czech terms.
 - **Visual checks** (`tests/e2e/visual.spec.ts`): heroes, photo bands and portraits are compared with approved screenshots in `tests/e2e/__screenshots__/`; a difference over 1 % fails the run. Every Post-deploy run also uploads fresh screenshots (artifact `visual-screenshots`); after an approved visual change, commit those as the new baselines.
 - **Protected `main`**: production gets only commits that passed HTML validation, Broken links and Playwright on their `dev` preview. Deploy: `git push origin dev:main` after the latest `dev` commit is green.
 - Results: GitHub → Actions.
+
+## What is where / Co je kde
+
+Every file in the repository and what it is for. When you add, rename or remove a file, update this list.
+
+### Scripts / Skripty
+
+| File | What it does | When it runs |
+|---|---|---|
+| `scripts/voyage.mjs` | Prints the admin key and device identifiers; can create and delete voyages from the command line. Reads `TRACK_SECRET` from the private infra folder. | By hand |
+| `scripts/check_voyages.py` | Checks that every voyage has an EN and CZ page, both overview cards and the same voyage ID. | Every commit and on GitHub |
+| `scripts/cs_scaffold.py` | Creates the Czech copy of a new page (noindex), then publishes it after translation. | By hand, new pages |
+| `scripts/privacy_pdf.sh` | Prints the privacy PDFs from `privacy.html` and `cs/privacy.html`. | Commit hook, when the privacy pages or `theme.css` change |
+| `scripts/safety_policy_pdf.sh` | Prints the Safety Policy PDFs from `docs/safety-policy/`. | By hand, after a policy change |
+| `.githooks/pre-commit` | Stamps "Last updated", updates `sitemap.xml`, bumps `?v=` on CSS/JS, runs the checks above. | Every commit |
+| `.githooks/faq_schema.py` | Checks that the FAQ on a page matches its `FAQPage` structured data. | Every commit |
+
+### PDFs / PDF (`assets/docs/`, linked from the site)
+
+| File | Where it is linked |
+|---|---|
+| `iljuchin-privacy-en.pdf`, `iljuchin-privacy-cs.pdf` | Privacy page (generated, do not edit by hand) |
+| `safety-policy-en.pdf`, `safety-policy-cs.pdf` | Skipper and Programs pages (Safety Policy 1.0, valid from 1 Jan 2027) |
+
+### Working documents / Dokumentace (`docs/`, not deployed)
+
+| File | What it is |
+|---|---|
+| `backlog.md` | Planned work: Next, Waiting, Later |
+| `cs-glossary.md` | Czech terms, so the Czech copy stays consistent |
+| `voyages-howto.md` | Step-by-step: a new voyage (admin, pages, cards) |
+| `voyage-templates/` | Templates for a voyage page and an overview card, EN + CZ |
+| `references-template.md` | The references stripe, to insert once real, consented quotes exist |
+| `tracking-proposal.md` | Proposal and decisions for voyage tracking |
+| `safety-policy/` | Safety Policy sources (HTML + print stylesheet) |
+| `palette.jpg` | Colour palette image for the Design section below |
+
+### Images / Obrázky (`assets/img/`)
+
+| File | Where it is used |
+|---|---|
+| `hero-1600.webp`, `hero-800.webp`, `hero-800.jpg`, `sunset.jpg` | Hero photo on the pages (JPEG = fallback for old browsers) |
+| `hero-marina-800/1600/3200.webp` | Hero of the voyage admin |
+| `band-wake-v2-*` | Dark photo band on Home |
+| `band-clouds-*` | Dark photo band on About |
+| `band-bridge-v2-*` | Dark photo band on Coach |
+| `band-night-v2-*` | Dark photo band on Programs |
+| `band-crew-level-*` | Dark photo band on Skipper |
+| `portrait-about-wide-640.webp` | Portrait on About and Coach |
+| `portrait-sea-wide-960.webp` | Sailing portrait on Skipper and Programs |
+| `headshot.jpg` | Person photo for Google (structured data) and sharing |
+| `og-image.jpg`, `og-coach.jpg` | Share images (default; Coach) |
+| `contact.svg` | QR code to `/contact.vcf` |
+| `flags/` | Czech and British flags in the navigation |
+
+Band photos come in `-800` (phones), `-1600` and, where available, `-3200` (Retina) sizes.
 
 ## Design / Vzhled
 
@@ -167,6 +229,7 @@ Odstíny pro karty na Home se míchají v CSS přes `color-mix()`, nikdy se nep�
 - [Backlog](docs/backlog.md)
 - [Czech glossary](docs/cs-glossary.md)
 - [Reference stripe template](docs/references-template.md)
+- [New voyage: how-to](docs/voyages-howto.md)
 - [Safety Policy sources](docs/safety-policy/)
 
 ## Licence
