@@ -31,7 +31,7 @@
 <meta name="twitter:image:alt" content="Dva členové posádky na palubě plachetnice při západu slunce">
 
 <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="/assets/css/theme.css?v=20261202201500">
+<link rel="stylesheet" href="/assets/css/theme.css?v=20261202201930">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -86,9 +86,10 @@
         <div><label for="f-boat">Boat</label><input id="f-boat" type="text" maxlength="60" placeholder="Dehler 38 SQ"></div>
         <div><label for="f-from">Start</label><input id="f-from" type="datetime-local" required></div>
         <div><label for="f-to">End</label><input id="f-to" type="datetime-local" required></div>
-        <div><label for="f-device">Device</label><select id="f-device" required></select></div>
+        <div><label for="f-device">Device</label><select id="f-device"></select></div>
         <div><label for="f-page">Voyage page (optional)</label><input id="f-page" type="text" maxlength="90" placeholder="/voyages/baltic-seal-2027" pattern="/voyages/[a-z0-9-]+"></div>
         <div><label for="f-delay">Display delay (min)</label><input id="f-delay" type="number" min="0" max="1440" step="5" value="60" required></div>
+        <div><p class="admin-label">Voyage ID</p><p id="f-slug" class="admin-readonly"></p></div>
         <div class="admin-wide admin-check"><label class="admin-check-label"><input id="f-weather" type="checkbox"> Show weather on the map</label><p class="admin-hint">Only people with the weather link see it. The normal link never shows weather.</p></div>
       </div>
       <label for="f-gpx">Planned route (GPX from OpenSeaMap)</label>
@@ -154,11 +155,11 @@
 </main>
 <footer class="wrap">
   <span>&copy; <span data-year>2026</span> Ing. Ilja Iljuchin · Skipper &amp; Coach · IČO 88162541 · <a href="/privacy">Privacy</a></span>
-  <span>Last updated: <time class="last-updated" datetime="2026-12-02T20:15:00Z">2 December 2026</time></span>
+  <span>Last updated: <time class="last-updated" datetime="2026-12-02T20:19:30Z">2 December 2026</time></span>
 </footer>
 <script src="/assets/vendor/leaflet/leaflet.js" defer></script>
 <script src="/assets/js/tracking-admin.js" defer></script>
-<script src="/assets/js/site.js?v=20261202201500" defer></script>
+<script src="/assets/js/site.js?v=20261202201930" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31d93321d2084221b8469917cc4ae066"}'></script>
 </body>
 </html>

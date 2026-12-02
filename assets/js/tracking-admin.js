@@ -115,7 +115,7 @@
           stack([el('strong', null, v.title || v.titleCs), v.boat ? el('span', 'admin-hint', v.boat) : null]),
           stack([el('span', 'admin-nowrap', fmt(v.from) + ' –'), el('span', 'admin-nowrap', fmt(v.to))]),
           status(v),
-          stack([el('span', null, v.devices.map(label).join(', ')),
+          stack([v.devices.length ? el('span', null, v.devices.map(label).join(', ')) : el('span', 'admin-hint', 'no device'),
                  el('span', 'admin-hint', (v.delayMin ? v.delayMin + ' min' : 'no delay') + ' · weather ' + (v.weather ? 'on' : 'off'))]),
           stack([v.page ? (function () { var a = el('a', 'admin-link', v.page.replace('/voyages/', '')); a.href = v.page; a.target = '_blank'; a.rel = 'noopener'; return a; })()
                         : el('span', 'admin-hint', 'no voyage page'),
@@ -195,6 +195,10 @@
   function renderDeviceSelect(selected) {
     var sel = $('f-device');
     sel.textContent = '';
+    var none = el('option', null, 'No device');
+    none.value = '';
+    none.selected = !selected;
+    sel.appendChild(none);
     state.devices.forEach(function (d) {
       var o = el('option', null, label(d.name) + ' (' + d.id + ')');
       o.value = d.name;
@@ -249,7 +253,8 @@
     $('f-gpx').value = '';
     $('gpx-msg').textContent = v && v.route.length ? 'Route: ' + v.route.length + ' points. A new file replaces it.' : '';
     $('form-msg').textContent = '';
-    renderDeviceSelect(v ? v.devices[0] : 'phone');
+    renderDeviceSelect(v ? v.devices[0] || '' : 'phone');
+    $('f-slug').textContent = v ? v.slug : 'assigned when you save';
     $('voyage-form').hidden = false;
     ensureMap();
     state.map.invalidateSize();
@@ -292,7 +297,7 @@
     api('PUT', '', {
       slug: state.slug || undefined, title: title, titleCs: title,
       from: from.toISOString(), to: to.toISOString(), delayMin: Number($('f-delay').value),
-      devices: [$('f-device').value], route: state.route, marks: state.marks,
+      devices: $('f-device').value ? [$('f-device').value] : [], route: state.route, marks: state.marks,
       page: $('f-page').value.trim() || undefined,
       boat: $('f-boat').value.trim() || undefined,
       weather: $('f-weather').checked, weatherKey: state.weatherKey || undefined,

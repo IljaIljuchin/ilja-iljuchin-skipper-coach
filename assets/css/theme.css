@@ -142,10 +142,12 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 
 /* Voyage admin (/tracking/admin, owner only): quiet, functional, ink only. */
 .track-admin h2 { font-size: clamp(28px, 2.6vw, 38px); }
-.admin-form label { display: block; margin: 16px 0 6px; font: 700 12px/1.4 Arial, Helvetica, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.admin-form label, .admin-form .admin-label { display: block; margin: 16px 0 6px; font: 700 12px/1.4 Arial, Helvetica, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
 .admin-form input:not([type="file"]):not([type="checkbox"]), .admin-form select { width: 100%; max-width: 30rem; padding: 9px 10px; border: 1px solid #C9D3DF; border-radius: 4px; font: inherit; color: var(--ink); background: var(--page); }
 .admin-form input:focus, .admin-form select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .admin-form input[type="file"] { padding: 6px 0; font: inherit; }
+/* Read-only value (voyage ID): looks like a field, but it cannot be edited. */
+.admin-readonly { max-width: 30rem; margin: 0; padding: 9px 10px; border: 1px dashed #C9D3DF; border-radius: 4px; background: var(--card); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: var(--text-s); overflow-wrap: anywhere; user-select: all; }
 .admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; max-width: 62rem; }
 .admin-wide { grid-column: 1 / -1; }
 .admin-check { margin-top: 20px; }

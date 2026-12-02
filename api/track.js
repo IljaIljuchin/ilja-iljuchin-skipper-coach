@@ -129,7 +129,7 @@ async function read(req, res) {
   const from = Date.parse(v.from);
   const until = Math.min(Date.parse(v.to), Date.now() - delay);
   let track = [];
-  if (until > from) {
+  if (until > from && v.devices.length) {
     const results = await redis(v.devices.map((d) => ['ZRANGEBYSCORE', `pts:${d}`, String(from), String(until)]));
     track = results.flat().map((m) => m.split(',').map((x) => (x === '' ? null : Number(x))));
     track.sort((a, b) => a[0] - b[0]);

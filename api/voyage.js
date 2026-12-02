@@ -88,8 +88,9 @@ module.exports = async (req, res) => {
     if (req.method === 'PUT') {
       const v = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
       const okDates = Number.isFinite(Date.parse(v.from)) && Number.isFinite(Date.parse(v.to)) && Date.parse(v.to) > Date.parse(v.from);
-      if (!v.title || !okDates || !Array.isArray(v.devices) || !v.devices.length) {
-        return res.status(400).send('title, from < to and at least one device are required');
+      // No device is allowed (planned voyage, device not decided yet): the map then shows only the route.
+      if (!v.title || !okDates || !Array.isArray(v.devices)) {
+        return res.status(400).send('title and from < to are required');
       }
       const slug = v.slug ? String(v.slug) : newSlug(v.title);
       if (!SLUG.test(slug) || RESERVED.has(slug)) return res.status(400).send('bad slug');

@@ -93,6 +93,12 @@ test('voyage admin: log in, create, list and delete a voyage', async ({ page }) 
   expect(slug).toMatch(/^ci-admin-test-[0-9a-f]{6}$/);
   const one = await (await page.request.get(`/api/voyage?v=${slug}`, { headers: auth })).json();
   expect(one.marks[0].name).toBe('Malmö');
+  // A voyage without a device: allowed, the map shows only the route.
+  const noDevice = await page.request.put('/api/voyage', { headers: auth, data: { ...one, devices: [] } });
+  expect(noDevice.status()).toBe(200);
+  const shown = await (await page.request.get(`/api/track?v=${slug}&nocache=${now}`)).json();
+  expect(shown.track).toEqual([]);
+  expect(shown.route.length).toBe(2);
 
   await page.goto('/admin');
   await page.fill('#admin-key', adminKey());
