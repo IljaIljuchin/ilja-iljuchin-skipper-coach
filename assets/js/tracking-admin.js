@@ -120,6 +120,7 @@
                         : el('span', 'admin-hint', 'no voyage page set')]),
           actions([copyBtn].concat(wxBtn ? [wxBtn] : []).concat([open,
             linkButton('Edit', function () { edit(v.slug); }),
+            linkButton('GPX', function () { api('GET', '?v=' + encodeURIComponent(v.slug)).then(downloadGpx); }),
             linkButton('Delete', function () {
               if (!window.confirm('Delete the voyage "' + (v.title || v.titleCs) + '"? Its link will stop working.')) return;
               api('DELETE', '?v=' + encodeURIComponent(v.slug)).then(loadList);
@@ -128,6 +129,26 @@
       });
       renderDevices();
     }).catch(function (e) { if (e.message !== '401') $('list-msg').textContent = 'Error: ' + e.message; });
+  }
+
+  // Export: the stored route as a GPX route (rtept) and the stops as named waypoints (wpt),
+  // so the file can be opened in OpenSeaMap or a chart plotter, or uploaded here again.
+  function downloadGpx(v) {
+    var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    var name = esc(v.title || v.titleCs || v.slug);
+    var lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+      '<gpx version="1.1" creator="iljuchin.com" xmlns="http://www.topografix.com/GPX/1/1">',
+      '  <metadata><name>' + name + '</name></metadata>'];
+    v.marks.forEach(function (m) { lines.push('  <wpt lat="' + m.lat + '" lon="' + m.lon + '"><name>' + esc(m.name) + '</name></wpt>'); });
+    lines.push('  <rte>', '    <name>' + name + '</name>');
+    v.route.forEach(function (p) { lines.push('    <rtept lat="' + p[0] + '" lon="' + p[1] + '"></rtept>'); });
+    lines.push('  </rte>', '</gpx>', '');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'application/gpx+xml' }));
+    a.download = v.slug + '.gpx';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
   function renderDevices() {
