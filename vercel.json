@@ -202,6 +202,42 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/crew",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/crew/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/cs/crew",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/cs/crew/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -212,6 +248,14 @@
     {
       "source": "/cs/tracking/:voyage",
       "destination": "/cs/tracking"
+    },
+    {
+      "source": "/crew/:voyage",
+      "destination": "/crew"
+    },
+    {
+      "source": "/cs/crew/:voyage",
+      "destination": "/cs/crew"
     }
   ]
 }

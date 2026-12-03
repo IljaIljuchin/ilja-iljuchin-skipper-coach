@@ -31,7 +31,7 @@
 <meta name="twitter:image:alt" content="Dva členové posádky na palubě plachetnice při západu slunce">
 
 <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="/assets/css/theme.css?v=20261202201930">
+<link rel="stylesheet" href="/assets/css/theme.css?v=20261203202952">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -91,6 +91,14 @@
         <div><label for="f-delay">Display delay (min)</label><input id="f-delay" type="number" min="0" max="1440" step="5" value="60" required></div>
         <div><p class="admin-label">Voyage ID</p><p id="f-slug" class="admin-readonly"></p></div>
         <div class="admin-wide admin-check"><label class="admin-check-label"><input id="f-weather" type="checkbox"> Show weather on the map</label><p class="admin-hint">Only people with the weather link see it. The normal link never shows weather.</p></div>
+        <div class="admin-wide admin-check"><label class="admin-check-label"><input id="f-crew" type="checkbox"> Crew page</label><p class="admin-hint">A private page for the crew: links and a timeline. Only people with the crew link see it (button <em>Crew link</em> in the list).</p></div>
+        <div id="f-crew-fields" class="admin-wide" hidden>
+          <label for="f-crew-links">Crew links (one per line: Label | text or https://… link)</label>
+          <textarea id="f-crew-links" rows="4" maxlength="5000" placeholder="Documents | Crew Brief and Passage Plan | https://drive.google.com/…"></textarea>
+          <label for="f-crew-plan">Timeline (one per line: When | What)</label>
+          <textarea id="f-crew-plan" rows="6" maxlength="5000" placeholder="February 2027 | final payment, meeting in person"></textarea>
+          <p class="admin-hint">The link is public to anyone who has it: no payments, phone numbers or names of the crew here.</p>
+        </div>
       </div>
       <label for="f-gpx">Planned route (GPX from OpenSeaMap)</label>
       <input id="f-gpx" type="file" accept=".gpx,application/gpx+xml">
@@ -132,21 +140,14 @@
     <details class="admin-help admin-help-wide">
       <summary>How to add the voyage page on the website</summary>
       <p><strong>Rule:</strong> facts (name, dates, boat, route, stops) live only here in the admin, texts only in the HTML. Never enter anything twice.</p>
-      <table class="admin-list admin-map-table">
-        <thead><tr><th scope="col">Variable</th><th scope="col">What it is</th><th scope="col">Where from</th><th scope="col">Example</th></tr></thead>
-        <tbody>
-          <tr><td><code>__VOYAGE_ID__</code></td><td>voyage ID (with a random ending)</td><td>here: in the list, column <em>Page</em>, in brackets</td><td><code>scotland-faroes-2028-9065cd</code></td></tr>
-          <tr><td><code>__PAGE__</code></td><td>short page address</td><td>you choose it</td><td><code>scotland-faroes-2028</code></td></tr>
-        </tbody>
-      </table>
+      <p><strong>Secrets:</strong> the voyage ID (tracking link), the weather link and the crew link live only here. The website and the repository use only the page name <code>__PAGE__</code> (e.g. <code>scotland-faroes-2028</code>).</p>
       <ol class="admin-steps">
-        <li><span class="admin-step-tag">Admin</span> <strong>New voyage:</strong> name, dates, boat, device, GPX, stops <em>in voyage order</em>. Save and copy the <var>__VOYAGE_ID__</var>.</li>
-        <li><span class="admin-step-tag">HTML</span> <strong>Two pages:</strong> <code>docs/voyage-templates/voyage-en.html</code> → <code>voyages/__PAGE__.html</code> and <code>docs/voyage-templates/voyage-cs.html</code> → <code>cs/voyages/__PAGE__.html</code>. In both, Find and Replace <code>__VOYAGE_ID__</code> and <code>__PAGE__</code>, then rewrite everything marked ✏️. Leave <code>data-field</code> elements and ⛔ alone.</li>
-        <li><span class="admin-step-tag">HTML</span> <strong>Two cards:</strong> paste <code>card-en.html</code> into <code>voyages.html</code> and <code>card-cs.html</code> into <code>cs/voyages.html</code> (inside <code>id="planned-list"</code>). Replace the variables and ✏️.</li>
-        <li><span class="admin-step-tag">Admin</span> <strong>Edit voyage:</strong> <em>Voyage page</em> = <code>/voyages/__PAGE__</code>.</li>
+        <li><span class="admin-step-tag">Admin</span> <strong>New voyage:</strong> first <em>Voyage page</em> = <code>/voyages/__PAGE__</code> (the voyage ID is made from it), then name, dates, boat, device, GPX, stops <em>in voyage order</em>. Save.</li>
+        <li><span class="admin-step-tag">HTML</span> <strong>Two pages:</strong> <code>docs/voyage-templates/voyage-en.html</code> → <code>voyages/__PAGE__.html</code> and <code>docs/voyage-templates/voyage-cs.html</code> → <code>cs/voyages/__PAGE__.html</code>. In both, Find and Replace <code>__PAGE__</code>, then rewrite everything marked ✏️. Leave <code>data-field</code> elements and ⛔ alone.</li>
+        <li><span class="admin-step-tag">HTML</span> <strong>Two cards:</strong> paste <code>card-en.html</code> into <code>voyages.html</code> and <code>card-cs.html</code> into <code>cs/voyages.html</code> (inside <code>id="planned-list"</code>). Replace <code>__PAGE__</code> and ✏️.</li>
         <li><span class="admin-step-tag">Git</span> <code>python3 scripts/check_voyages.py</code> (must say OK) → <code>git commit</code> → <code>git push origin dev</code> → preview → <code>git push origin dev:main</code>.</li>
       </ol>
-      <p>A missing Czech page, missing card or wrong <code>data-track</code> is caught by the check on commit and on GitHub. Step-by-step guide with a checklist: <code>docs/voyages-howto.md</code>.</p>
+      <p>A missing Czech page, missing card, wrong <code>data-page</code> or a secret link in the repository is caught by the check on commit and on GitHub. Crew page: tick <em>Crew page</em>, fill in the links and timeline, then send the <em>Crew link</em>. Step-by-step guide: <code>docs/voyages-howto.md</code>.</p>
     </details>
     <p><button id="logout" class="admin-link" type="button">Log out</button></p>
   </div>
@@ -155,11 +156,11 @@
 </main>
 <footer class="wrap">
   <span>&copy; <span data-year>2026</span> Ing. Ilja Iljuchin · Skipper &amp; Coach · IČO 88162541 · <a href="/privacy">Privacy</a></span>
-  <span>Last updated: <time class="last-updated" datetime="2026-12-02T22:04:48Z">2 December 2026</time></span>
+  <span>Last updated: <time class="last-updated" datetime="2026-12-03T20:29:51Z">3 December 2026</time></span>
 </footer>
 <script src="/assets/vendor/leaflet/leaflet.js" defer></script>
 <script src="/assets/js/tracking-admin.js" defer></script>
-<script src="/assets/js/site.js?v=20261202201930" defer></script>
+<script src="/assets/js/site.js?v=20261203202952" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c5766734a8b0401c81a9569afa45707a"}'></script>
 </body>
 </html>

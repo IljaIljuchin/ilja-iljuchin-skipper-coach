@@ -34,6 +34,22 @@ for (const path of ['/voyages/baltic-seal-2027', '/cs/voyages/baltic-seal-2027']
   });
 }
 
+test('voyage pages carry no secret voyage ID', async ({ page }) => {
+  for (const path of ['/voyages', '/cs/voyages', '/voyages/baltic-seal-2027', '/cs/voyages/baltic-seal-2027']) {
+    const html = await (await page.request.get(path)).text();
+    expect(html, path).not.toContain('data-track');
+    expect(html, path).not.toMatch(/\/tracking\/[a-z0-9-]+/);
+    expect(html, path).toContain('data-page="baltic-seal-2027"');
+  }
+  const res = await page.request.get('/api/track?page=baltic-seal-2027');
+  expect(res.status()).toBe(200);
+  const v = await res.json();
+  expect(v.title).toBeTruthy();
+  expect(v.track).toBeUndefined();
+  expect(v.slug).toBeUndefined();
+  expect(Object.keys(v).join(' ')).not.toMatch(/key|slug|devices|track/i);
+});
+
 test('voyages overview lists the voyage', async ({ page, baseURL }) => {
   for (const path of ['/voyages', '/cs/voyages']) {
     const res = await page.goto(path);

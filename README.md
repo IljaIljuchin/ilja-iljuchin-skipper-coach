@@ -17,11 +17,12 @@ leadership coaching, Leadership at Sea programmes and offshore skippering — in
 ## Repository structure
 
 ```
-/                     Pages (index, coach, programs, skipper, about, privacy, thanks-*, 404, voyages*, tracking*)
+/                     Pages (index, coach, programs, skipper, about, privacy, thanks-*, 404, voyages*, tracking*, crew*)
 cs/                   Czech versions of the pages
 assets/css/theme.css  The only stylesheet (colour tokens in :root)
 assets/js/site.js     Footer dates, reference carousel, "Read more" / "Show more" on phones
-assets/js/voyage.js   Voyage pages and overview (facts from the admin, route map, Tally links)
+assets/js/voyage.js   Voyage pages and overview (facts from the admin by page name, route map, Tally links)
+assets/js/crew.js     Private crew page /crew/<voyage ID>#<crew key> (links and timeline from the admin)
 assets/js/tracking*.js Tracking page and the voyage admin (/admin)
 assets/vendor/        Map libraries (Leaflet, leaflet-velocity) with their licences
 api/                  Serverless functions: positions and voyages (track.js, voyage.js, _lib.js)
@@ -36,7 +37,7 @@ tests/                Playwright tests, HTML validation config, Lighthouse confi
 CLAUDE.md             Rules for AI-assisted editing
 ```
 
-\* Voyages (`voyages.html`, `voyages/`) and tracking are reachable by direct link only: not linked from the navigation, `noindex`, not in the sitemap.
+\* Voyages (`voyages.html`, `voyages/`) tracking and the crew page are reachable by direct link only: not linked from the navigation, `noindex`, not in the sitemap.
 
 ## Working on the site
 

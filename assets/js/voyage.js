@@ -1,10 +1,11 @@
 // Voyage pages (/voyages, /voyages/<voyage>) and the voyage overview.
 // One place for the facts: the voyage admin (/admin). The HTML holds the story
 // (objectives, what to expect, legs, conditions, status); this script fills in from the admin,
-// through the voyage's tracking address (data-track), every element with data-field:
+// by the public page name (data-page="baltic-seal-2027"), every element with data-field:
 //   title (name), route (stops → … · boat), dates, boat, startfinish,
-// draws the route map, shows "Follow live" while underway, and on the overview sorts the
-// cards into planned and past voyages. Tally form IDs: FORMS below.
+// draws the route map, and on the overview sorts the cards into planned and past voyages.
+// The public API never returns the voyage ID, the track or any key: tracking stays behind
+// the secret link from the admin. Tally form IDs: FORMS below.
 (function () {
   'use strict';
   var cs = document.documentElement.lang === 'cs';
@@ -21,16 +22,11 @@
     var d = new Date(iso);
     return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear();
   }
-  function voyage(slug) {
-    return fetch('/api/track?v=' + encodeURIComponent(slug), { headers: { Accept: 'application/json' } })
+  function voyage(page) {
+    return fetch('/api/track?page=' + encodeURIComponent(page), { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .catch(function () { return null; });
   }
-  function underway(v) {
-    var now = Date.now();
-    return v && Date.parse(v.from) <= now && now <= Date.parse(v.to);
-  }
-  function trackHref(slug) { return (cs ? '/cs' : '') + '/tracking/' + slug; }
   function past(v) { return v && Date.parse(v.to) < Date.now(); }
   function monthYear(iso) { return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(new Date(iso)); }
   // Stops in the order they were added in the admin; a round trip ends where it started.
@@ -64,17 +60,12 @@
     a.href = 'https://tally.so/r/' + form[cs ? 'cs' : 'en'] + '?voyage=' + encodeURIComponent(a.getAttribute('data-voyage') || '') + extra;
   });
 
-  // Overview: facts from the admin, "Underway · follow live", finished voyages go to Past voyages.
-  var cards = document.querySelectorAll('.voyage-card[data-track]');
+  // Overview: facts from the admin; finished voyages go to Past voyages.
+  var cards = document.querySelectorAll('.voyage-card[data-page]');
   Promise.all(Array.prototype.map.call(cards, function (card) {
-    var slug = card.getAttribute('data-track');
-    return voyage(slug).then(function (v) {
+    return voyage(card.getAttribute('data-page')).then(function (v) {
       if (!v) return;
       fill(card, v);
-      if (underway(v)) {
-        var live = card.querySelector('.voyage-live');
-        if (live) { live.href = trackHref(slug); live.hidden = false; }
-      }
       if (past(v)) {
         var pastList = document.getElementById('past-list');
         if (pastList) pastList.appendChild(card);
@@ -87,10 +78,10 @@
     if (planned) document.getElementById('planned-empty').hidden = planned.children.length > 0;
   });
 
-  // Voyage page: map, dates, follow live.
+  // Voyage page: map and dates.
   var mapEl = document.getElementById('voyage-map');
   if (!mapEl) return;
-  var slug = mapEl.getAttribute('data-track');
+  var page = mapEl.getAttribute('data-page');
   var css = getComputedStyle(document.documentElement);
   var ink = css.getPropertyValue('--ink').trim() || '#234B78';
   var red = css.getPropertyValue('--action-text').trim() || '#B24A3E';
@@ -112,7 +103,7 @@
   }).addTo(map);
   map.setView([50, 10], 4);
 
-  voyage(slug).then(function (v) {
+  voyage(page).then(function (v) {
     if (!v) return;
     var bounds = v.route.slice();
     if (v.route.length) L.polyline(v.route, { color: ink, weight: 2.5, dashArray: '7 7' }).addTo(map);
@@ -128,11 +119,6 @@
     if (past(v)) {
       var st = document.querySelector('.voyage-status');
       if (st) st.textContent = cs ? 'Plavba proběhla' : 'Voyage completed';
-    }
-
-    if (underway(v)) {
-      var live = document.querySelector('.voyage-live');
-      if (live) { live.href = trackHref(slug); live.hidden = false; }
     }
   });
 })();

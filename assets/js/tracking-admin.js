@@ -8,7 +8,7 @@
   var css = getComputedStyle(document.documentElement);
   var ink = css.getPropertyValue('--ink').trim() || '#234B78';
   var red = css.getPropertyValue('--action-text').trim() || '#B24A3E';
-  var state = { slug: null, route: [], marks: [], map: null, layers: null, devices: [], weatherKey: null };
+  var state = { slug: null, route: [], marks: [], map: null, layers: null, devices: [], weatherKey: null, crewKey: null };
   var LABELS = { phone: 'Phone', android: 'Backup Android' };
   var label = function (name) {
     var d = state.devices.filter(function (x) { return x.name === name; })[0];
@@ -111,16 +111,17 @@
         open.href = '/tracking/' + v.slug; open.target = '_blank'; open.rel = 'noopener';
         var copyBtn = linkButton('Copy link', function () { copy(url, copyBtn); });
         var wxBtn = v.weather && v.weatherKey ? linkButton('Weather link', function () { copy(url + '?w=' + v.weatherKey, wxBtn); }) : null;
+        var crewBtn = v.crew && v.crewKey ? linkButton('Crew link', function () { copy(location.origin + '/crew/' + v.slug + '#' + v.crewKey, crewBtn); }) : null;
         tbody.appendChild(row([
           stack([el('strong', null, v.title || v.titleCs), v.boat ? el('span', 'admin-hint', v.boat) : null]),
           stack([el('span', 'admin-nowrap', fmt(v.from) + ' –'), el('span', 'admin-nowrap', fmt(v.to))]),
           status(v),
           stack([v.devices.length ? el('span', null, v.devices.map(label).join(', ')) : el('span', 'admin-hint', 'no device'),
-                 el('span', 'admin-hint', (v.delayMin ? v.delayMin + ' min' : 'no delay') + ' · weather ' + (v.weather ? 'on' : 'off'))]),
+                 el('span', 'admin-hint', (v.delayMin ? v.delayMin + ' min' : 'no delay') + ' · weather ' + (v.weather ? 'on' : 'off') + ' · crew page ' + (v.crew ? 'on' : 'off'))]),
           stack([v.page ? (function () { var a = el('a', 'admin-link', v.page.replace('/voyages/', '')); a.href = v.page; a.target = '_blank'; a.rel = 'noopener'; return a; })()
                         : el('span', 'admin-hint', 'no voyage page'),
                  el('span', 'admin-hint', '(' + v.slug + ')')]),
-          actions([copyBtn].concat(wxBtn ? [wxBtn] : []).concat([open,
+          actions([copyBtn].concat(wxBtn ? [wxBtn] : [], crewBtn ? [crewBtn] : []).concat([open,
             linkButton('Edit', function () { edit(v.slug); }),
             linkButton('GPX', function () { api('GET', '?v=' + encodeURIComponent(v.slug)).then(downloadGpx); }),
             linkButton('Delete', function () {
@@ -253,6 +254,13 @@
     $('f-page').value = v && v.page ? v.page : '';
     $('f-weather').checked = Boolean(v && v.weather);
     state.weatherKey = v ? v.weatherKey : null;
+    state.crewKey = v ? v.crewKey : null;
+    $('f-crew').checked = Boolean(v && v.crew);
+    $('f-crew-links').value = v && v.crewLinks ? v.crewLinks.map(function (l) {
+      return l.label + ' | ' + (l.url ? (l.text && l.text !== l.url ? l.text + ' | ' : '') + l.url : l.text);
+    }).join('\n') : '';
+    $('f-crew-plan').value = v && v.crewPlan ? v.crewPlan.map(function (p) { return p.when + ' | ' + p.text; }).join('\n') : '';
+    $('f-crew-fields').hidden = !$('f-crew').checked;
     $('f-gpx').value = '';
     $('gpx-msg').textContent = v && v.route.length ? 'Route: ' + v.route.length + ' points. A new file replaces it.' : '';
     $('form-msg').textContent = '';
@@ -264,6 +272,20 @@
     draw(true);
     $('voyage-form').scrollIntoView({ behavior: 'smooth' });
   }
+  // Crew page lines: "Label | text", "Label | https://…" or "Label | text | https://…"; timeline "When | What".
+  function lines(id) {
+    return $(id).value.split('\n').map(function (l) { return l.split('|').map(function (x) { return x.trim(); }); })
+      .filter(function (parts) { return parts.length >= 2 && parts[0] && parts[1]; });
+  }
+  function crewLinks() {
+    return lines('f-crew-links').map(function (p) {
+      var last = p[p.length - 1];
+      var url = /^https:\/\//.test(last) ? last : undefined;
+      var text = url ? (p.length > 2 ? p.slice(1, -1).join(' | ') : '') : p.slice(1).join(' | ');
+      return { label: p[0], text: text, url: url };
+    });
+  }
+  $('f-crew').addEventListener('change', function () { $('f-crew-fields').hidden = !this.checked; });
   function edit(slug) { api('GET', '?v=' + encodeURIComponent(slug)).then(openForm); }
   $('new-voyage').addEventListener('click', function () { openForm(null); });
   $('cancel-form').addEventListener('click', function () { $('voyage-form').hidden = true; });
@@ -304,6 +326,9 @@
       page: $('f-page').value.trim() || undefined,
       boat: $('f-boat').value.trim() || undefined,
       weather: $('f-weather').checked, weatherKey: state.weatherKey || undefined,
+      crew: $('f-crew').checked, crewKey: state.crewKey || undefined,
+      crewLinks: crewLinks(),
+      crewPlan: lines('f-crew-plan').map(function (p) { return { when: p[0], text: p.slice(1).join(' | ') }; }),
     }).then(function (r) {
       $('voyage-form').hidden = true;
       $('list-msg').textContent = 'Saved. Link: ' + location.origin + '/tracking/' + r.slug;

@@ -2,11 +2,14 @@
 //   Write (Traccar Client, GPSLogger, OsmAnd protocol or Traccar JSON):
 //     GET/POST /api/track?id=<device id>&lat=..&lon=..&timestamp=..&speed=<knots>&bearing=..
 //     POST /api/track  {"device_id": "...", "location": {"timestamp": "...", "coords": {...}}}
-//   Read (the tracking page):
-//     GET /api/track?v=<voyage slug>
+//   Read:
+//     GET /api/track?v=<voyage ID>            tracking page (secret link): route, marks and the track
+//     GET /api/track?v=<voyage ID>&c=<crewKey> crew page: the same plus the crew links and timeline
+//     GET /api/track?page=<page name>          public voyage pages: name, dates, boat, route and marks,
+//                                              never the voyage ID, the track or any key
 // Points are kept per device in a sorted set; a voyage picks the points of its devices
 // inside its time window, shown with a delay (default 60 minutes).
-const { redis, deviceFromId, SLUG } = require('./_lib');
+const { redis, byPage, deviceFromId, same, SLUG } = require('./_lib');
 
 const KNOTS_PER_MS = 1.943844;
 const MAX_POINTS = 4000;
@@ -119,6 +122,18 @@ async function windGrid(slug, pts) {
   return grid;
 }
 
+// Public voyage pages and the overview: only what is printed on the page anyway.
+async function readPublic(req, res) {
+  const found = await byPage(String(req.query.page || ''));
+  if (!found) return res.status(404).json({ error: 'not found' });
+  const v = found[1];
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=600');
+  return res.status(200).json({
+    title: v.title, titleCs: v.titleCs || v.title, from: v.from, to: v.to, boat: v.boat || null,
+    page: v.page || null, route: v.route || [], marks: v.marks || [],
+  });
+}
+
 async function read(req, res) {
   const slug = String(req.query.v || '');
   if (!SLUG.test(slug)) return res.status(404).json({ error: 'not found' });
@@ -147,6 +162,15 @@ async function read(req, res) {
     const pts = (v.route || []).concat(track.map((p) => [p[1], p[2]]), (v.marks || []).map((m) => [m.lat, m.lon]));
     body.wind = pts.length ? await windGrid(slug, pts) : null;
   }
+  // Crew page: links and timeline only with the voyage's crew key (#<key> in the crew link).
+  const ckey = String(req.query.c || '');
+  if (ckey) {
+    if (!v.crew || !v.crewKey || !same(ckey, v.crewKey)) return res.status(404).json({ error: 'not found' });
+    body.crewLinks = v.crewLinks || [];
+    body.crewPlan = v.crewPlan || [];
+    res.setHeader('Cache-Control', 'private, no-store');
+    return res.status(200).json(body);
+  }
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=60');
   return res.status(200).json(body);
 }
@@ -154,6 +178,7 @@ async function read(req, res) {
 module.exports = async (req, res) => {
   res.setHeader('X-Robots-Tag', 'noindex');
   try {
+    if (req.method === 'GET' && req.query && req.query.page !== undefined) return await readPublic(req, res);
     if (req.method === 'GET' && req.query && req.query.v !== undefined) return await read(req, res);
     if (req.method === 'GET' || req.method === 'POST') return await write(req, res);
     return res.status(405).send('method not allowed');

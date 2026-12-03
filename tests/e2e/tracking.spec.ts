@@ -90,7 +90,7 @@ test('voyage admin: log in, create, list and delete a voyage', async ({ page }) 
   });
   expect(put.status()).toBe(200);
   const { slug } = await put.json();
-  expect(slug).toMatch(/^ci-admin-test-[0-9a-f]{6}$/);
+  expect(slug).toMatch(/^ci-admin-test-[0-9a-f]{12}$/);
   const one = await (await page.request.get(`/api/voyage?v=${slug}`, { headers: auth })).json();
   expect(one.marks[0].name).toBe('Malmö');
   // A voyage without a device: allowed, the map shows only the route.
@@ -99,6 +99,31 @@ test('voyage admin: log in, create, list and delete a voyage', async ({ page }) 
   const shown = await (await page.request.get(`/api/track?v=${slug}&nocache=${now}`)).json();
   expect(shown.track).toEqual([]);
   expect(shown.route.length).toBe(2);
+
+  // Public page name and crew page: the public API never returns the voyage ID, the track or a key.
+  const withPage = await page.request.put('/api/voyage', { headers: auth, data: { ...one, page: '/voyages/ci-admin-test',
+    crew: true, crewLinks: [{ label: 'Documents', text: 'Crew Brief', url: 'https://example.com/brief' }, { label: 'Crew List', text: 'later' }],
+    crewPlan: [{ when: 'May 2027', text: 'boarding' }] } });
+  expect(withPage.status()).toBe(200);
+  const pub = await page.request.get(`/api/track?page=ci-admin-test&nocache=${now}`);
+  expect(pub.status()).toBe(200);
+  const pubText = await pub.text();
+  expect(pubText).not.toContain(slug);
+  const pubData = JSON.parse(pubText);
+  expect(pubData.title).toBe('CI admin test');
+  expect(pubData.track).toBeUndefined();
+  expect(pubData.crewKey).toBeUndefined();
+  const edited = await (await page.request.get(`/api/voyage?v=${slug}`, { headers: auth })).json();
+  expect(edited.crewKey).toMatch(/^[0-9a-f]{12}$/);
+  expect((await page.request.get(`/api/track?v=${slug}&c=000000000000`)).status()).toBe(404);
+  const crew = await (await page.request.get(`/api/track?v=${slug}&c=${edited.crewKey}`)).json();
+  expect(crew.crewLinks.length).toBe(2);
+  expect(crew.crewPlan[0].when).toBe('May 2027');
+  await page.goto(`/crew/${slug}?lang=en#${edited.crewKey}`);
+  await expect(page.locator('#crew-voyage')).toHaveText('CI admin test');
+  await expect(page.locator('#crew-facts a[href="https://example.com/brief"]')).toBeVisible();
+  await page.goto(`/crew/${slug}?lang=en#000000000000`);
+  await expect(page.locator('#crew-note')).toContainText('not valid');
 
   await page.goto('/admin');
   await page.fill('#admin-key', adminKey());
@@ -112,4 +137,5 @@ test('voyage admin: log in, create, list and delete a voyage', async ({ page }) 
   expect((await page.request.delete(`/api/voyage?v=${slug}`, { headers: auth })).status()).toBe(200);
   const list = await (await page.request.get('/api/voyage', { headers: auth })).json();
   expect(list.voyages.map((v: { slug: string }) => v.slug)).not.toContain(slug);
+  expect((await page.request.get(`/api/track?page=ci-admin-test&nocache=${Date.now()}`)).status()).toBe(404);
 });

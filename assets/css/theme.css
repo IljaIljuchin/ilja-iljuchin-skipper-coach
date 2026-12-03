@@ -143,8 +143,9 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 /* Voyage admin (/tracking/admin, owner only): quiet, functional, ink only. */
 .track-admin h2 { font-size: clamp(28px, 2.6vw, 38px); }
 .admin-form label, .admin-form .admin-label { display: block; margin: 16px 0 6px; font: 700 12px/1.4 Arial, Helvetica, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
-.admin-form input:not([type="file"]):not([type="checkbox"]), .admin-form select { width: 100%; max-width: 30rem; padding: 9px 10px; border: 1px solid #C9D3DF; border-radius: 4px; font: inherit; color: var(--ink); background: var(--page); }
-.admin-form input:focus, .admin-form select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.admin-form input:not([type="file"]):not([type="checkbox"]), .admin-form select, .admin-form textarea { width: 100%; max-width: 30rem; padding: 9px 10px; border: 1px solid #C9D3DF; border-radius: 4px; font: inherit; color: var(--ink); background: var(--page); }
+.admin-form input:focus, .admin-form select:focus, .admin-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.admin-form textarea { max-width: 48rem; resize: vertical; }
 .admin-form input[type="file"] { padding: 6px 0; font: inherit; }
 /* Read-only value (voyage ID): looks like a field, but it cannot be edited. */
 .admin-readonly { max-width: 30rem; margin: 0; padding: 9px 10px; border: 1px dashed #C9D3DF; border-radius: 4px; background: var(--card); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: var(--text-s); overflow-wrap: anywhere; user-select: all; }
@@ -184,7 +185,6 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .admin-help-wide { max-width: 62rem; margin-top: 20px; }
 .admin-help code { padding: 1px 5px; border-radius: 4px; background: #EEF2F6; font-size: 13px; }
 .admin-help var { font-style: normal; font-weight: 700; color: var(--action-text); }
-.admin-help .admin-map-table { margin: 12px 0 4px; }
 .admin-help li { margin: 10px 0; }
 .admin-step-tag { display: inline-block; min-width: 46px; margin-right: 6px; padding: 1px 6px; border: 1px solid var(--accent); border-radius: 4px; font: 700 11px/1.5 Arial, Helvetica, sans-serif; letter-spacing: .06em; text-align: center; text-transform: uppercase; }
 .admin-help summary { cursor: pointer; font: 400 24px/1.3 Georgia, serif; color: var(--ink); }
@@ -217,7 +217,6 @@ h1 { font-size: clamp(66px, 8vw, 120px); margin: 14px 0 4px; }
 .voyage-box .voyage-facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 .voyage-box .voyage-facts dd { margin-bottom: 10px; }
 .voyage-status { margin: 6px 0 14px; padding-top: 12px; border-top: 1px solid var(--soft); font-weight: 700; }
-.voyage-live[hidden] { display: none !important; }
 .voyage-actions { display: grid; gap: 10px; justify-items: start; }
 .voyage-actions .card-link { font-size: var(--text-s); }
 .voyage-expect { margin: 18px 0 6px; font-size: var(--text-l); }
