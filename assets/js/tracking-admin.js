@@ -147,7 +147,10 @@
     lines.push('  </rte>', '</gpx>', '');
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'application/gpx+xml' }));
-    a.download = v.slug + '.gpx';
+    // File name from the public page name (baltic-seal-2027.gpx), never the voyage ID with its random ending.
+    var base = v.page ? v.page.replace('/voyages/', '') : String(v.title || v.titleCs || 'voyage').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    a.download = (base || 'voyage') + '.gpx';
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
