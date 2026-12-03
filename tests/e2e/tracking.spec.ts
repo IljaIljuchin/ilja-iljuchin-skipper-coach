@@ -79,7 +79,7 @@ test('voyage admin: hidden page, key required', async ({ page }) => {
   expect((await page.request.get('/api/voyage', { headers: { Authorization: 'Bearer wrong-key-wrong-key-wrong-key-12345' } })).status()).toBe(401);
 });
 
-test('voyage admin: log in, create, list and delete a voyage', async ({ page }) => {
+test('voyage admin: log in, create, list and delete a voyage', async ({ page }, info) => {
   test.skip(!SECRET, 'TRACK_SECRET not set');
   const auth = { Authorization: `Bearer ${adminKey()}` };
   const now = Date.now();
@@ -100,12 +100,14 @@ test('voyage admin: log in, create, list and delete a voyage', async ({ page }) 
   expect(shown.track).toEqual([]);
   expect(shown.route.length).toBe(2);
 
+  // Own page name per run and project (desktop and phone run in parallel).
+  const pageName = `ci-admin-${info.project.name}-${now}`;
   // Public page name and crew page: the public API never returns the voyage ID, the track or a key.
-  const withPage = await page.request.put('/api/voyage', { headers: auth, data: { ...one, page: '/voyages/ci-admin-test',
+  const withPage = await page.request.put('/api/voyage', { headers: auth, data: { ...one, page: `/voyages/${pageName}`,
     crew: true, crewLinks: [{ label: 'Documents', text: 'Crew Brief', url: 'https://example.com/brief' }, { label: 'Crew List', text: 'later' }],
     crewPlan: [{ when: 'May 2027', text: 'boarding' }] } });
   expect(withPage.status()).toBe(200);
-  const pub = await page.request.get(`/api/track?page=ci-admin-test&nocache=${now}`);
+  const pub = await page.request.get(`/api/track?page=${pageName}&nocache=${now}`);
   expect(pub.status()).toBe(200);
   const pubText = await pub.text();
   expect(pubText).not.toContain(slug);
@@ -122,7 +124,7 @@ test('voyage admin: log in, create, list and delete a voyage', async ({ page }) 
   await page.goto(`/crew/${slug}?lang=en#${edited.crewKey}`);
   await expect(page.locator('#crew-voyage')).toHaveText('CI admin test');
   await expect(page.locator('#crew-facts a[href="https://example.com/brief"]')).toBeVisible();
-  await page.goto(`/crew/${slug}?lang=en#000000000000`);
+  await page.goto(`/crew/${slug}?lang=en&bad=1#000000000000`);
   await expect(page.locator('#crew-note')).toContainText('not valid');
 
   await page.goto('/admin');
@@ -137,5 +139,5 @@ test('voyage admin: log in, create, list and delete a voyage', async ({ page }) 
   expect((await page.request.delete(`/api/voyage?v=${slug}`, { headers: auth })).status()).toBe(200);
   const list = await (await page.request.get('/api/voyage', { headers: auth })).json();
   expect(list.voyages.map((v: { slug: string }) => v.slug)).not.toContain(slug);
-  expect((await page.request.get(`/api/track?page=ci-admin-test&nocache=${Date.now()}`)).status()).toBe(404);
+  expect((await page.request.get(`/api/track?page=${pageName}&nocache=${Date.now()}`)).status()).toBe(404);
 });
