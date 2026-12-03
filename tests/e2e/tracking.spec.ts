@@ -4,6 +4,7 @@ import { createHmac } from 'node:crypto';
 // Voyage tracking: hidden page, write API (Traccar formats), voyage window and delay.
 // The full round trip needs TRACK_SECRET (GitHub secret, same value as in Vercel);
 // it writes only to the test device "ci" (keeps 20 points) and the voyage "ci-test".
+// On previews all of it lands in the preview data (Redis prefix "preview:"), never in production.
 const SECRET = process.env.TRACK_SECRET;
 const hmac = (label: string) => createHmac('sha256', SECRET!).update(label).digest('hex');
 const adminKey = () => process.env.TRACK_ADMIN_KEY || hmac('admin');

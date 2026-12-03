@@ -6,18 +6,38 @@ const REDIS_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_
 const REDIS_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 const SECRET = process.env.TRACK_SECRET || '';
 
+// Previews and local runs share the database with production (Upstash free plan, one database),
+// so every key they touch gets the prefix "preview:". Production data stays out of their reach;
+// only VERCEL_ENV=production (set by Vercel) works without a prefix.
+const PREFIX = process.env.VERCEL_ENV === 'production' ? '' : 'preview:';
+// Which arguments of each command are keys: 'first' = the first one, 'all' = every one.
+const KEYS = {
+  GET: 'first', SET: 'first', ZADD: 'first', ZRANGEBYSCORE: 'first', ZREMRANGEBYSCORE: 'first', ZREMRANGEBYRANK: 'first',
+  SADD: 'first', SREM: 'first', SMEMBERS: 'first', HSET: 'first', HGETALL: 'first', HDEL: 'first',
+  DEL: 'all', EXISTS: 'all', MGET: 'all', SCAN: 'match',
+};
+function withPrefix([cmd, ...args]) {
+  const kind = KEYS[cmd];
+  if (!kind) throw new Error(`Redis command ${cmd} is not allowed`);
+  if (kind === 'first') return [cmd, PREFIX + args[0], ...args.slice(1)];
+  if (kind === 'all') return [cmd, ...args.map((k) => PREFIX + k)];
+  return [cmd, ...args.map((x, i) => (args[i - 1] === 'MATCH' ? PREFIX + x : x))];
+}
+
 // Run several Redis commands in one request; returns their results in order.
 async function redis(commands) {
   if (!REDIS_URL || !REDIS_TOKEN) throw new Error('Redis is not configured');
   const res = await fetch(`${REDIS_URL}/pipeline`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${REDIS_TOKEN}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(commands),
+    body: JSON.stringify(commands.map(withPrefix)),
   });
   if (!res.ok) throw new Error(`Redis HTTP ${res.status}`);
   const out = await res.json();
-  return out.map((r) => {
+  return out.map((r, i) => {
     if (r.error) throw new Error(r.error);
+    // SCAN returns full key names: hand them back without the prefix.
+    if (commands[i][0] === 'SCAN') return [r.result[0], r.result[1].map((k) => k.slice(PREFIX.length))];
     return r.result;
   });
 }

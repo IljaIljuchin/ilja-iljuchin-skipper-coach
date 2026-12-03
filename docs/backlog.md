@@ -3,7 +3,7 @@
 Work that is planned but not scheduled yet. Newest decisions first.
 
 ## Next
-- **Separate test database for previews and CI** (security audit 2026-12-03, priority) – previews and the Playwright tests write to the production Upstash Redis, so a bug on `dev` or a failed test can damage live voyages (4 leftover test voyages on 2026-12-03). Create a second free Upstash database, set its `KV_REST_API_*` for the Preview environment in Vercel only, move `ci-test` there; production keeps its own. Admin on the preview then edits test data only.
+- Nothing scheduled. Separate preview data done 2026-12-03 (Redis prefix `preview:`, no second database on the free plan).
 
 ## Waiting
 - **GitHub: old commit removal** – support ticket opened 2026-12-01 to remove the cached commit ec5417e (Baltic crew documents). When GitHub confirms, check that https://github.com/IljaIljuchin/ilja-iljuchin-skipper-coach/commit/ec5417e762ae2bf46b5e7c1aa6a18ce9a043f6ce returns 404. Optional: delete the two old Vercel deployments iljuchin-o8a0oxova and iljuchin-lts2b038s (protected, only cleanup).
