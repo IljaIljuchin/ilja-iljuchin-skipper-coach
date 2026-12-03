@@ -125,7 +125,10 @@ async function windGrid(slug, pts) {
 // Public voyage pages and the overview: only what is printed on the page anyway.
 async function readPublic(req, res) {
   const found = await byPage(String(req.query.page || ''));
-  if (!found) return res.status(404).json({ error: 'not found' });
+  if (!found) {
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300');
+    return res.status(404).json({ error: 'not found' });
+  }
   const v = found[1];
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=600');
   return res.status(200).json({

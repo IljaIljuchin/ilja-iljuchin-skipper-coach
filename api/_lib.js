@@ -71,24 +71,16 @@ async function scan(pattern) {
   return keys;
 }
 
-// Voyage ID (secret) for a public page name: the index page:<name> kept by the admin API,
-// or, if the index is missing, a scan of all voyages. Returns [slug, voyage] or null.
+// Voyage ID (secret) for a public page name: the index page:<name> kept by the admin API.
+// One Redis read per unknown name, never a scan (a public endpoint must stay cheap).
+// Returns [slug, voyage] or null. A voyage without the index: open it in the admin and save.
 async function byPage(name) {
   if (!PAGE.test(name)) return null;
   const [slug] = await redis([['GET', `page:${name}`]]);
-  if (slug) {
-    const [raw] = await redis([['GET', `voy:${slug}`]]);
-    const v = raw && JSON.parse(raw);
-    if (v && v.page === `/voyages/${name}`) return [slug, v];
-  }
-  const keys = await scan('voy:*');
-  if (!keys.length) return null;
-  const [raws] = await redis([['MGET', ...keys]]);
-  for (let i = 0; i < keys.length; i++) {
-    const v = raws[i] && JSON.parse(raws[i]);
-    if (v && v.page === `/voyages/${name}`) return [keys[i].slice(4), v];
-  }
-  return null;
+  if (!slug) return null;
+  const [raw] = await redis([['GET', `voy:${slug}`]]);
+  const v = raw && JSON.parse(raw);
+  return v && v.page === `/voyages/${name}` ? [slug, v] : null;
 }
 
 module.exports = { redis, scan, byPage, deviceId, deviceFromId, isAdmin, same, SLUG, PAGE };

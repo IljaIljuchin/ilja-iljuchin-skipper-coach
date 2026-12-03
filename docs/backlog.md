@@ -3,6 +3,8 @@
 Work that is planned but not scheduled yet. Newest decisions first.
 
 ## Next
+- **Separate test database for previews and CI** (security audit 2026-12-03, priority) – previews and the Playwright tests write to the production Upstash Redis, so a bug on `dev` or a failed test can damage live voyages (4 leftover test voyages on 2026-12-03). Create a second free Upstash database, set its `KV_REST_API_*` for the Preview environment in Vercel only, move `ci-test` there; production keeps its own. Admin on the preview then edits test data only.
+
 - **Lefkada 2027: stops and crew status** – route and legs are done (2026-12-02); add the stops in /admin (e.g. Lefkada, Corfu, Argostoli, Zakynthos) so the map shows labels and "Start and finish" fills in. Decide whether the crew is complete (waiting list) or open (Join the crew / Price on request).
 
 - **Admin: standard login instead of the shared key** – owner's decision pending (2026-12-03). DNS of iljuchin.com is at WEDOS, so Cloudflare Access would first need the DNS moved to Cloudflare (copy every record incl. e-mail, then switch nameservers) and `/admin` + `/api/voyage` served through Cloudflare. Alternative without a DNS move: Sign in with Google (OpenID Connect) on `/admin`, API accepts only the owner's e-mail; the shared key stays only for `scripts/voyage.mjs` and the tests.

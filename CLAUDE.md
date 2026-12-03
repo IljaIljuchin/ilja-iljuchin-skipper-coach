@@ -37,7 +37,7 @@ Every page follows the same skeleton; keep it identical across pages.
 2. Hero (`.hero`): primary navigation (`.site-nav`, same links on every page, `aria-current` on the active one), `h1` with `.role`, `.tagline`, and exactly one `.cta`.
 3. Content sections (`.subpage-section`). Items in `.detail-grid` are flat `.detail-card`s with a thin domain line; How sections use numbered `.steps`.
 4. Bottom section (`.page-bridge` > `.bridge-cols`): main call to action on the left (2/3), the shared "Prefer to reach me directly?" contact card (`.bridge-side`: heading, QR code and vCard button; on phones only the button) on the right (1/3). Home ends with the same bottom section after the "Brief → Act → Debrief → Repeat" band.
-5. Footer: copyright with business name and IČO (`Ing. Ilja Iljuchin · Skipper & Coach · IČO 88162541`) on the left, "Last updated" date on the right; then `site.js` and the Cloudflare analytics script.
+5. Footer: copyright with business name and IČO (`Ing. Ilja Iljuchin · Skipper & Coach · IČO 88162541`) on the left, "Last updated" date on the right; then `site.js` and the Cloudflare analytics script (not on the hidden pages `/admin`, `/tracking`, `/crew`: their paths carry secret IDs and the admin key sits in the browser).
 
 Main call to action per page:
 - `index.html`, `coach.html`, `programs.html`, `skipper.html`: "Book a call" / "Domluvit konzultaci" (cal.com). Secondary options (CV request, link to the other service) go in `.bridge-alt` under the button. No social links here.
