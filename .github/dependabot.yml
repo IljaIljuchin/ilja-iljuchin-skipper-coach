@@ -1,0 +1,21 @@
+# Dependabot: weekly pull requests when GitHub Actions or the test tools (tests/package.json)
+# have a new version. Security fixes come at once (repository setting). The website itself has
+# no npm dependencies; Leaflet in assets/vendor/ is checked by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
+  - package-ecosystem: npm
+    directory: /tests
+    target-branch: dev
+    schedule:
+      interval: weekly
+    groups:
+      test-tools:
+        patterns: ['*']
