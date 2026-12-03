@@ -73,6 +73,22 @@ Live under `/cs/` (`cs/index.html`, `cs/coach.html`, `cs/skipper.html`, `cs/abou
 - New pages: `python3 scripts/cs_scaffold.py scaffold` creates the Czech copy (noindex), translate it, then `python3 scripts/cs_scaffold.py publish <page>`.
 - All pages reference assets with absolute paths (`/assets/...`), so Czech pages share them unchanged.
 
+## Custom Mechanisms (where the standards end)
+Everything else is standard (HTML/CSS/JS, schema.org JSON-LD, hreflang, sitemap, CSP, GPX, Traccar/OsmAnd protocol, Leaflet, Vercel functions, Redis, Playwright). These parts are built for this site; know them before changing anything around them.
+| Mechanism | Where | What to watch | How to verify |
+|---|---|---|---|
+| Shared head, navigation and footer are copied into every page (no templates) | all `*.html`, `cs/`, `voyages/`, templates in `docs/voyage-templates/` | A change to nav, footer or a script tag must go into every page EN + CZ; `git grep` the old text first and count hits | `tests/e2e/site.spec.ts`, `cd tests && npm run validate` |
+| Pre-commit hook | `.githooks/pre-commit` | Stamps "Last updated", sitemap `<lastmod>`, bumps `?v=` on CSS/JS, regenerates FAQ JSON-LD (`faq_schema.py`) and the privacy PDFs, runs `check_voyages.py`. Never hand-edit the FAQPage block or `?v=`; edit the visible FAQ and commit | Commit output lists what it did |
+| Voyage facts | `assets/js/voyage.js` `fill()`, `data-field` | Name, dates, boat, stops come from the admin through `data-track`; never write them into the HTML | Voyage page shows them on the preview |
+| Admin login | `api/_lib.js` `isAdmin`, `assets/js/tracking-admin.js` | One shared bearer key (HMAC of `TRACK_SECRET`, or `TRACK_ADMIN_KEY`) kept in the browser's localStorage; the preview and production share the same data | `tests/e2e/tracking.spec.ts` |
+| Device identifiers | `api/_lib.js`, `scripts/voyage.mjs` | HMAC of `TRACK_SECRET`; changing the secret changes every device ID in Traccar Client | `node scripts/voyage.mjs ids <name>` |
+| Dates | `voyage.js`, `tracking.js`, `tracking-admin.js` | Formatted by hand as `27.12.2026` (no slashes) in both languages | Visual check |
+| Read more / Show more / reference carousel | `assets/js/site.js`, `theme.css` | Phones only; `data-show-more` on the list | `site.spec.ts` |
+| Visual baselines | `tests/e2e/__screenshots__/` | A copy change inside a photo band changes its height and fails `visual.spec.ts`; take the new PNG from the `visual-screenshots` artifact, look at it, commit it | Post-deploy run |
+| Czech scaffold | `scripts/cs_scaffold.py` | New pages only | Page under `/cs/` is noindex until published |
+
+Before saying a task is done: `python3 scripts/check_voyages.py`, `cd tests && npm run validate`, push to `dev`, wait for Static checks and Post-deploy checks to be green on that commit, and look at the preview.
+
 ## Working Rules for Claude Code
 1. **Language:** The site is bilingual: English at the root, Czech under `/cs/`. Every copy change goes into both languages. Filenames, identifiers, code comments and commit messages stay in English.
 2. **Plan before editing:** For multi-file changes, layout shifts, or copy rewrites, propose a concise plan first and wait for confirmation unless explicitly asked to apply immediately.
