@@ -46,6 +46,7 @@ jobs:
             --exclude '^https://www\.iljuchin\.com'
             --exclude '/tracking/'
             --exclude '/voyages$'
+            --exclude "https://openseamap.org"
             --accept 200,206,429
             --max-retries 2
             './*.html' './cs/*.html' './voyages/*.html' './cs/voyages/*.html'
