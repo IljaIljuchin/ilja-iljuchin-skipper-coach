@@ -18,10 +18,10 @@ jobs:
       BASE_URL: https://www.iljuchin.com
       TRACK_SECRET: ${{ secrets.TRACK_SECRET }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -31,7 +31,7 @@ jobs:
       # Visual baselines are checked after every deployment (Post-deploy); the look of the
       # site changes only then, so the daily run skips them.
       - run: npm run e2e -- --grep-invert visual
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: playwright-report
