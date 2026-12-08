@@ -1,0 +1,7 @@
+/* Used only by visual.spec.ts for the photo bands: text becomes invisible, so the screenshot
+   compares the photo, overlay, lines, circles and the band size, not font anti-aliasing. */
+* {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+}

@@ -53,10 +53,10 @@ See [`docs/cs-glossary.md`](docs/cs-glossary.md) for consistent Czech terms.
 
 - **On every push** (`.github/workflows/static-checks.yml`): HTML validation and broken links.
 - **After every Vercel deployment** (`.github/workflows/post-deploy.yml`): Playwright tests on desktop and phone (pages, language switch, booking and form links, PDFs, redirects, 404, layout) and, on production, Lighthouse.
-- **Every day at 06:00 UTC** (`.github/workflows/production-check.yml`): the same Playwright tests against www.iljuchin.com; GitHub sends an e-mail when it fails.
+- **Every day at 06:00 UTC** (`.github/workflows/production-check.yml`): the same Playwright tests except the visual ones against www.iljuchin.com; GitHub sends an e-mail when it fails.
 - **Every week** (`.github/dependabot.yml`): Dependabot opens a pull request into `dev` when GitHub Actions or the test tools have a new version; secret scanning and push protection are on for the repository.
 - **Preview data**: previews write to the same Upstash database under the key prefix `preview:` (`api/_lib.js`), never to production data; `tests/global-setup.ts` copies the public voyage facts from production into the preview before the tests.
-- **Visual checks** (`tests/e2e/visual.spec.ts`): heroes, photo bands and portraits are compared with approved screenshots in `tests/e2e/__screenshots__/`; a difference over 1 % fails the run. Every Post-deploy run also uploads fresh screenshots (artifact `visual-screenshots`); after an approved visual change, commit those as the new baselines.
+- **Visual checks** (`tests/e2e/visual.spec.ts`): heroes, photo bands (without their text, `visual-hide-text.css`, so font anti-aliasing does not fail the run) and portraits are compared with approved screenshots in `tests/e2e/__screenshots__/`; a difference over 1 % fails the run. Every Post-deploy run also uploads fresh screenshots (artifact `visual-screenshots`); after an approved visual change, commit those as the new baselines.
 - **Protected `main`**: production gets only commits that passed HTML validation, Broken links and Playwright on their `dev` preview. Deploy: `git push origin dev:main` after the latest `dev` commit is green.
 - Results: GitHub → Actions.
 

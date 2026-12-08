@@ -28,7 +28,9 @@ jobs:
           cache-dependency-path: tests/package-lock.json
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run e2e
+      # Visual baselines are checked after every deployment (Post-deploy); the look of the
+      # site changes only then, so the daily run skips them.
+      - run: npm run e2e -- --grep-invert visual
       - uses: actions/upload-artifact@v4
         if: always()
         with:
