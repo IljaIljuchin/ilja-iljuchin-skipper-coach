@@ -29,6 +29,9 @@ const SHOTS: [name: string, path: string, selector: string][] = [
 
 const updating = !!process.env.UPDATE_SNAPSHOTS;
 
+// The site's CSP (style-src 'self') would block the stylesheet Playwright injects for stylePath.
+test.use({ bypassCSP: true });
+
 test.beforeEach(async ({ page, baseURL }) => {
   const secret = process.env.VERCEL_BYPASS;
   if (secret) {

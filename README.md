@@ -55,6 +55,7 @@ See [`docs/cs-glossary.md`](docs/cs-glossary.md) for consistent Czech terms.
 - **After every Vercel deployment** (`.github/workflows/post-deploy.yml`): Playwright tests on desktop and phone (pages, language switch, booking and form links, PDFs, redirects, 404, layout) and, on production, Lighthouse.
 - **Every day at 06:00 UTC** (`.github/workflows/production-check.yml`): the same Playwright tests except the visual ones against www.iljuchin.com; GitHub sends an e-mail when it fails.
 - **Every week** (`.github/dependabot.yml`): Dependabot opens a pull request into `dev` when GitHub Actions or the test tools have a new version; secret scanning and push protection are on for the repository.
+- **After every push** (`.github/workflows/upkeep.yml`, Site upkeep): on `dev` stamps Last updated, sitemap, FAQ data, `?v=` and privacy PDFs for pages edited on github.com (`scripts/upkeep.py`); on `main` moves `dev` forward. How to edit the site on GitHub alone: `docs/editing-on-github.md`.
 - **Preview data**: previews write to the same Upstash database under the key prefix `preview:` (`api/_lib.js`), never to production data; `tests/global-setup.ts` copies the public voyage facts from production into the preview before the tests.
 - **Visual checks** (`tests/e2e/visual.spec.ts`): heroes, photo bands (without their text, `visual-hide-text.css`, so font anti-aliasing does not fail the run) and portraits are compared with approved screenshots in `tests/e2e/__screenshots__/`; a difference over 1 % fails the run. Every Post-deploy run also uploads fresh screenshots (artifact `visual-screenshots`); after an approved visual change, commit those as the new baselines.
 - **Protected `main`**: production gets only commits that passed HTML validation, Broken links and Playwright on their `dev` preview. Deploy: `git push origin dev:main` after the latest `dev` commit is green.
@@ -69,7 +70,8 @@ Every file in the repository and what it is for. When you add, rename or remove 
 | File | What it does | When it runs |
 |---|---|---|
 | `scripts/voyage.mjs` | Prints the admin key and device identifiers; can create and delete voyages from the command line. Reads `TRACK_SECRET` from the private infra folder. | By hand |
-| `scripts/check_voyages.py` | Checks that every voyage has an EN and CZ page, both overview cards and the same voyage ID. | Every commit and on GitHub |
+| `scripts/check_voyages.py` | Checks that every voyage has an EN and CZ page, both overview cards with the same `data-page`, and that no secret link is in the repo. | Every commit and on GitHub |
+| `scripts/upkeep.py` | The pre-commit hook's work (stamp, sitemap, FAQ data, `?v=`, privacy PDFs) for pages edited on github.com. | Site upkeep, after every push to `dev` |
 | `scripts/cs_scaffold.py` | Creates the Czech copy of a new page (noindex), then publishes it after translation. | By hand, new pages |
 | `scripts/privacy_pdf.sh` | Prints the privacy PDFs from `privacy.html` and `cs/privacy.html`. | Commit hook, when the privacy pages or `theme.css` change |
 | `scripts/safety_policy_pdf.sh` | Prints the Safety Policy PDFs from `docs/safety-policy/`. | By hand, after a policy change |
@@ -90,6 +92,7 @@ Every file in the repository and what it is for. When you add, rename or remove 
 | `backlog.md` | Planned work: Next, Waiting, Later |
 | `cs-glossary.md` | Czech terms, so the Czech copy stays consistent |
 | `voyages-howto.md` | Step-by-step: a new voyage (admin, pages, cards) |
+| `editing-on-github.md` | How to edit the site on github.com alone (Czech): `dev`, checks, preview, pull request, what to do when a check fails |
 | `voyage-templates/` | Templates for a voyage page and an overview card, EN + CZ |
 | `references-template.md` | The references stripe, to insert once real, consented quotes exist |
 | `tracking-proposal.md` | Proposal and decisions for voyage tracking |
@@ -233,6 +236,7 @@ Odstíny pro karty na Home se míchají v CSS přes `color-mix()`, nikdy se nep�
 - [Czech glossary](docs/cs-glossary.md)
 - [Reference stripe template](docs/references-template.md)
 - [New voyage: how-to](docs/voyages-howto.md)
+- [Editing the site on GitHub](docs/editing-on-github.md)
 - [Safety Policy sources](docs/safety-policy/)
 
 ## Licence

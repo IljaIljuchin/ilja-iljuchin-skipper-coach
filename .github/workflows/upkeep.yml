@@ -1,0 +1,67 @@
+# Site upkeep: does on GitHub what the local pre-commit hook does, so the site can be
+# edited on github.com alone (see docs/editing-on-github.md).
+#   - after a push to dev: Last updated stamp, sitemap <lastmod>, FAQ structured data,
+#     ?v= cache busting and privacy PDFs for the changed files (scripts/upkeep.py);
+#     if anything changed, one extra commit "Site upkeep" on dev, then Static checks again.
+#   - after a push to main (a merged pull request): dev moves forward to main, so the two
+#     branches never drift apart.
+name: Site upkeep
+
+on:
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: upkeep-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  upkeep:
+    name: Stamp, sitemap, FAQ data, PDFs
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+      - name: Fonts for the privacy PDFs (Arial, Georgia)
+        if: contains(join(github.event.commits.*.modified, ' '), 'privacy') || contains(join(github.event.commits.*.modified, ' '), 'theme.css')
+        run: |
+          echo ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true | sudo debconf-set-selections
+          sudo apt-get update -qq && sudo apt-get install -y -qq ttf-mscorefonts-installer >/dev/null
+      - name: Upkeep
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: python3 scripts/upkeep.py "${{ github.event.before }}" "${{ github.sha }}"
+      - name: Commit and recheck
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "nothing to commit"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Site upkeep: last updated, sitemap, FAQ data, cache busting"
+          git pull --rebase origin dev
+          git push origin HEAD:dev
+          gh workflow run static-checks.yml --ref dev
+
+  sync-dev:
+    name: Move dev forward to main
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git fetch origin dev
+          if git merge-base --is-ancestor origin/dev HEAD; then
+            git push origin HEAD:dev && echo "dev = main"
+          else
+            echo "::warning::dev has commits that are not on main; open a pull request dev -> main"
+          fi

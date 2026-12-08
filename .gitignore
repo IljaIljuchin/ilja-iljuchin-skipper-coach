@@ -11,3 +11,4 @@
 *.docx
 *.JPG
 *.jpeg
+/test-results/

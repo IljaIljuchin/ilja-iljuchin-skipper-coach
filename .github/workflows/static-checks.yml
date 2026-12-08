@@ -5,6 +5,8 @@ on:
   push:
     branches: [dev, main]
   pull_request:
+  # Started by Site upkeep after its own commit (commits made by a workflow trigger no push event).
+  workflow_dispatch:
 
 jobs:
   html:
