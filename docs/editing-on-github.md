@@ -75,3 +75,73 @@ Tip: víc souborů najednou – na stránce repozitáře (větev `dev`) stiskně
 
 Stane se jen výjimečně (např. dva pull requesty zároveň). Poznáte to podle varování v Actions → *Site upkeep* → *Move dev forward to main*, nebo na stránce větve `dev` („X commits behind main“).
 Řešení: **Pull requests → New pull request → base: `dev` ← compare: `main`** → Create → Merge. Tím se `dev` srovná s `main`.
+
+## 7. Totéž v terminálu (volitelné)
+
+Pro práci na vlastním počítači (VS Code, Terminál). Potřebujete `git`, `python3` a GitHub CLI `gh` (`brew install gh`, pak jednou `gh auth login`).
+
+### Jednou na novém počítači
+```sh
+git clone https://github.com/IljaIljuchin/ilja-iljuchin-skipper-coach.git
+cd ilja-iljuchin-skipper-coach
+git config core.hooksPath .githooks      # zapne lokální hook (datum, sitemap, FAQ data, kontrola plaveb)
+git switch dev
+```
+
+### Před každou prací (srovnat se s GitHubem)
+```sh
+git switch dev                           # vždy pracovat na dev
+git pull --ff-only                       # stáhnout změny (i commity „Site upkeep“ a posun po merge)
+git status                               # má hlásit „Your branch is up to date with 'origin/dev'“
+```
+Když `git pull --ff-only` skončí chybou, máte lokální změny, které na GitHubu nejsou, a zároveň GitHub má nové. Pak `git pull --rebase` a pokračujte.
+
+### Úprava, commit, push
+```sh
+# upravit soubory v editoru (EN i CZ), pak:
+npx serve .                              # náhled na http://localhost:3000 (Ctrl+C ukončí)
+python3 scripts/check_voyages.py         # jen když jste měnil plavby; musí napsat OK
+git status                               # co se změnilo
+git diff                                 # přesně jaké řádky
+git add -A
+git commit -m "Coach: nová věta v úvodu (EN + CZ)"   # hook doplní datum, sitemap, FAQ data
+git push                                 # na dev → náhled + kontroly
+```
+
+### Kontroly a náhled
+```sh
+gh run list -L 5                         # stav posledních běhů (Site upkeep, Static checks, Post-deploy)
+gh run watch                             # sledovat běžící běh, dokud neskončí
+gh run view --web                        # otevřít detail v prohlížeči
+```
+Volitelně lokálně: `cd tests && npm ci && npm run validate && cd ..` (kontrola HTML).
+
+### Nasazení do produkce
+```sh
+gh pr create --base main --head dev --title "Coach: nové texty" --body "Texty EN + CZ"
+gh pr checks --watch                     # počkat, až je vše zelené
+gh pr merge --merge                      # sloučit (jen merge commit)
+git pull --ff-only                       # dev se mezitím sám posunul na main; stáhnout
+```
+(Rychlá cesta bez pull requestu, když jsou kontroly posledního commitu na `dev` zelené: `git push origin dev:main`.)
+
+### Když se `dev` a `main` rozejdou
+```sh
+git fetch
+git log --oneline origin/dev..origin/main   # co je na main a chybí na dev
+git switch dev && git pull --ff-only
+git merge origin/main -m "Sync dev with main"
+git push
+```
+
+### Pull requesty od Dependabota (nové verze nástrojů)
+```sh
+gh pr list                               # otevřené pull requesty
+gh pr checks <číslo>                     # jsou kontroly zelené?
+gh pr merge <číslo> --merge              # sloučit do dev
+git pull --ff-only                       # stáhnout
+```
+Do produkce se dostanou s dalším nasazením (`dev` → `main`).
+
+### Nikdy
+`git push --force`, `git push` přímo do `main` bez zelených kontrol, `git reset --hard` na sdílené větvi, mazání větve `dev`.
