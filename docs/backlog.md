@@ -6,7 +6,7 @@ Work that is planned but not scheduled yet. Newest decisions first.
 - Nothing scheduled. QR links done 2026-12-17; the owner's steps are done too: Vercel 2FA, WEDOS auto-renew and lock, UptimeRobot monitor. No privacy-notice sentence, by the owner's decision.
 
 ## Waiting
-- **Old Vercel deployments** – GitHub removed the cached commit ec5417e (ticket 5084825 closed; commit, tree, patch, zip and API return 404, checked 2026-12-17). Still there: the two old Vercel deployments iljuchin-o8a0oxova and iljuchin-lts2b038s from 2026-11-30 (protected by Vercel login, only cleanup).
+- Nothing waiting. The cached commit ec5417e is gone from GitHub (ticket 5084825, checked 2026-12-17); the two old Vercel deployments of 2026-11-30 and the local copy were deleted on 2026-12-17.
 
 ## Later
 - **Tally: one bilingual form instead of EN + CZ pairs** – Tally now supports several languages in one form (noted 2026-12-10). A link with `?_lang=cs` (or `en`) opens the form in that language and hides the language picker. Today there are four pairs: CV request, programme enquiry, voyage waiting list and voyage enquiry. Each pair could become one form with an English and a Czech translation: one place for questions and answers, one webhook or export. What would change:
