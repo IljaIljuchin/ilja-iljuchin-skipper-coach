@@ -94,6 +94,7 @@ One row per material. `targets` lists the QR codes printed on it. `tools/qr.mjs 
 | `offer-fleet-2026-12` | li, fb | Offer: fleet | 2026-12 | (fill in) | draft |
 | `offer-las-2026-12` | li, fb | Offer: Leadership at Sea | 2026-12 | (fill in) | draft |
 | `offer-racing-2026-12` | li, fb | Offer: racing | 2026-12 | (fill in) | draft |
+| `offer-charter-2026-12` | li | Offer: charter | 2026-12 | (fill in) | draft |
 
 Status values:
 

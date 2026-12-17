@@ -8,7 +8,7 @@ Risk analysis of the QR redirect described in [qr-links.md](qr-links.md).
 - Function region set to Frankfurt: `"regions": ["fra1"]` in `vercel.json`. Before, responses showed `x-vercel-id: fra1::iad1::…`, so functions ran in Washington, D.C.
 - UptimeRobot added to the user agents that are not counted.
 
-The owner's own steps (Vercel 2FA, WEDOS auto-renew and lock, an UptimeRobot monitor) are tracked in `docs/backlog.md`.
+The owner's own steps were also done on 2026-12-17: Vercel 2FA turned on; WEDOS auto-renewal and registrar lock checked; UptimeRobot monitor on `/qr/web/card-monitor-2026-12` added; the local `.env.local`, which held the full token, deleted. The owner decided not to add a QR sentence to the privacy notice.
 
 - **Written:** 2026-12-17.
 - **Implementation assessed:** `api/qr.js`, `api/_qr.js`, the `/qr/:target/:label` rewrite in `vercel.json`, and `redis()` in `api/_lib.js`.
@@ -376,8 +376,8 @@ Severity = likelihood × impact (low 1, medium 2, high 3). Sorted from most to l
 |---|---|---|---|---|---|---|
 | R14 | Wrong code goes to print | medium | medium | 4 | implemented | Generator validates; follow the checklist |
 | R2 | Volume abuse exhausts Vercel or Upstash free plans | low | high | 3 | implemented (WAF rule, 2026-12-17) | Attack Mode on demand |
-| R3 | Printed codes depend on Vercel, domain, DNS | low | high | 3 | partly implemented | WEDOS auto-renew and lock (now); static fallback (if needed); UptimeRobot QR monitor (now) |
-| R8 | Token leak, account takeover | low | high | 3 | partly implemented | Vercel 2FA (now); delete `.env.local` when done |
+| R3 | Printed codes depend on Vercel, domain, DNS | low | high | 3 | implemented (WEDOS checked, UptimeRobot monitor) | Static fallback, only if needed |
+| R8 | Token leak, account takeover | low | high | 3 | implemented (2FA, `.env.local` deleted) | Rotate on suspicion |
 | R11 | Numbers are noisy; UTM not visible in analytics | high | low | 3 | accepted | Read daily keys; compare materials |
 | R13 | Redirect latency, function region | medium | low | 2 | implemented (`fra1`, 2026-12-17) | none |
 | R1 | Upstash down, limit reached, DB deleted | low | medium | 2 | implemented | Monthly Usage look |
@@ -386,7 +386,7 @@ Severity = likelihood × impact (low 1, medium 2, high 3). Sorted from most to l
 | R12 | Shared budget with voyage tracking | low | medium | 2 | proposed | Check Usage before voyages |
 | R4 | Unbounded key growth | low | low | 1 | implemented | Watch `qr:overflow` |
 | R5 | Open redirect, injection | low | low | 1 | implemented | none |
-| R9 | Privacy and GDPR | low | low | 1 | implemented / proposed | One sentence in the privacy notice (to verify) |
+| R9 | Privacy and GDPR | low | low | 1 | implemented; privacy sentence declined by the owner | none |
 
 R14 has the highest raw score, but it is already handled by the generator's validation and the checklist. The highest open risks are R2, R3 and R8.
 
