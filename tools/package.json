@@ -1,0 +1,12 @@
+{
+  "name": "iljuchin-tools",
+  "private": true,
+  "description": "Local tools for www.iljuchin.com (not deployed): QR code generator for the /qr/ redirect links.",
+  "type": "module",
+  "scripts": {
+    "qr": "node qr.mjs"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

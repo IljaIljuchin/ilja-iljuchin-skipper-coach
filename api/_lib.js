@@ -13,7 +13,8 @@ const PREFIX = process.env.VERCEL_ENV === 'production' ? '' : 'preview:';
 // Which arguments of each command are keys: 'first' = the first one, 'all' = every one.
 const KEYS = {
   GET: 'first', SET: 'first', ZADD: 'first', ZRANGEBYSCORE: 'first', ZREMRANGEBYSCORE: 'first', ZREMRANGEBYRANK: 'first',
-  SADD: 'first', SREM: 'first', SMEMBERS: 'first', HSET: 'first', HGETALL: 'first', HDEL: 'first',
+  SADD: 'first', SREM: 'first', SMEMBERS: 'first', SCARD: 'first', HSET: 'first', HGETALL: 'first', HDEL: 'first',
+  INCR: 'first',
   DEL: 'all', EXISTS: 'all', MGET: 'all', SCAN: 'match',
 };
 function withPrefix([cmd, ...args]) {
@@ -25,12 +26,14 @@ function withPrefix([cmd, ...args]) {
 }
 
 // Run several Redis commands in one request; returns their results in order.
-async function redis(commands) {
+// timeout (ms, optional): give up instead of waiting, e.g. for the QR redirects that must stay fast.
+async function redis(commands, { timeout } = {}) {
   if (!REDIS_URL || !REDIS_TOKEN) throw new Error('Redis is not configured');
   const res = await fetch(`${REDIS_URL}/pipeline`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${REDIS_TOKEN}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(commands.map(withPrefix)),
+    signal: timeout ? AbortSignal.timeout(timeout) : undefined,
   });
   if (!res.ok) throw new Error(`Redis HTTP ${res.status}`);
   const out = await res.json();

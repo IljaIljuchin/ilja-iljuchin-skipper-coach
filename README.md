@@ -25,13 +25,15 @@ assets/js/voyage.js   Voyage pages and overview (facts from the admin by page na
 assets/js/crew.js     Private crew page /crew/<voyage ID>#<crew key> (links and timeline from the admin)
 assets/js/tracking*.js Tracking page and the voyage admin (/admin)
 assets/vendor/        Map libraries (Leaflet, leaflet-velocity) with their licences
-api/                  Serverless functions: positions and voyages (track.js, voyage.js, _lib.js)
+api/                  Serverless functions: positions and voyages (track.js, voyage.js, _lib.js), QR redirects (qr.js, _qr.js)
 assets/img/           Images (hero, band photos, portraits, share images), flags/
 assets/docs/          Downloadable PDFs (Safety Policy, privacy notice)
 contact.vcf           Contact card (its URL is printed in QR codes, keep it at the root)
 robots.txt, sitemap.xml, vercel.json, favicons
 docs/                 Working documents, not deployed (backlog, Czech glossary, templates, PDF sources)
 scripts/              Helper scripts, not deployed (voyages, Czech page scaffold, PDF printing)
+tools/                Local tools, not deployed (QR code generator for /qr/ links)
+.env.example          Names of the environment variables (values only in Vercel and the git-ignored .env.local)
 tests/                Playwright tests, HTML validation config, Lighthouse config
 .githooks/            Pre-commit hook (dates, sitemap, FAQ structured data, cache busting, privacy PDFs)
 CLAUDE.md             Rules for AI-assisted editing
@@ -75,6 +77,8 @@ Every file in the repository and what it is for. When you add, rename or remove 
 | `scripts/cs_scaffold.py` | Creates the Czech copy of a new page (noindex), then publishes it after translation. | By hand, new pages |
 | `scripts/privacy_pdf.sh` | Prints the privacy PDFs from `privacy.html` and `cs/privacy.html`. | Commit hook, when the privacy pages or `theme.css` change |
 | `scripts/safety_policy_pdf.sh` | Prints the Safety Policy PDFs from `docs/safety-policy/`. | By hand, after a policy change |
+| `tools/qr.mjs` | Makes QR code PNGs for `/qr/<target>/<label>` links into `tools/out/` (git-ignored). Without arguments it is guided and adds the label to the registry in `docs/qr-links.md`; `--all` remakes every code. Needs `cd tools && npm ci`. | By hand, before printing a new material |
+| `tools/qr-stats.mjs` | QR scan counts per target, material and day, read with the read-only token from `tools/.env` (git-ignored). | By hand |
 | `.githooks/pre-commit` | Stamps "Last updated", updates `sitemap.xml`, bumps `?v=` on CSS/JS, runs the checks above. | Every commit |
 | `.githooks/faq_schema.py` | Checks that the FAQ on a page matches its `FAQPage` structured data. | Every commit |
 
@@ -96,6 +100,9 @@ Every file in the repository and what it is for. When you add, rename or remove 
 | `voyage-templates/` | Templates for a voyage page and an overview card, EN + CZ |
 | `references-template.md` | The references stripe, to insert once real, consented quotes exist |
 | `tracking-proposal.md` | Proposal and decisions for voyage tracking |
+| `qr-links.md` | Tracked QR redirect links `/qr/<target>/<label>`: targets, label convention, label registry, how to read the counters |
+| `qr-howto.md` | Owner's guide (Czech): make a QR code, put it in a material, read the statistics |
+| `qr-links-risk-analysis.md` | Risks of the QR redirects, what is implemented and what is proposed |
 | `safety-policy/` | Safety Policy sources (HTML + print stylesheet) |
 | `palette.jpg` | Colour palette image for the Design section below |
 

@@ -12,3 +12,10 @@
 *.JPG
 *.jpeg
 /test-results/
+# Local environment (vercel env pull) and Vercel CLI link: never commit
+.env*
+!.env.example
+.vercel
+# QR code generator: installed packages and generated PNGs
+/tools/node_modules/
+/tools/out/

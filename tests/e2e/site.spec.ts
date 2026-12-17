@@ -160,3 +160,23 @@ test('phones: long card lists show two cards and Show more', async ({ page, isMo
     await expect(grid.locator(':scope > *').last()).toBeVisible();
   }
 });
+
+// QR redirects (docs/qr-links.md). HEAD only: HEAD requests are never counted,
+// so the daily production check does not add scans.
+test('QR links redirect with 302 and no-store, unknown target is 404', async ({ page }) => {
+  const targets: [string, RegExp][] = [
+    ['li', /^https:\/\/www\.linkedin\.com\/in\/iljuchin\/$/],
+    ['fb', /^https:\/\/www\.facebook\.com\/ilja\.skipper\/$/],
+    ['web', /^https:\/\/www\.iljuchin\.com\/cs\?utm_source=qr&utm_medium=offer&utm_campaign=offer-fleet-2026-12$/],
+    ['call', /^https:\/\/cal\.com\/ilja-iljuchin\/leadership-at-sea$/],
+  ];
+  for (const [target, location] of targets) {
+    const res = await page.request.head(`/qr/${target}/offer-fleet-2026-12`, { maxRedirects: 0 });
+    expect(res.status(), target).toBe(302);
+    expect(res.headers()['location'], target).toMatch(location);
+    expect(res.headers()['cache-control'], target).toContain('no-store');
+  }
+  const invalid = await page.request.head('/qr/li/Not-A-Label', { maxRedirects: 0 });
+  expect(invalid.status()).toBe(302);
+  expect((await page.request.head('/qr/nope/offer-fleet-2026-12', { maxRedirects: 0 })).status()).toBe(404);
+});

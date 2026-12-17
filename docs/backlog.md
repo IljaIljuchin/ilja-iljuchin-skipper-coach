@@ -3,7 +3,11 @@
 Work that is planned but not scheduled yet. Newest decisions first.
 
 ## Next
-- Nothing scheduled. Separate preview data done 2026-12-03 (Redis prefix `preview:`, no second database on the free plan).
+- **QR links: owner's steps** (agreed 2026-12-17, docs/qr-links-risk-analysis.md):
+  - turn on 2FA for the Vercel account (https://vercel.com/account/settings/authentication);
+  - at WEDOS, check auto-renewal and the registrar lock of iljuchin.com and iljuchin.cz, and add a renewal reminder;
+  - in UptimeRobot, add an HTTP monitor on `https://www.iljuchin.com/qr/web/card-monitor-2026-12` (it follows the redirect to /cs; UptimeRobot is not counted);
+  - decide whether to add one sentence about anonymous QR scan counts to the privacy notice (EN + CZ).
 
 ## Waiting
 - **GitHub: old commit removal** – support ticket opened 2026-12-01 to remove the cached commit ec5417e (Baltic crew documents). When GitHub confirms, check that https://github.com/IljaIljuchin/ilja-iljuchin-skipper-coach/commit/ec5417e762ae2bf46b5e7c1aa6a18ce9a043f6ce returns 404. Optional: delete the two old Vercel deployments iljuchin-o8a0oxova and iljuchin-lts2b038s (protected, only cleanup).

@@ -9,3 +9,5 @@
 
 # Test tooling (not deployed)
 /tests
+/tools
+/.env.example
